@@ -101,12 +101,12 @@
       <details>
         <summary>Where do the exponents 7 and 13 come from?</summary>
         <p>Since <i>z</i> ≥ <i>y</i> + 1, the binomial theorem gives <i>A</i> = <i>z</i><sup>n</sup> − <i>y</i><sup>n</sup> ≥ <i>ny</i><sup>n−1</sup>. Multiply by <i>z</i> to get <i>zA</i> ≥ <i>nB</i>. Since <i>C</i> ≤ 2<i>B</i>, we have <span class="nowrap"><i>C</i><sup>2</sup> ≤ 4<i>B</i><sup>2</sup> ≤ <i>zAB</i></span>. Raise this to the seventh power and use <i>z</i><sup>7</sup> ≤ <i>C</i>. Cancelling one factor of <i>C</i> leaves 14 − 1 = 13.</p>
-        <p>On the other side, the spectral calculation gives <i>q</i> log(<i>ABC</i>) &lt; log <i>C</i> with <i>q</i> &gt; 7/20. Thus 7 log(<i>AB</i>) &lt; (20 − 7) log <i>C</i>. The same 13 appears again. <a href="proof.html#p=fermat,large,bound,height">See the calculation.</a></p>
+        <p>The lower bound forces log(<i>AB</i>) ≥ (13/7) log <i>C</i>, so 2 log(<i>AB</i>) ≥ 3 log <i>C</i>. This puts a putative Fermat solution in the range where the stability test holds. The spectral calculation gives <i>q</i> log(<i>ABC</i>) &lt; log <i>C</i> with <i>q</i> &gt; 7/20. Thus 7 log(<i>AB</i>) &lt; (20 − 7) log <i>C</i>. The same 13 appears again. <a href="proof.html#p=fermat,large,bound,height">See the calculation.</a></p>
       </details>
       <details>
         <summary>What do the three directions and jets do?</summary>
-        <p>Take the vector (<i>A</i>, <i>C</i>). Its determinants with (0, 1), (1, 1) and (1, 0) are <i>A</i>, −<i>B</i> and −<i>C</i>. Each direction reveals the prime factors of one term. The quadratic form <i>s</i><sup>2</sup> − <i>st</i> + <i>t</i><sup>2</sup> takes the value one in all three directions. That gives them equal cost in the height estimate.</p>
-        <p>The estimate asks how much divisibility survives an approximate derivative called a jet. Of every seven factors of a prime, at least six survive. The ratio 6/7 controls an entire interval in the calculation. <a href="sources.html#jets">Follow the example of 128/37 and see the graph.</a></p>
+        <p>Put <i>x</i> = (<i>A</i>, <i>C</i>). For a direction <i>α</i> the numerator of the slope is the determinant [<i>α</i>, <i>x</i>]. For (0, 1), (1, 1) and (1, 0) these numerators are −<i>A</i>, <i>B</i> and <i>C</i>. Each direction reveals the prime factors of one term. The quadratic form <i>s</i><sup>2</sup> − <i>st</i> + <i>t</i><sup>2</sup> takes the value one in all three directions. That gives them equal cost in the height estimate.</p>
+        <p>The estimate asks how much divisibility survives an approximate derivative called a jet. If the numerator has prime multiplicity <i>m</i> ≥ 7 and the denominator is a unit at that prime, every jet value has valuation at least <i>m</i> − 1 ≥ 6<i>m</i>/7. The ratio 6/7 controls an entire interval in the calculation. <a href="sources.html#jets">Follow the example of 128/37 and see the graph.</a></p>
       </details>
       <details>
         <summary>What happens for exponents 3, 4, 5 and 6?</summary>
@@ -126,7 +126,7 @@
   <div class="prose">
     <p class="first">The spectral inequality has a Lean proof. So does the complete deduction of Fermat’s Last Theorem presented here. The final declaration is</p>
     <pre><code>FermatGap.Direct.fermat : FermatLastTheorem</code></pre>
-    <p>The project’s recorded Lean 4.33.1 kernel replay checked this theorem and all its dependencies, 120,976 declarations in total. The proof uses the <a href="proof.html#p=fermat,large,bound,height,spectral">single-interval spectral inequality</a> and the <a href="proof.html#p=fermat,five,limit,fourfull">four-full bound</a>. It assumes neither <i>abc</i> nor Beal’s conjecture and uses neither OpenAI’s final Beal theorem nor its Fermat corollary.</p>
+    <p>Two local runs of the Lean 4.33.1 kernel replay checked this theorem and all its dependencies, 120,976 declarations in total. The second run reproduced the first transcript exactly. The proof uses the <a href="proof.html#p=fermat,large,bound,height,spectral">single-interval spectral inequality</a> and the <a href="proof.html#p=fermat,five,limit,fourfull">four-full bound</a>. It assumes neither <i>abc</i> nor Beal’s conjecture and uses neither OpenAI’s final Beal theorem nor its Fermat corollary.</p>
     <p>Each of the 35 readings explains why it uses the preceding results and where the argument goes next. The <a href="fermat.pdf#page=16">dependency index</a> gives both directions for all 74 connections. For a first example, <a href="sources.html#jets">follow a jet from its definition to the integral</a>.</p>
     <p class="fine">This site publishes the mathematical explanation and selected Lean passages. The complete project sources and replay archive remain private. The check covers the formal proof. The English exposition, including alternative proofs of some intermediate steps, is open to human review.</p>
   </div>
