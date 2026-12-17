@@ -1,6 +1,6 @@
 # Fermat’s Last Theorem from spectral height inequalities
 
-[Project home](https://nasqret.github.io/flt-short/) · [Read the proof](https://nasqret.github.io/flt-short/proof.html) · [Sources and Lean verification](https://nasqret.github.io/flt-short/sources.html) · [Seminar paper](https://nasqret.github.io/flt-short/fermat.pdf)
+[Project home](https://nasqret.github.io/flt-short/) · [Timeline](https://nasqret.github.io/flt-short/#history) · [Read the proof](https://nasqret.github.io/flt-short/proof.html) · [Sources and Lean verification](https://nasqret.github.io/flt-short/sources.html) · [Seminar paper](https://nasqret.github.io/flt-short/fermat.pdf)
 
 Start with the gap between consecutive powers. A spectral height inequality gives a strict upper bound for a product which the gap forces to be too large. A separate height estimate treats fifth powers, and classical descent handles cubes and fourth powers.
 
