@@ -278,8 +278,9 @@
     if (panes[0].i !== G.root) { return; }
     const g = h('aside', 'ghostpane', '<div class="guide"><div class="linecap">Layer 1 · Choose a case</div><h2>Four routes through the proof</h2>'
       + '<div class="paths"></div><div class="guidenote">Use <strong>Map</strong> to see all ' + G.nodes.length + ' readings, or press <kbd>G</kbd> to follow the next result. Your notes stay in this browser.</div></div>');
-    [['large','n ≥ 7','The two bounds on one product','Start with the gap, then follow the height estimate.'],['five','n = 5','A bound and two congruences','Recover a fraction modulo 101⁵ and test it modulo 41.'],['cube','n = 3, 6','Descent for cubes','Lower the multiplicity at the ramified prime.'],['four','n = 4','Descent for fourth powers','Construct a smaller solution using two right triangles.']].forEach(([id,tag,title,caption]) => {
-      const btn = h('button','pathpick','<span>'+tag+'</span><b>'+title+'</b><small>'+caption+'</small>');
+    [['large','n ≥ 7','The two bounds on one product','Compare an elementary lower bound with a spectral upper bound.'],['five','n = 5','A bound and two congruences','Bound the bases, recover a fraction modulo 101⁵ and test it modulo 41.'],['cube','n = 3, 6','Descent for cubes','Lower the multiplicity at the ramified prime.'],['four','n = 4','Descent for fourth powers','Construct a smaller solution using two right triangles.']].forEach(([id,tag,title,caption]) => {
+      const source = {large:'Uses OpenAI · Thm. 3.4', five:'Uses OpenAI · Thm. 5.1', cube:'Classical · Mathlib', four:'Classical · Mathlib'}[id];
+      const btn = h('button','pathpick','<span>'+tag+' <em class="byline by-'+ (id==='large'||id==='five' ? 'oai' : 'mathlib') +'">'+source+'</em></span><b>'+title+'</b><small>'+caption+'</small>');
       btn.type = 'button';
       btn.addEventListener('click', () => openAt(1,byId.get(id)));
       g.querySelector('.paths').appendChild(btn);
@@ -339,7 +340,7 @@
     const ttl = !isLib(n) && n.t ? ' <span class="ttl" data-note="' + esc(slugOf(n)) + '">' + texText(n.t) + '</span>' : '';
     const where = fieldDot(n) + (isLib(n) ? 'Library · ' + (CLASS[n.c] || 'declaration') : nt ? (nt.chapter ? nt.chapter + ' · ' : '') + esc(nt.title) : '');
     return '<li class="q" tabindex="0" data-i="' + i + '">' + chip(n) + '<span class="qt"><b>' + name + '</b>' + ttl + '<span class="qn">'
-      + where + '</span></span><span class="st"><span class="dot"></span></span></li>';
+      + origin(n) + ' &nbsp; ' + where + '</span></span><span class="st"><span class="dot"></span></span></li>';
   }
   function split(list) {
     const res = [], defs = [];
@@ -366,9 +367,24 @@
       + '<a href="https://scholar.google.com/scholar?q=' + q + '" target="_blank" rel="noopener">Google Scholar ↗</a></span>';
   }
   function readHref(slug, label) { return 'fermat.pdf#page=' + N(byId.get(label)).p; }
+  // The colored subject dot says what an argument is about. The text label says where the step comes from.
+  function origin(n) {
+    const src = n.origin;
+    return '<span class="byline by-' + esc(src.group) + '">' + esc(src.label) + '</span>';
+  }
+  function attribution(n) {
+    const s = n.origin;
+    const link = s.cite ? ' <a href="' + esc(s.cite) + '" target="_blank" rel="noopener">Lean source ↗</a>' : '';
+    return '<aside class="credit by-' + esc(s.group) + '" aria-label="Source of this step">'
+        + '<a href="sources.html#' + (s.group === 'mathlib' ? 'classical' : s.group === 'oai' ? 'openai' : 'labels') + '" target="_blank" rel="noopener" class="keylink" title="How to read the source labels">' + origin(n) + '</a>'
+        + '<div>' + esc(s.description) + link + '</div></aside>';
+  }
   function intro() {
-    return '<div class="intro"><p><b>Start with the gap between powers.</b> For exponents at least seven, two estimates for the same product contradict each other. Follow a reference to open its proof beside this one.</p>'
-      + '<p class="claim"><a href="fermat.pdf" target="_blank" rel="noopener">Seminar paper · 12 pages</a> &nbsp;·&nbsp; <a href="https://github.com/nasqret/flt-short#formal-proof" target="_blank" rel="noopener">Lean sources and scope</a></p></div>';
+    return '<section class="intro opening" aria-label="Where OpenAI’s results enter"><strong>Where OpenAI’s results enter</strong>'
+      + '<p>OpenAI credits an internal AI model for its December 2026 release. Two height results from that work enter this proof.</p>'
+      + '<div class="inputs"><a href="' + G.sources.spectral + '" data-trail="spectral">Theorem 3.4 · Spectral comparison</a>'
+      + '<a href="' + G.sources.cyclic + '" data-trail="cyclic">Theorem 5.1 · Four-full bound</a><a href="sources.html#jets" target="_blank" rel="noopener">Worked example · Jets</a></div>'
+      + '<p class="claim"><a href="sources.html" target="_blank" rel="noopener">Sources and Lean verification</a> &nbsp;·&nbsp; <a href="fermat.pdf" target="_blank" rel="noopener">Seminar paper · 16 pages</a></p></section>';
   }
   function head(n, p, extra) {
     const nt = noteOf(n);
@@ -382,37 +398,33 @@
         + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '')
       + (!isLib(n) && n.p ? '<a class="ghost" href="' + readHref(slugOf(n), labelOf(n)) + '" target="_blank" rel="noopener">Paper · p. ' + n.p + '</a>' : '')
       + '<button class="ghost openlean" type="button" aria-label="Open Lean references" title="Go to the Lean declarations for this reading">Lean ↓</button>'
+      + '<a class="ghost guide-link" href="sources.html" target="_blank" rel="noopener">Sources</a>'
       + (p.k > 0 ? '<button class="ghost cls" type="button" title="Close this pane and those after it">Close</button>' : '') + '</div></header>';
   }
-  function quotes(n, i) {
-    let out = '';
-    const u = (n.u || []).filter((j) => j !== i);
-    if (u.length) {
-      const [res, defs] = split(u);
-      out += '<section class="quotes"><h3>Results and definitions used here <span class="n">· ' + u.length + '</span></h3>';
-      if (res.length) { out += rows(res); }
-      if (defs.length) { out += '<div class="grp">Definitions and notation</div>' + rows(defs); }
-      out += '</section>';
-    }
-    const s = (n.s || []).filter((j) => j !== i && !u.includes(j));
-    if (s.length) { out += '<section class="quotes"><h3>Named in the statement <span class="n">· ' + s.length + '</span></h3>' + rows(s) + '</section>'; }
-    const f = (n.f || []).filter((j) => j !== i);
-    if (f.length) {
-      const notesRes = f.filter((j) => !isLib(N(j)) && RESULT.has(N(j).k)), libRes = f.filter((j) => isLib(N(j)) && N(j).c !== 'd');
-      const defs = f.filter((j) => !notesRes.includes(j) && !libRes.includes(j));
-      out += '<details class="more formal"><summary>The formal proof also uses <span class="n">· ' + f.length + '</span></summary>'
-        + '<p class="note-lead">Declarations that the Lean proof uses and the text above does not name: the edges of the kernel export and the uses recorded by the structured proof.</p>'
-        + (notesRes.length ? '<div class="grp">Results of the notes · ' + notesRes.length + '</div>' + rows(notesRes) : '')
-        + (libRes.length ? '<div class="grp">Results of the library · ' + libRes.length + '</div>' + rows(libRes) : '')
-        + (defs.length ? '<div class="grp">Definitions · ' + defs.length + '</div>' + rows(defs) : '') + '</details>';
-    }
-    const up = usedBy[i] || [];
-    if (up.length) {
-      out += '<details class="more usedby"' + (u.length || f.length ? '' : ' open') + '><summary>Used by <span class="n">· ' + up.length
-        + '</span></summary><p class="note-lead">Open a reading that uses this result.</p>' + rows(up) + '</details>';
-    }
-    return out;
+  function routeLinks(n, previous) {
+    const keys = previous ? n.guide.usedBy : Object.keys(n.guide.uses);
+    if (!keys.length) return '';
+    return '<section class="quotes related"><h3>' + (previous ? 'Where this step is used' : 'What this step uses') + '</h3>' +
+      keys.map(id => {
+        const node = N(byId.get(id));
+        const why = previous ? node.guide.uses[n.id] : n.guide.uses[id];
+        const to = pathTo(byId.get(id)).map(j => N(j).id).join(',');
+        const dest = previous ? ' data-trail="return"' : ' class="r" data-n="' + esc(id) + '"';
+        return '<a' + dest + ' href="#p=' + esc(to) + '"><span class="refkey">' + esc(node.d) + ' · ' + esc(node.guide.title)
+           + ' <span aria-hidden="true">→</span></span><span class="why">' + esc(why) + '</span></a>';
+      }).join('') + '</section>';
   }
+  function quotes(n, i) {
+    return routeLinks(n, true) + routeLinks(n, false);
+  }
+  function purpose(n) {
+    const g = n.guide;
+    const jetFocus = ['spectral','directions','jetloss','jet','integral','local','metric','size'].includes(n.id);
+    return '<div class="role"><a class="step-index" href="fermat.pdf#page=16" target="_blank" rel="noopener">Step ' +
+        g.number + ' of 35</a> ' + esc(g.role)
+        + (jetFocus ? ' <a href="sources.html#jets" class="jet-link" target="_blank" rel="noopener">Follow a jet through the proof ↗</a>' : '') + '</div>';
+  }
+
   function mine(n) {
     const txt = store.notes[n.id] || '';
     return '<section class="mine"><h3>My notes</h3><textarea placeholder="What does this say? Why is it true? Formulas in $…$." aria-label="My notes on ' + esc(n.d) + '">'
@@ -420,6 +432,13 @@
   }
   function bindPane(p, slug) {
     const n = N(p.i);
+    p.body.querySelectorAll('a[data-trail]').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const path = a.hash.slice(3).split(',').map(id => byId.get(id));
+      if (path.some(i => i == null)) return;
+      e.preventDefault();
+      openPath(path);
+    }));
     const lean = p.body.querySelector('.leanrefs');
     const goLean = p.body.querySelector('.openlean');
     if (goLean && lean) {
@@ -465,7 +484,9 @@
     const n = N(p.i), slug = slugOf(n), sh = await noteShard(slug), it = sh.items[labelOf(n)] || {};
     let html = p.k === 0 && p.i === G.root ? intro() : '';
     html += head(n, p, '<h2><span class="lbl">' + esc(n.d) + '</span>' + (it.ti ? ' <span class="ttl">(' + it.ti + ')</span>' : '') + '</h2>');
+    html += purpose(n);
     html += '<div class="stmt k-' + n.k + '">' + (it.st || '') + '</div>';
+    html += attribution(n);
     if (n.k === 'I') {
       html += it.src ? '<p class="note-lead">Source, as the note gives it: ' + it.src + '</p>' : '';
       html += n.is && n.is.length ? '<section class="quotes"><h3>Where this is proved</h3>' + rows(n.is) + '</section>'
@@ -478,13 +499,13 @@
       html += '<section class="proof"><h3>Proof</h3><p class="note-lead">The note states this without a proof of its own in this place; what its formal proof uses is listed below.</p></section>';
     }
     if (p.i === G.root) {
-      html += '<p class="provenance"><b>Two results from the height theory.</b> Theorem 3.4 gives the spectral comparison. Theorem 5.1 bounds four-full sums. Both statements appear in full in the reading. Select <b>Lean ↓</b> in either pane to read the cited declarations.</p>';
+      html += '<p class="provenance"><b>What Lean checked.</b> The final theorem covers every exponent from three on. Both height results have Lean proofs. The deduction uses neither OpenAI’s final Beal theorem nor its FLT corollary. <a href="sources.html#lean" target="_blank" rel="noopener">See the replay details</a>.</p>';
     }
     html += quotes(n, p.i);
     const nsp = (it.lean || []).filter((l) => l.walk).length;
     if (nsp) { html += '<details class="more sp"><summary>Steps in the deduction</summary><div class="spbox"><p class="note-lead">Loading…</p></div></details>'; }
     if (it.lean && it.lean.length) {
-      html += '<details class="more leanrefs"><summary>Lean references <span class="n">· ' + it.lean.length + (it.lean.length === 1 ? ' declaration' : ' declarations') + '</span></summary>' + '<p class="note-lead">The numbered passages quote the public sources. Unlinked names identify declarations in the project proof.</p>' + it.lean.map(leanBlock).join('') + '</details>';
+      html += '<details class="more leanrefs"><summary>Lean references <span class="n">· ' + it.lean.length + (it.lean.length === 1 ? ' declaration' : ' declarations') + '</span></summary>' + '<p class="note-lead">Numbered passages quote the pinned public sources. Project names identify the steps that apply them here.</p>' + it.lean.map(leanBlock).join('') + '</details>';
     }
     if (sh.summary) {
       html += '<details class="more"><summary>About the note <span class="n">· ' + esc(noteOf(n).title) + '</span></summary>' + sh.summary
@@ -502,7 +523,7 @@
     const block = !l.statement ? '' : !l.lines ? '<pre>' + esc(l.statement) + '</pre>' :
       '<pre class="source" tabindex="0" aria-label="Lean source from ' + esc(l.file) + '">' + l.statement.split('\n').map((line, n) =>
         '<span class="code-line"><span class="line-no" aria-hidden="true">' + (n+l.lines[0]) + '</span><span>' + esc(line) + '</span></span>').join('\n') + '</pre>';
-    return '<div class="lean"><div class="lh"><code>' + esc(l.name) + '</code><span>' + esc(l.kind || '') + '</span><span>' + esc(l.file || '') + lines
+    return '<div class="lean"><div class="lh"><span class="byline by-' + (l.project==='OpenAI' ? 'oai' : l.project==='Mathlib' ? 'mathlib' : 'note') + '">' + esc(l.project || 'This project') + '</span><code>' + esc(l.name) + '</code><span>' + esc(l.kind || '') + '</span><span>' + esc(l.file || '') + lines
       + '</span>' + (l.own ? '' : '<span>(quoted here; proved elsewhere)</span>') + '</div>' + block
       + '<div class="links">' + (l.gh ? '<a href="' + esc(l.gh) + '" target="_blank" rel="noopener">' + esc(l.project) + ' · view on GitHub ↗</a>' : '')
       + (l.project ? '<a href="assets/Source-credits.txt" target="_blank" rel="noopener">Credits</a>' : '') + '</div></div>';
@@ -746,6 +767,7 @@
       if (via.k === 'I' && via !== n) { html += '<p class="note-lead">' + esc(via.d) + ' of ' + esc(noteOf(via).title) + ', proved here:</p>'; }
       html += '<div class="stmt k-' + n.k + '">' + (it.st || '') + '</div>';
     }
+    html += '<div class="preview-source">' + origin(n) + '</div>';
     html += '<div class="cf"><span>' + (store.dug[n.id] ? 'digested' : store.seen[n.id] ? 'opened before' : n.L == null ? 'not on the way down from the theorem' : 'layer ' + n.L) + '</span>'
       + (t.closest('.pane') && +t.closest('.pane').dataset.i === i ? '' : '<button class="open" type="button">Open beside →</button>') + '</div>';
     return { html, slug };
@@ -853,10 +875,10 @@
   let searchIx = null;
   function plain(s) { return String(s || '').replace(/\$[^$]*\$/g, ' ').replace(/\\[A-Za-z]+/g, ' ').replace(/[{}~]/g, ' ').toLowerCase(); }
   function openFind() {
-    const body = overlay('find', 'Find a result', '<input type="search" placeholder="Try “stability”, “101” or “Lemma 2.2”" aria-label="Find a result">');
+    const body = overlay('find', 'Find a result', '<input type="search" placeholder="Try “OpenAI theorem”, “Mathlib” or “Lemma 2.2”" aria-label="Find a result">');
     const input = ov.querySelector('input');
     if (!searchIx) {
-      searchIx = G.nodes.map((n) => (n.d + ' ' + plain(n.t) + ' ' + n.t + ' ' + n.keywords + ' ' + (noteOf(n) ? noteOf(n).title : '') + ' ' + (isLib(n) ? 'library ' + n.id : '')).toLowerCase());
+      searchIx = G.nodes.map((n) => (n.d + ' ' + plain(n.t) + ' ' + n.t + ' ' + n.keywords + ' ' + n.guide.role + ' ' + n.guide.title + ' ' + n.origin.label + ' ' + n.origin.description + (['oai','framework','mixed'].includes(n.origin.group)? ' oai openai':'') + ' ' + (noteOf(n) ? noteOf(n).title : '') + ' ' + (isLib(n) ? 'library ' + n.id : '')).toLowerCase());
     }
     let sel = 0, hits = [];
     const run = () => {
@@ -904,14 +926,18 @@
     const inField = fields.map(() => 0);
     G.nodes.forEach((n) => { if (n.L != null && n.fd != null) { inField[n.fd] += 1; } });
     const fk = (n) => (n.fd == null ? fields.length : n.fd);
-    let html = '<div class="mlegend">';
+    let html = '<div class="map-inputs"><strong>OpenAI height results</strong><button type="button" class="ghost" data-proof-path="spectral">3.4 · Spectral comparison</button><button type="button" class="ghost" data-proof-path="cyclic">5.1 · Four-full bound</button><a href="sources.html" target="_blank" rel="noopener">Source guide</a></div><div class="mlegend">';
+    body.addEventListener('click', e => {
+      const key = e.target.closest('[data-proof-path]')?.dataset.proofPath;
+      if (key) { closeOverlay(); openPath(G.sources[key].slice(3).split(',').map(id => byId.get(id))); }
+    });
     if (fields.length) {
       html += '<div class="mfields">' + fields.map((f, k) => '<span class="mf" title="' + esc(f.msc ? 'MSC ' + f.msc : '') + '"><i style="background:' + fieldColor(k) + '"></i>'
         + esc(f.name) + ' <em>' + inField[k].toLocaleString('en') + '</em></span>').join('') + '</div>';
     }
     html += '<div class="mstates"><span><i class="dot2 demo"></i>not opened yet</span><span><i class="dot2 demo seen"></i>opened</span>'
       + '<span><i class="dot2 demo dug"></i>digested</span><span><i class="dot2 demo seen path"></i>open now</span>'
-      + '<span>Within each layer the readings are grouped by topic. '
+      + '<span>Diamonds mark the two OpenAI height results. Colors indicate the topic. '
       + 'Hover over a point for its statement, or select it to read the proof.</span></div></div>';
     byLayer.forEach((list, Lk) => {
       list.sort((a, b) => {
@@ -924,7 +950,7 @@
         const n = N(i), grp = fk(n);
         if (last !== null && grp !== last) { dots += '<span class="sep"></span>'; }
         last = grp;
-        dots += '<i class="dot2' + (isLib(n) ? ' lib' : '') + (store.dug[n.id] ? ' dug' : store.seen[n.id] ? ' seen' : '') + (path.has(i) ? ' path' : '')
+        dots += '<i aria-label="' + esc(n.d + ' · ' + n.origin.label) + '" class="dot2' + (n.origin.group==='oai'?' oai-dot':'') + (isLib(n) ? ' lib' : '') + (store.dug[n.id] ? ' dug' : store.seen[n.id] ? ' seen' : '') + (path.has(i) ? ' path' : '')
           + '" style="--fc:' + fieldColor(n.fd) + '" data-i="' + i + '"></i>';
       });
       html += '<div class="mrow" data-l="' + Lk + '"><div class="ml"><b>Layer ' + Lk + '</b>' + list.length + (list.length === 1 ? ' result' : ' results') + '</div><div class="dots">' + dots + '</div></div>';
@@ -998,7 +1024,7 @@
   }
   function openHelp() {
     const body = overlay('help', 'How to read the proof in layers');
-    body.innerHTML = '<p>Choose an exponent or a reference to open the next reading. Select the narrow vertical title of an earlier pane to return to it. <b>Go deeper</b> follows a result you have yet to open.</p>'
+    body.innerHTML = '<p><a href="sources.html" target="_blank" rel="noopener">Where OpenAI’s work enters the proof</a> explains the source labels and the Lean verification.</p><p>Choose an exponent or a reference to open the next reading. Select the narrow vertical title of an earlier pane to return to it. <b>Go deeper</b> follows a result you have yet to open.</p>'
       + '<p>Hover over a reference for its statement. Use <b>Pin</b> to keep the preview. <b>Link</b> copies the current sequence of panes. Your marks and notes stay in this browser unless you export them.</p>'
       + '<p>The layer number counts the shortest chain of references from the final theorem. The map follows the mathematical exposition. A single reading can cover several Lean declarations. Section and theorem numbers correspond to the <a href="fermat.pdf" target="_blank" rel="noopener">paper</a>.</p>'
       + '<dl><dt><kbd>/</kbd></dt><dd>find a result by name, number or title</dd><dt><kbd>M</kbd></dt><dd>the map of all layers</dd>'
@@ -1031,7 +1057,7 @@
     openPath(list, 'replace');
   }
   function stamp() {
-    $('#stamp').innerHTML = '<a href="fermat.pdf" target="_blank" rel="noopener">Paper PDF</a> · <a href="https://github.com/nasqret/flt-short" target="_blank" rel="noopener">GitHub</a>';
+    $('#stamp').innerHTML = '<a href="sources.html" target="_blank" rel="noopener">Sources</a> · <a href="fermat.pdf" target="_blank" rel="noopener">Paper PDF</a> · <a href="https://github.com/nasqret/flt-short" target="_blank" rel="noopener">GitHub</a>';
   }
   window.__layers = {                // for tests and for recordings
     card: (sel) => showCard(doc.querySelector(sel), true), open: (id) => goTo(byId.get(id)),

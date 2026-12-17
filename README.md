@@ -1,18 +1,26 @@
 # Fermat’s Last Theorem from spectral height inequalities
 
-[Read the proof](https://nasqret.github.io/flt-short/) · [Seminar paper](https://nasqret.github.io/flt-short/fermat.pdf)
+[Project home](https://nasqret.github.io/flt-short/) · [Read the proof](https://nasqret.github.io/flt-short/proof.html) · [Sources and Lean verification](https://nasqret.github.io/flt-short/sources.html) · [Seminar paper](https://nasqret.github.io/flt-short/fermat.pdf)
 
 Start with the gap between consecutive powers. A spectral height inequality gives a strict upper bound for a product which the gap forces to be too large. A separate height estimate treats fifth powers, and classical descent handles cubes and fourth powers.
 
 The formal target is `FermatGap.Direct.fermat : FermatLastTheorem`. The paper presents a mathematical reading of the Lean proof. The two main external results are stated in the paper and come from [openai/math](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean).
 
+## Project credits
+
+Bartosz Naskręcki (BN) coordinated this project, reviewed the argument and its exposition, and brought the reader online. OpenAI’s verified spectral comparison is the key breakthrough behind this route. The project generated the direct derivation from the cited results and used Astra 6.3 to optimize it. Each reading identifies what comes from OpenAI, what comes from Mathlib, and what the note derives.
+
+The frontispiece is an AI-generated illustration inspired by the three directions in the proof. It is an artistic interpretation.
+
 ## Reading paths
 
-- [Exponents at least seven](https://nasqret.github.io/flt-short/#p=fermat,large) · [The elementary gap](https://nasqret.github.io/flt-short/#p=fermat,large,gap) · [The strict product estimate](https://nasqret.github.io/flt-short/#p=fermat,large,bound)
-- [The choice of quadratic form](https://nasqret.github.io/flt-short/#p=fermat,large,bound,height,form) · [Spectral comparison](https://nasqret.github.io/flt-short/#p=fermat,large,bound,height,spectral)
-- [Fifth powers](https://nasqret.github.io/flt-short/#p=fermat,five) · [Cubes and sixth powers](https://nasqret.github.io/flt-short/#p=fermat,cube) · [Fourth powers](https://nasqret.github.io/flt-short/#p=fermat,four)
+- [Exponents at least seven](https://nasqret.github.io/flt-short/proof.html#p=fermat,large) · [The elementary gap](https://nasqret.github.io/flt-short/proof.html#p=fermat,large,gap) · [The strict product estimate](https://nasqret.github.io/flt-short/proof.html#p=fermat,large,bound)
+- [The choice of quadratic form](https://nasqret.github.io/flt-short/proof.html#p=fermat,large,bound,height,form) · [Spectral comparison](https://nasqret.github.io/flt-short/proof.html#p=fermat,large,bound,height,spectral)
+- [Fifth powers](https://nasqret.github.io/flt-short/proof.html#p=fermat,five) · [Cubes and sixth powers](https://nasqret.github.io/flt-short/proof.html#p=fermat,cube) · [Fourth powers](https://nasqret.github.io/flt-short/proof.html#p=fermat,four)
 
-Select a reference to open its proof beside the current one. Press **G** to go deeper, **M** for the map and **/** for search. The **Link** button copies the open path. Notes and reading progress stay in the browser. The seven layers measure distance from the theorem in this exposition. They group many formal declarations into 35 readings.
+Select a reference to open its proof beside the current one. Press **G** to go deeper, **M** for the map and **/** for search. The **Link** button copies the open path. Notes and reading progress stay in the browser. The six layers measure distance from the theorem in this exposition. They group many formal declarations into 35 readings.
+
+The [jet example](https://nasqret.github.io/flt-short/sources.html#jets) follows the slope 128/37 into the spectral integral. The [dependency index](https://nasqret.github.io/flt-short/fermat.pdf#page=16) links the 35 readings in both directions. The [reading graph](proof-graph.json) explains all 74 connections, separately from the Lean kernel dependencies.
 
 ## Formal proof
 
@@ -25,7 +33,7 @@ A previously recorded Lean 4.33.1 kernel replay checked the final declaration an
 
 ## Offline reading and credits
 
-Download this repository and open `index.html`. The reader, proof data, mathematical typesetting and fonts run locally. The PDF is also readable with JavaScript disabled.
+Download this repository and open `index.html` for the story or `proof.html` for the interactive proof. The reader, proof data, mathematical typesetting and fonts run locally. The PDF is also readable with JavaScript disabled.
 
 The reader adapts [The proof in layers](https://github.com/nasqret/riemann-rev/tree/d04396f9bc17287c98ad32c654f6460414583bc8/writeup/browse/layers) by Bartosz Naskręcki under the [BSD Zero Clause license](assets/Reader-LICENSE.txt). Mathematical rendering uses [KaTeX](assets/KaTeX-LICENSE.txt) with its WOFF2 fonts embedded in the style sheet. Text uses [New Computer Modern](assets/fonts/GUST-FONT-LICENSE.txt) by Antonis Tsolomitis and [JetBrains Mono](assets/fonts/OFL-JetBrainsMono.txt).
 

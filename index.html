@@ -1,42 +1,174 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fermat’s Last Theorem · The proof in layers</title>
-<meta name="description" content="An interactive reading of Fermat’s Last Theorem from spectral height inequalities. Follow the estimates, congruences and descents, with references to Lean.">
-<link rel="stylesheet" href="assets/katex.min.css">
-<link rel="stylesheet" href="layers.css?v=22506cd3f3">
-<script defer src="assets/katex.min.js"></script>
-<script defer src="reading.js?v=194d24a4c0"></script>
-<script defer src="layers.js?v=1a37788f96"></script>
+<title>Fermat’s Last Theorem · A spectral proof in Lean</title>
+<meta name="description" content="A guided reading of Fermat’s Last Theorem from spectral height inequalities. Follow the contradiction, inspect the Lean sources and read the seminar paper. Coordinated and reviewed by Bartosz Naskręcki.">
+<meta name="author" content="Bartosz Naskręcki">
+<meta name="theme-color" content="#00131e">
 <link rel="canonical" href="https://nasqret.github.io/flt-short/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FLT Short">
+<meta property="og:title" content="Fermat’s Last Theorem · A spectral proof in Lean">
+<meta property="og:description" content="Two incompatible bounds and one equation. Read the proof in 35 steps, with sources and a guide to what Lean checked.">
+<meta property="og:url" content="https://nasqret.github.io/flt-short/">
+<meta property="og:image" content="https://nasqret.github.io/flt-short/assets/spectral.webp">
+<meta property="og:image:alt" content="An artist’s interpretation of three curved sheets woven from gold and blue lines.">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Preserve the reader paths shared before this introduction was added.
+  function openLegacyReading() {
+    if (location.hash.startsWith('#p=')) location.replace('proof.html' + location.search + location.hash);
+  }
+  openLegacyReading();
+  addEventListener('hashchange', openLegacyReading);
+</script>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="cover.css?v=e37ed7f61e">
 </head>
-<body>
-<header class="bar">
-  <a class="brand" href="./" title="Return to the theorem"><b>Fermat’s Last Theorem</b><span id="sub"></span></a>
-  <nav class="nav" aria-label="Your path through the proof">
-    <button class="ib" id="backbtn" type="button" title="Back along your path (Alt+←)" aria-label="Back" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 3.5L5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="ib" id="fwdbtn" type="button" title="Forward along your path (Alt+→)" aria-label="Forward" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5L11 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="ib wide" id="homebtn" type="button" title="Back to the theorem (Home)" aria-label="Back to the theorem" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5M4 6.5v6.5h3v-3.5h2V13h3V6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Theorem</span></button>
-    <span class="nsep" aria-hidden="true"></span>
-    <button class="ib" id="prevbtn" type="button" title="Previous pane (←)" aria-label="Previous pane" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="8.5" y="3" width="5.5" height="10" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 8H1.8M3.9 5.9L1.8 8l2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="ib" id="nextbtn" type="button" title="Next pane (→)" aria-label="Next pane" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="5.5" height="10" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 8h4.2M12.1 5.9L14.2 8l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  </nav>
-  <div class="tools">
-    <span class="stamp" id="stamp"></span>
-    <button class="tb" id="prevwbtn" type="button" aria-pressed="true" title="Preview statements on hover (P)"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 6.5h6M5 9h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span class="lbl">Previews</span> <span class="st">on</span></button>
-    <button class="tb" id="linkbtn" type="button" title="Copy a link to the path you have open"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.8 9.2l2.4-2.4M7.6 4.6l1.1-1.1a2.6 2.6 0 013.7 3.7l-1.1 1.1M8.4 11.4l-1.1 1.1a2.6 2.6 0 01-3.7-3.7l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="lbl">Link</span></button>
-    <button class="tb" id="findbtn" type="button" title="Find a result (/)"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="lbl">Find</span> <kbd>/</kbd></button>
-    <button class="tb" id="mapbtn" type="button" title="The map of all layers (M)"><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="8" cy="3" r="1.6"/><circle cx="13" cy="3" r="1.6"/><circle cx="5" cy="8" r="1.6"/><circle cx="11" cy="8" r="1.6"/><circle cx="8" cy="13" r="1.6"/></g></svg><span class="lbl">Map</span> <span class="n" id="progress"></span></button>
-    <button class="tb" id="notesbtn" type="button" title="Your notes and digested results"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h7l2 2v9h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 7h5M5.5 9.5h5M5.5 12h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span class="lbl">My notes</span> <span class="n" id="notecount"></span></button>
-    <button class="tb" id="helpbtn" type="button" title="How to read this (?)" aria-label="How to read this">?</button>
+<body id="top">
+<a class="skip" href="#story">Skip to the story</a>
+<div class="night">
+  <header class="wrap">
+    <a class="brand" href="#top"><img width="40" height="40" alt="" src="assets/mark.svg">FLT <span>Short</span></a>
+    <nav aria-label="Main">
+      <a href="#story">The story</a><a href="#argument">The argument</a><a href="#history">History</a><a href="#projects">Projects</a>
+      <a class="repo" href="https://github.com/nasqret/flt-short">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <div class="hero wrap">
+    <div class="title">
+      <div class="cap gold">A spectral proof <b>·</b> Verified in Lean 4</div>
+      <h1>Fermat’s<br>Last Theorem</h1>
+      <p class="lead">What does the gap between consecutive powers have to do with prime factors? OpenAI’s spectral inequality brings the two together.</p>
+      <div class="actions">
+        <a class="button" href="proof.html">Read the proof <span aria-hidden="true">→</span></a>
+        <a class="paper" href="fermat.pdf"><svg viewBox="0 0 20 22" width="18" height="21" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h9l5 5v14H3zM12 1.5v5h5M6 11h8m-8 4h6"/></svg>Seminar paper <small>PDF</small></a>
+      </div>
+      <p class="signature">Coordinated and reviewed by <a href="#credits">Bartosz Naskręcki</a></p>
+    </div>
+    <figure><img src="assets/spectral.webp" fetchpriority="high" width="1536" height="1024" alt="An imagined surface with three flared openings, drawn in intersecting gold and blue curves."></figure>
   </div>
-</header>
-<main id="stage">
-  <nav id="gauge" aria-label="Layers of the proof"></nav>
-  <div id="panes" role="region" aria-label="The open results" tabindex="-1"></div>
+  <div class="theorem wrap">
+    <span class="equation"><i>x</i><sup>n</sup> + <i>y</i><sup>n</sup> = <i>z</i><sup>n</sup></span>
+    <span class="claim">For every integer <i>n</i> ≥ 3, this equation has no solution in positive integers <i>x</i>, <i>y</i> and <i>z</i>.</span>
+    <a class="textlink" href="sources.html#lean">What Lean checked <span aria-hidden="true">↗</span></a>
+  </div>
+</div>
+<main>
+<section id="story" class="chapter wrap">
+  <div class="side">
+    <div class="cap">01 &nbsp; / &nbsp; The story</div>
+    <h2>How short can the argument be?</h2>
+    <a class="go" href="sources.html">Where OpenAI’s work enters <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="prose">
+    <p class="first">In December 2026, OpenAI released a Lean proof of Beal’s conjecture. Fermat’s Last Theorem follows by taking the three exponents equal. Could we start earlier in the proof and go straight to Fermat’s equation?</p>
+    <p>The key breakthrough for this approach is <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/SpectralBound/Inequality.lean#L21-L31">OpenAI’s verified spectral inequality</a>. It compares information gathered one prime at a time with a global measure of size called a height. The project began with a much simpler observation. Two different integer bases must be at least one unit apart. That gap tells us just how strong a height estimate we need.</p>
+    <p>For exponents at least seven, the gap and the height estimate give incompatible bounds on the same product. The borderline case is seven. A strict inequality there makes all the difference.</p>
+    <aside id="credits" aria-label="Project credits">
+      <h3>Who did what</h3>
+      <p><strong>Bartosz Naskręcki (BN)</strong> coordinated the project, reviewed the mathematical argument and its exposition, and brought this reader online.</p>
+      <p><a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/README.md#L1-L7">OpenAI</a> credits an internal AI model for its manuscripts and proof artifacts. The spectral comparison and the bound for four-full sums come from that work. The classical cases use Mathlib.</p>
+      <p>The direct derivation from these results and the accompanying exposition were generated in this project. The project used <strong>Astra 6.3</strong> to optimize the full derivation of Fermat’s Last Theorem. Each reading identifies the source of the step it explains.</p>
+    </aside>
+  </div>
+</section>
+<section class="light" id="argument">
+  <div class="wrap proofblock">
+    <div class="cap">02 &nbsp; / &nbsp; The argument</div>
+    <h2>One product, two bounds</h2>
+    <p class="setup">Suppose <i>x</i><sup>n</sup> + <i>y</i><sup>n</sup> = <i>z</i><sup>n</sup> with <i>n</i> ≥ 7 and 0 &lt; <i>x</i> ≤ <i>y</i> &lt; <i>z</i>. Divide out the common factor so the three bases are pairwise coprime. Write <span class="nowrap"><i>A</i> = <i>x</i><sup>n</sup></span>, <span class="nowrap"><i>B</i> = <i>y</i><sup>n</sup></span> and <span class="nowrap"><i>C</i> = <i>z</i><sup>n</sup></span>. Then <span class="nowrap"><i>A</i> + <i>B</i> = <i>C</i></span>.</p>
+    <div class="bounds">
+      <div>
+        <h3>The gap between powers</h3>
+        <div class="equation">(<i>AB</i>)<sup>7</sup> <em>≥</em> <i>C</i><sup>13</sup></div>
+        <p>Even the largest possible <i>y</i> is at most <i>z</i> − 1. Thus <i>A</i> is at least the difference between two consecutive <i>n</i>th powers. This gives a lower bound for <i>AB</i>.</p>
+        <a class="go" href="proof.html#p=fermat,large,gap">Lemma 2.2 <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h3>The spectral estimate</h3>
+        <div class="equation">(<i>AB</i>)<sup>7</sup> <em>&lt;</em> <i>C</i><sup>13</sup></div>
+        <p>Every prime dividing <i>ABC</i> occurs at least seven times. The project applies <a href="proof.html#p=fermat,large,bound,height,spectral">OpenAI’s inequality</a> in three directions, one for each summand and one for the sum. The resulting upper bound is strict.</p>
+        <a class="go" href="proof.html#p=fermat,large,bound">Theorem 1.2 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="asideproof">
+      <p>These bounds contradict each other, even when <i>n</i> = 7.</p>
+      <details>
+        <summary>Where do the exponents 7 and 13 come from?</summary>
+        <p>Since <i>z</i> ≥ <i>y</i> + 1, the binomial theorem gives <i>A</i> = <i>z</i><sup>n</sup> − <i>y</i><sup>n</sup> ≥ <i>ny</i><sup>n−1</sup>. Multiply by <i>z</i> to get <i>zA</i> ≥ <i>nB</i>. Since <i>C</i> ≤ 2<i>B</i>, we have <span class="nowrap"><i>C</i><sup>2</sup> ≤ 4<i>B</i><sup>2</sup> ≤ <i>zAB</i></span>. Raise this to the seventh power and use <i>z</i><sup>7</sup> ≤ <i>C</i>. Cancelling one factor of <i>C</i> leaves 14 − 1 = 13.</p>
+        <p>On the other side, the spectral calculation gives <i>q</i> log(<i>ABC</i>) &lt; log <i>C</i> with <i>q</i> &gt; 7/20. Thus 7 log(<i>AB</i>) &lt; (20 − 7) log <i>C</i>. The same 13 appears again. <a href="proof.html#p=fermat,large,bound,height">See the calculation.</a></p>
+      </details>
+      <details>
+        <summary>What do the three directions and jets do?</summary>
+        <p>Take the vector (<i>A</i>, <i>C</i>). Its determinants with (0, 1), (1, 1) and (1, 0) are <i>A</i>, −<i>B</i> and −<i>C</i>. Each direction reveals the prime factors of one term. The quadratic form <i>s</i><sup>2</sup> − <i>st</i> + <i>t</i><sup>2</sup> takes the value one in all three directions. That gives them equal cost in the height estimate.</p>
+        <p>The estimate asks how much divisibility survives an approximate derivative called a jet. Of every seven factors of a prime, at least six survive. The ratio 6/7 controls an entire interval in the calculation. <a href="sources.html#jets">Follow the example of 128/37 and see the graph.</a></p>
+      </details>
+      <details>
+        <summary>What happens for exponents 3, 4, 5 and 6?</summary>
+        <p><a href="proof.html#p=fermat,five">Fifth powers</a> require another estimate. A consequence of the spectral theorem and OpenAI’s cyclic cover argument gives <i>z</i><sup>5</sup> &lt; 2<sup>74</sup>, so <i>z</i> ≤ 28,526. Congruences modulo 101<sup>5</sup> and 41 finish the proof.</p>
+        <p>Mathlib supplies the classical results for <a href="proof.html#p=fermat,cube">cubes</a> and <a href="proof.html#p=fermat,four">fourth powers</a>. A sixth power is the cube of a square, so the case of exponent three also rules out exponent six.</p>
+      </details>
+    </div>
+    <a class="button dark" href="proof.html">Explore all 35 readings <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<section class="chapter wrap" id="verification">
+  <div class="side">
+    <div class="cap">03 &nbsp; / &nbsp; Verification</div>
+    <h2>All exponents, from three on</h2>
+    <a class="go" href="sources.html#lean">What the kernel checked <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="prose">
+    <p class="first">The spectral inequality has a Lean proof. So does the complete deduction of Fermat’s Last Theorem presented here. The final declaration is</p>
+    <pre><code>FermatGap.Direct.fermat : FermatLastTheorem</code></pre>
+    <p>The project’s recorded Lean 4.33.1 kernel replay checked this theorem and all its dependencies, 120,976 declarations in total. The proof uses the <a href="proof.html#p=fermat,large,bound,height,spectral">single-interval spectral inequality</a> and the <a href="proof.html#p=fermat,five,limit,fourfull">four-full bound</a>. It assumes neither <i>abc</i> nor Beal’s conjecture and uses neither OpenAI’s final Beal theorem nor its Fermat corollary.</p>
+    <p>Each of the 35 readings explains why it uses the preceding results and where the argument goes next. The <a href="fermat.pdf#page=16">dependency index</a> gives both directions for all 74 connections. For a first example, <a href="sources.html#jets">follow a jet from its definition to the integral</a>.</p>
+    <p class="fine">This site publishes the mathematical explanation and selected Lean passages. The complete project sources and replay archive remain private. The check covers the formal proof. The English exposition, including alternative proofs of some intermediate steps, is open to human review.</p>
+  </div>
+</section>
+<section class="chapter wrap history" id="history">
+  <div class="side">
+    <div class="cap">04 &nbsp; / &nbsp; Historical context</div>
+    <h2>Other routes to Fermat</h2>
+  </div>
+  <div class="prose">
+    <h3>The modular proof</h3>
+    <p>Frey, Serre and Ribet connected a hypothetical counterexample to a semistable elliptic curve over the rationals that could not be modular. In 1995, <a href="https://annals.math.princeton.edu/1995/141-3/p01">Andrew Wiles</a> and, in a companion paper, <a href="https://annals.math.princeton.edu/1995/141-3/p02">Richard Taylor and Wiles</a> established the modularity needed to exclude such a curve.</p>
+    <h3>Formal proofs in Lean</h3>
+    <p><a href="https://github.com/ImperialCollegeLondon/FLT">Kevin Buzzard’s team at Imperial College London</a> is formalizing a modern version of the modular proof. In September 2026, <a href="https://github.com/anthropics/fermats-last-theorem">Anthropic released a complete Lean proof</a> along the modular route, building in part on the Imperial project. <a href="https://math.mit.edu/~drew/flt/">Andrew Sutherland records the independent checks at MIT</a>.</p>
+    <p><a href="https://axiommath.ai/research/primes-almost-surely-partially-regular/">Axiom’s work on partially regular primes</a> follows a different strand of the history, the study of cyclotomic fields inspired by Kummer’s work on Fermat.</p>
+    <h3>Why <i>abc</i> enters the story</h3>
+    <p>The radical of an integer is the product of its distinct prime factors. For a primitive Fermat solution, the radical of <i>ABC</i> is at most <i>xyz</i>, which is less than <i>z</i><sup>3</sup>. But <i>C</i> itself is <i>z</i><sup>n</sup>. The usual <i>abc</i> conjecture would bound <i>C</i> in terms of that radical and rule out sufficiently large exponents. For instance, an estimate of the form <i>C</i> ≤ <i>K</i> rad(<i>ABC</i>)<sup>2</sup> would give <i>z</i><sup>n−6</sup> &lt; <i>K</i>. The size of <i>K</i> matters for small exponents.</p>
+    <p>Here the prime multiplicities enter the spectral estimate directly. Its precise numerical bound already works at seven. Three papers illustrate the older approach and the importance of explicit constants.</p>
+    <ol class="refs">
+      <li><a href="https://dms.umontreal.ca/~andrew/PDF/GenFerm.pdf">On the number of solutions to the generalized Fermat equation</a><span>Andrew Granville · 1995</span>For fixed coefficients, <i>abc</i> would exclude solutions with sufficiently large exponents.</li>
+      <li><a href="https://doi.org/10.4064/aa155-4-6">Baker’s explicit <i>abc</i>-conjecture and applications</a><span>Shanta Laishram and T. N. Shorey · 2012 · Theorem 3</span>Assuming Baker’s stronger explicit inequality, the authors restrict the possible exponent triples in the generalized Fermat equation.</li>
+      <li><a href="https://pure.mpg.de/pubman/item/item_3189879_3/component/file_3189880/Chim-Shorey-Sinha_On%20Bakers%20explicit%20abc-conjecture_oa_2019.pdf">On Baker’s explicit <i>abc</i>-conjecture</a><span>Kwok Chi Chim, Tarlok N. Shorey and Sneh Bala Sinha · Preprint · Theorem 1.6</span>The authors sharpen those conditional bounds and further restrict the exponent triples.</li>
+    </ol>
+    <h3>The spectral route</h3>
+    <p>On 14 December 2026, OpenAI published its <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/README.md#L3-L9">work on Beal’s conjecture</a> with a <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md#L10-L14">guide to the accompanying Lean development</a>. The present project takes two estimates from that development and specializes them to equal exponents.</p>
+  </div>
+</section>
 </main>
-<noscript><style>#stage,.bar{display:none}</style><p style="padding:2rem;font-family:sans-serif"><a href="fermat.pdf">Read the complete seminar paper as a PDF</a>. Enable JavaScript for the interactive proof.</p></noscript>
+<footer class="night" id="projects">
+  <div class="wrap">
+    <div class="cap gold">More from Bartosz Naskręcki</div>
+    <h2>Projects &amp; research skills</h2>
+    <div class="projects">
+      <a href="https://nasqret.github.io/riemann-rev/writeup/browse/layers/index.html"><small>Interactive reader</small><strong>riemann-rev</strong><span>Explore the announced proof of the Riemann hypothesis in the reader that inspired this one.</span></a>
+      <a href="https://github.com/nasqret/readback"><small>Research skill</small><strong>Readback</strong><span>Translate a compiled Lean development into mathematical prose tied to its source lines.</span></a>
+      <a href="https://github.com/nasqret/labyrinth-exploration"><small>Research skill</small><strong>Labyrinth exploration</strong><span>Keep track of proved results, failed approaches and open questions as research develops.</span></a>
+      <a href="https://github.com/nasqret/eml-formalization"><small>Lean formalization</small><strong>Elementary functions</strong><span>See how one binary operator suffices to express all elementary functions.</span></a>
+      <a href="https://github.com/nasqret/seminar-deep-study"><small>Teaching skill</small><strong>Seminar deep study</strong><span>Turn a paper into a seminar with checked computations, notes and slides.</span></a>
+      <a href="https://github.com/nasqret/live-workshop-skill"><small>Teaching skill</small><strong>Live workshop</strong><span>Build a searchable Jupyter Book from a lecture as it happens.</span></a>
+    </div>
+    <div class="base"><a href="https://github.com/nasqret">Bartosz Naskręcki ↗</a><a href="proof.html">Read the proof</a><a href="sources.html">Sources &amp; Lean</a><a href="https://github.com/nasqret/flt-short">GitHub ↗</a><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
 </body>
 </html>

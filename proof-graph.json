@@ -1,0 +1,568 @@
+{
+  "root": "fermat",
+  "scope": "Dependencies of the exposition. Each use explains why the cited result enters the argument. This is not a Lean kernel export.",
+  "nodes": {
+    "full": {
+      "number": 1,
+      "title": "Primitive sums and full powers",
+      "role": "Coprimality separates the three sets of prime divisors. Fullness puts a lower bound on each nonzero multiplicity.",
+      "uses": {},
+      "usedBy": [
+        "bound",
+        "reduce",
+        "size",
+        "vectors",
+        "fourfull",
+        "limit",
+        "modp"
+      ],
+      "passages": [
+        "full"
+      ]
+    },
+    "bound": {
+      "number": 2,
+      "title": "The strict upper bound",
+      "role": "The strict upper bound contradicts the gap estimate even at exponent seven.",
+      "uses": {
+        "full": "Primitivity and seven-fold divisibility are the two hypotheses.",
+        "height": "The comparison bounds the logarithm of the product of all three terms.",
+        "integral": "A coefficient greater than 7/20 gives the required exponent 13 after subtraction."
+      },
+      "usedBy": [
+        "large"
+      ],
+      "passages": [
+        "bound",
+        "strict"
+      ]
+    },
+    "fermat": {
+      "number": 3,
+      "title": "Fermat’s Last Theorem",
+      "role": "Every exponent from three on occurs in one of four cases.",
+      "uses": {
+        "large": "One comparison rules out every exponent at least seven.",
+        "five": "A bounded congruence argument excludes fifth powers.",
+        "cube": "The cubic descent also excludes sixth powers by squaring the bases.",
+        "four": "A fourth power is a square, so the stronger quartic descent suffices."
+      },
+      "usedBy": [],
+      "passages": [
+        "fermat",
+        "closing"
+      ]
+    },
+    "reduce": {
+      "number": 4,
+      "title": "Primitive reduction",
+      "role": "Dividing out a common factor leaves three pairwise coprime powers.",
+      "uses": {
+        "full": "The reduced equation meets the definition of a primitive sum and its product is full to the original exponent."
+      },
+      "usedBy": [
+        "large",
+        "five",
+        "cube"
+      ],
+      "passages": [
+        "reduce"
+      ]
+    },
+    "gap": {
+      "number": 5,
+      "title": "The gap between powers",
+      "role": "The integer gap gives the lower bound without any information about prime factors.",
+      "uses": {},
+      "usedBy": [
+        "large"
+      ],
+      "passages": [
+        "gap"
+      ]
+    },
+    "large": {
+      "number": 6,
+      "title": "Exponents at least seven",
+      "role": "The lower and upper bounds on the same product are incompatible.",
+      "uses": {
+        "reduce": "Remove the common factor before applying the height bound.",
+        "gap": "The gap gives the weak lower bound.",
+        "bound": "The strict upper bound excludes equality at the endpoint."
+      },
+      "usedBy": [
+        "fermat"
+      ],
+      "passages": [
+        "large"
+      ]
+    },
+    "jet": {
+      "number": 7,
+      "title": "Jets and the two local bounds",
+      "role": "The ordinary bound tests a number. The second tests its image under every approximate derivation. Both tests are required for each local slope.",
+      "uses": {},
+      "usedBy": [
+        "jetloss",
+        "directions",
+        "spectral"
+      ],
+      "passages": [
+        "jet"
+      ]
+    },
+    "jetloss": {
+      "number": 8,
+      "title": "Loss of one prime factor",
+      "role": "If a prime occurs at least seven times in the numerator of a reduced slope, at least six sevenths of the multiplicity survive every jet.",
+      "uses": {
+        "jet": "The two error inequalities bound the jet of a prime power and justify division by a unit."
+      },
+      "usedBy": [
+        "size",
+        "local"
+      ],
+      "passages": [
+        "jetloss"
+      ]
+    },
+    "band": {
+      "number": 9,
+      "title": "Places and interval",
+      "role": "Local degrees prevent counting a prime more than once. The endpoints determine the width, the ratio and the constant on the right.",
+      "uses": {},
+      "usedBy": [
+        "directions",
+        "metric",
+        "spectral",
+        "size",
+        "local",
+        "error"
+      ],
+      "passages": [
+        "band"
+      ]
+    },
+    "directions": {
+      "number": 10,
+      "title": "Admissibility and stability",
+      "role": "Admissibility tests each slope separately. Stability prevents the weight from concentrating on one line.",
+      "uses": {
+        "band": "The local degrees weight the sum, and the interval width gives its strict threshold.",
+        "jet": "Every jet must pass the second test, including at the places with zero weights."
+      },
+      "usedBy": [
+        "metric",
+        "spectral",
+        "vectors",
+        "local",
+        "stable"
+      ],
+      "passages": [
+        "directions"
+      ]
+    },
+    "metric": {
+      "number": 11,
+      "title": "Matrix, height and local terms",
+      "role": "The same matrix determines both the global height and the cost of each local direction.",
+      "uses": {
+        "band": "The endpoints bound the integral and the field determines the embeddings to average over.",
+        "directions": "The selected direction sets the cost. The two slope bounds and the weight determine the integrand."
+      },
+      "usedBy": [
+        "spectral",
+        "local",
+        "form"
+      ],
+      "passages": [
+        "metric"
+      ]
+    },
+    "spectral": {
+      "number": 12,
+      "title": "The spectral comparison",
+      "role": "The comparison puts a global upper bound on the sum of the local contributions. It is also an input to the four-full theorem.",
+      "uses": {
+        "band": "The local degrees give the averaging weights. The interval contributes its width, ratio and normalization.",
+        "directions": "A permitted family has to pass both the local slope tests and a uniform test over all lines.",
+        "metric": "The integral, common divisibility, direction cost and height give the four terms in the comparison.",
+        "jet": "The bound for every jet is what permits the third entry in the minimum defining the integral."
+      },
+      "usedBy": [
+        "height",
+        "fourfull"
+      ],
+      "passages": [
+        "spectral"
+      ]
+    },
+    "size": {
+      "number": 13,
+      "title": "Choice of constants",
+      "role": "The constants convert the loss of one power at a prime into the ratio 6/7 and set the scale of the integral.",
+      "uses": {
+        "full": "Every prime of the sum occurs at least seven times. In particular the largest term is at least 128.",
+        "jetloss": "Losing at most one power out of seven permits a uniform fraction of 6/7.",
+        "band": "The interval from one to two gives width 1/2 and ratio 2."
+      },
+      "usedBy": [
+        "integral",
+        "split",
+        "vectors",
+        "local",
+        "stable",
+        "height",
+        "error"
+      ],
+      "passages": [
+        "size"
+      ]
+    },
+    "integral": {
+      "number": 14,
+      "title": "Evaluating the integral",
+      "role": "The lower estimate gives the exponent 13. The upper estimate settles the range where stability might fail.",
+      "uses": {
+        "size": "The prescribed weight and the jet bound determine both points at which the minimum changes."
+      },
+      "usedBy": [
+        "bound",
+        "split",
+        "height"
+      ],
+      "passages": [
+        "integral"
+      ]
+    },
+    "split": {
+      "number": 15,
+      "title": "The two ranges",
+      "role": "A small product already gives the desired bound. In the complementary range the three directions satisfy stability.",
+      "uses": {
+        "integral": "The upper bound 3/8 for the coefficient suffices for the small product.",
+        "size": "The two logarithms record the product of the summands and the size of their sum."
+      },
+      "usedBy": [
+        "stable",
+        "height"
+      ],
+      "passages": [
+        "split"
+      ]
+    },
+    "vectors": {
+      "number": 16,
+      "title": "Three local slopes",
+      "role": "The choice of two vectors makes each numerator the relevant term up to sign, with denominator prime to the chosen prime.",
+      "uses": {
+        "directions": "The determinant formula tells us how to choose the slope and its denominator.",
+        "full": "Coprimality makes the denominators units.",
+        "size": "The constants specify the weight and both local bounds."
+      },
+      "usedBy": [
+        "local",
+        "stable",
+        "form"
+      ],
+      "passages": [
+        "vectors"
+      ]
+    },
+    "local": {
+      "number": 17,
+      "title": "Adding the prime contributions",
+      "role": "The local integrals add to a constant times the logarithm of the product of all three integers.",
+      "uses": {
+        "vectors": "Each slope has numerator of exactly the required prime order.",
+        "jetloss": "Division by the unit denominator preserves the estimate for every jet.",
+        "metric": "Substitution in the integral factors out the logarithmic multiplicity.",
+        "size": "The remaining integral is the same at every prime.",
+        "band": "The weights above one rational prime sum to one.",
+        "directions": "The two bounds and nonzero denominator prove admissibility, including off the support."
+      },
+      "usedBy": [
+        "height"
+      ],
+      "passages": [
+        "local"
+      ]
+    },
+    "stable": {
+      "number": 18,
+      "title": "Uniform stability",
+      "role": "One test line can penalize only one of the three directions. The remaining weight exceeds the interval width.",
+      "uses": {
+        "vectors": "The three determinant directions are pairwise distinct.",
+        "directions": "Parallelism determines which weights enter with a minus sign.",
+        "size": "The lower bound on the logarithm of the largest term makes the margin strict.",
+        "split": "The large-product hypothesis gives enough positive weight."
+      },
+      "usedBy": [
+        "height"
+      ],
+      "passages": [
+        "stable"
+      ]
+    },
+    "form": {
+      "number": 19,
+      "title": "The common cost",
+      "role": "The inverse quadratic form assigns one cost to all three directions, so this cost factors out of the sum.",
+      "uses": {
+        "metric": "The integral vectors must realize the Hermitian matrix and contain every conjugate.",
+        "vectors": "The three directions determine the desired inverse form up to scale."
+      },
+      "usedBy": [
+        "height"
+      ],
+      "passages": [
+        "form",
+        "cost"
+      ]
+    },
+    "height": {
+      "number": 20,
+      "title": "The logarithmic bound",
+      "role": "Subtracting the common direction cost from the integral leaves a positive multiple of the logarithm of the product.",
+      "uses": {
+        "local": "The prime contributions sum to the required logarithm and the local conditions hold.",
+        "stable": "The comparison requires a single strict margin for all test lines.",
+        "form": "This gives the determinant and one common value of the direction cost.",
+        "spectral": "Apply the one-interval inequality to the constructed data.",
+        "error": "The remaining real terms have strictly negative sum.",
+        "split": "Only the large-product range requires the spectral comparison.",
+        "integral": "The upper estimate for the coefficient handles the small-product range.",
+        "size": "The notation fixes the two logarithms, the weight, the interval and the coefficient."
+      },
+      "usedBy": [
+        "bound"
+      ],
+      "passages": [
+        "height"
+      ]
+    },
+    "error": {
+      "number": 21,
+      "title": "Sign of the real error",
+      "role": "A negative remainder turns the non-strict comparison into a strict logarithmic inequality.",
+      "uses": {
+        "size": "The largest term is at least 128, which bounds the error coming from its inverse square.",
+        "band": "The interval normalization supplies Euler’s constant and the logarithm of twice pi."
+      },
+      "usedBy": [
+        "height"
+      ],
+      "passages": [
+        "error"
+      ]
+    },
+    "fourfull": {
+      "number": 22,
+      "title": "The four-full bound",
+      "role": "This estimate bounds the three fifth powers themselves. Taking fifth roots then bounds their bases.",
+      "uses": {
+        "spectral": "The spectral comparison and the local cyclic estimate together give the global hypothesis of the rational bounds.",
+        "full": "Every prime factor of each term must occur at least four times."
+      },
+      "usedBy": [
+        "limit"
+      ],
+      "passages": [
+        "fourfull"
+      ]
+    },
+    "limit": {
+      "number": 23,
+      "title": "Fifth roots of the bound",
+      "role": "The bound on the bases is small enough to turn a congruence of two products into an equality.",
+      "uses": {
+        "fourfull": "Apply the bound to the three fifth powers before taking roots.",
+        "full": "Every fifth power is four-full."
+      },
+      "usedBy": [
+        "five",
+        "identify"
+      ],
+      "passages": [
+        "limit"
+      ]
+    },
+    "modp": {
+      "number": 24,
+      "title": "Separation modulo 101",
+      "role": "The residue classes force exactly one base to be divisible by 101. The other two give a tenth root of unity.",
+      "uses": {
+        "full": "Pairwise coprimality rules out two bases divisible by 101."
+      },
+      "usedBy": [
+        "five"
+      ],
+      "passages": [
+        "modp"
+      ]
+    },
+    "lift": {
+      "number": 25,
+      "title": "Lifting to the fifth power of 101",
+      "role": "The cofactor of the difference of two tenth powers is a unit. The congruence of the two units therefore lifts uniquely.",
+      "uses": {},
+      "usedBy": [
+        "five",
+        "identify"
+      ],
+      "passages": [
+        "lift"
+      ]
+    },
+    "five": {
+      "number": 26,
+      "title": "Fifth powers",
+      "role": "The height bound and two small primes exclude the one exponent left between four and seven apart from six.",
+      "uses": {
+        "limit": "All bases lie below the threshold for rational reconstruction.",
+        "modp": "Separate the divisible base and obtain the tenth-power congruence on the other two.",
+        "ratios": "Choose a representative of their quotient modulo 101.",
+        "lift": "Lift the congruence of the cross products.",
+        "identify": "The height bound forces equality of the two cross products, leaving one pair.",
+        "mod41": "The last pair cannot be completed by any fifth power.",
+        "reduce": "Coprime bases are needed for both the height bound and reconstruction."
+      },
+      "usedBy": [
+        "fermat"
+      ],
+      "passages": [
+        "five"
+      ]
+    },
+    "ratios": {
+      "number": 27,
+      "title": "Ten representatives",
+      "role": "The table gives all possible residues with representatives small enough to recover a rational number.",
+      "uses": {},
+      "usedBy": [
+        "five",
+        "identify"
+      ],
+      "passages": [
+        "ratios"
+      ]
+    },
+    "identify": {
+      "number": 28,
+      "title": "Recovering the fraction",
+      "role": "The products are too small to differ by a nonzero multiple of the modulus. The reduced fractions are equal.",
+      "uses": {
+        "ratios": "Only the ten tabulated residues need to be considered.",
+        "lift": "The congruence of the cross products holds modulo the fifth power of 101.",
+        "limit": "The bound on both bases puts the two positive cross products below the modulus."
+      },
+      "usedBy": [
+        "five"
+      ],
+      "passages": [
+        "identify"
+      ]
+    },
+    "mod41": {
+      "number": 29,
+      "title": "The obstruction modulo 41",
+      "role": "The one surviving pair gives three possible residues for the missing fifth power. None is a fifth power modulo 41.",
+      "uses": {},
+      "usedBy": [
+        "five"
+      ],
+      "passages": [
+        "mod41"
+      ]
+    },
+    "cube": {
+      "number": 30,
+      "title": "Cubes and sixth powers",
+      "role": "Descent at the prime above three rules out cubes. The same result applies to squares of the original bases at exponent six.",
+      "uses": {
+        "ramified": "The orders of the three factors single out one factor for descent.",
+        "factor": "Cube extraction produces a second equation with a unit coefficient.",
+        "decrease": "Absorb the unit and lower the positive multiplicity by one.",
+        "reduce": "Start with a primitive solution so that the factors are coprime away from the prime above three."
+      },
+      "usedBy": [
+        "fermat"
+      ],
+      "passages": [
+        "cube"
+      ]
+    },
+    "ramified": {
+      "number": 31,
+      "title": "Orders above three",
+      "role": "The distinguished factor has order three times the multiplicity minus two. The other two factors each have order one.",
+      "uses": {},
+      "usedBy": [
+        "cube",
+        "factor",
+        "decrease"
+      ],
+      "passages": [
+        "ramified"
+      ]
+    },
+    "factor": {
+      "number": 32,
+      "title": "Extracting cubes",
+      "role": "After removing the ramified prime, unique factorization produces three coprime cubes up to units.",
+      "uses": {
+        "ramified": "The exact orders determine the remaining power of the ramified prime."
+      },
+      "usedBy": [
+        "cube",
+        "decrease"
+      ],
+      "passages": [
+        "factor"
+      ]
+    },
+    "decrease": {
+      "number": 33,
+      "title": "Strict cubic descent",
+      "role": "The remaining unit is a sign, yielding a new solution with smaller positive multiplicity.",
+      "uses": {
+        "factor": "The factored equation identifies the unit to eliminate.",
+        "ramified": "The congruence for cubes forces the unit to be a sign and the original order is at least two."
+      },
+      "usedBy": [
+        "cube"
+      ],
+      "passages": [
+        "decrease"
+      ]
+    },
+    "four": {
+      "number": 34,
+      "title": "Fourth powers",
+      "role": "The stronger equation with a square on the right leads to a smaller positive solution.",
+      "uses": {
+        "triangle": "The first parametrization gives two squares. The second constructs a smaller hypotenuse for the descent."
+      },
+      "usedBy": [
+        "fermat"
+      ],
+      "passages": [
+        "four",
+        "descent4"
+      ]
+    },
+    "triangle": {
+      "number": 35,
+      "title": "Primitive right triangles",
+      "role": "Factoring the square of half the even leg gives coprime parameters of opposite parity.",
+      "uses": {},
+      "usedBy": [
+        "four"
+      ],
+      "passages": [
+        "descent4"
+      ]
+    }
+  }
+}

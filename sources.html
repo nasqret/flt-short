@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where OpenAI’s work enters the proof · Fermat’s Last Theorem</title>
+<meta name="description" content="The two OpenAI height results used in this deduction of Fermat’s Last Theorem, the classical cases, and the scope of the Lean kernel replay.">
+<link rel="canonical" href="https://nasqret.github.io/flt-short/sources.html">
+<style>
+@font-face{font-family:NewCM;src:url("assets/fonts/NewCM10-Book.otf") format("opentype");font-display:swap}
+@font-face{font-family:NewCM;src:url("assets/fonts/NewCM10-Bold.otf") format("opentype");font-weight:700;font-display:swap}
+:root{--ink:#1f2933;--muted:#4b6172;--blue:#174e7f;--pine:#095644;--line:#d6e0e7;--sans:system-ui,-apple-system,sans-serif}
+html{scroll-padding-top:18px}
+body{margin:0;color:var(--ink);font:1.16rem/1.53 NewCM,Georgia,serif}
+nav{display:flex;gap:.45rem 1.15rem;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding:.8rem clamp(1rem,4vw,3rem);font:550 .84rem var(--sans)}
+nav a:first-child{margin-right:auto;font:700 1.16rem NewCM,Georgia,serif;color:#1b3348;text-decoration:none}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid #197458;outline-offset:3px}
+main{width:min(47rem,90%);margin:clamp(2rem,4vw,3.8rem) auto 4rem}
+.kicker,.tag{font:680 .74rem/1.36 var(--sans);color:var(--pine)}
+.kicker{letter-spacing:.11em;text-transform:uppercase}
+h1,h2,h3{line-height:1.18;color:#172e42;text-wrap:balance}
+h1{font-size:clamp(2rem,4vw,2.7rem);margin:.55rem 0 1rem}
+h2{font-size:1.62rem;margin:0 0 .7rem}
+h3{font-size:1.3rem;margin:.5rem 0}
+p{margin:.5rem 0 .9rem}
+article,section{border-top:1px solid var(--line);margin:1.5rem 0 0;padding-top:1.4rem}
+.tag{display:inline-block;background:#e0f3eb;padding:.22rem .48rem;border-radius:.28rem}
+.classical{color:#544384;background:#f0ecfb}
+.jump{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font:600 .85rem/1.45 var(--sans)}
+.inset{font:.92rem/1.55 var(--sans);background:#eff6f4;border-left:3px solid #32826c;padding:.85rem 1.1rem;margin:1.25rem 0}
+.inset a{color:var(--pine)}
+code{font: .84em/1.45 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;white-space:normal;color:#3b3869}
+pre{margin:1rem 0;background:#f4f6fa;border:1px solid var(--line);padding:.8rem 1rem;border-radius:.4rem;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{font-size:.87rem;white-space:pre-wrap}
+sup{font-size:.68em}
+.compact,footer{font:.875rem/1.57 var(--sans);color:var(--muted)}
+dl{display:grid;grid-template-columns:9rem 1fr;gap:.65rem .75rem;margin:.95rem 0}
+dt{font-weight:650;color:#253f56}
+dd{margin:0;min-width:0}
+footer{padding-top:1.2rem;border-top:1px solid var(--line);margin-top:1.4rem}
+@media(max-width:560px){body{font-size:1.08rem}nav a:first-child{flex-basis:100%}dl{grid-template-columns:1fr;gap:.2rem}dd{margin-bottom:.55rem}}
+@media print{body{font-size:11pt}nav,.jump,footer{display:none}main{width:100%;margin:0}article,section,pre{break-inside:avoid}h1{font-size:22pt}.compact,.inset{font-size:9.5pt}a{text-decoration:none;color:inherit}}
+.jet-chart{margin:1rem auto 1.75rem;max-width:37rem}.jet-chart svg{width:100%;height:auto}.jet-chart figcaption{font-size:.92rem;line-height:1.55}#jets h3{margin:1.5rem 0 .4rem;font:600 1.05rem/1.35 var(--sans)}#jets h3+p{margin-top:0}</style>
+</head>
+<body>
+<nav aria-label="Proof and source guide">
+<a href="index.html">← Fermat’s Last Theorem</a><a href="proof.html">Read the proof</a><a href="#openai">OpenAI results</a><a href="#jets">Jet example</a><a href="#lean">Lean verification</a><a href="fermat.pdf">Seminar paper</a>
+</nav>
+<main>
+<header>
+<div class="kicker">Sources of the proof &nbsp; / &nbsp; December 2026</div>
+<h1>Where OpenAI’s work enters the proof</h1>
+<p>For exponents at least seven, the gap between consecutive powers gives a lower bound. OpenAI’s spectral comparison supplies the main ingredient for an upper bound that contradicts it. For exponent five, a second result from the same development makes a congruence argument possible.</p>
+<p class="compact"><a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/README.md#L1-L7">OpenAI attributes the underlying manuscripts and proof artifacts to an internal AI model.</a> We use the Lean development accompanying the <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/README.md#L3-L9">14 December 2026 edition</a>. The theorem numbers below refer to the <a href="fermat.pdf">seminar paper</a>.</p>
+<div class="inset"><strong>Has the full argument been formalized?</strong> Yes. Both height results have Lean proofs. The final declaration covers every natural exponent from three on and has no outstanding conjectural hypotheses. <a href="#lean">What the kernel replay checked</a></div>
+</header>
+<article id="openai">
+<span class="tag">OpenAI theorem &nbsp; · &nbsp; 3.4</span>
+<h2 style="margin-top:.65rem">Spectral comparison on one interval</h2>
+<p><strong>From OpenAI.</strong> The comparison bounds a weighted sum of local contributions by a global height. It applies to data satisfying explicit local and stability conditions. OpenAI supplies the definitions of jets, the admissibility and stability conditions, the height terms and the Lean proof of this inequality.</p>
+<p><strong>In this note.</strong> Take a primitive sum <i>A</i> + <i>B</i> = <i>C</i> in which every prime factor of <i>ABC</i> has multiplicity at least seven. The note chooses three directions, builds a quadratic form that gives them equal cost, and evaluates the integral on [1, 2). The resulting strict product estimate is (<i>AB</i>)<sup>7</sup> &lt; <i>C</i><sup>13</sup>. The elementary gap lemma gives the opposite inequality for a putative solution of exponent at least seven.</p>
+<div class="jump"><a href="proof.html#p=fermat,large,bound,height,spectral">Theorem 3.4</a><a href="proof.html#p=fermat,large,bound,height">Its application in Proposition 4.5</a><a href="proof.html#p=fermat,large,bound">Product estimate</a><a href="proof.html#p=fermat,large,gap">Gap lemma</a></div>
+<p class="compact">In Lean, <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Spectral.lean#L129-L131"><code>SpectralInequality</code></a> names the proposition. The declaration <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/SpectralBound/Inequality.lean#L21-L31"><code>Spectral.inequality</code></a> proves it. This is the single-interval form used here. OpenAI’s <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md#L10-L14">formalization guide</a> distinguishes the specific Lean results from the wider claims of the accompanying preprints.</p>
+</article>
+<article id="jets">
+<span class="tag">An example at the prime 2</span>
+<h2>How a jet changes the estimate</h2>
+<p>In Theorem 3.4 the word “jet” can be hard to find in the formula. Look for the number <i>d</i><sub>v</sub>. The proof first shows that <em>every</em> jet satisfies a bound with this exponent. After that, the inequality needs only its numerical value.</p>
+<h3>1. A slope with an odd denominator</h3>
+<p>Take 37 + 91 = 128. At the prime 2 the chosen slope is <i>t</i> = 128/37. The numerator is 2<sup>7</sup> and the denominator is odd, so |<i>t</i>|<sub>2</sub> = 2<sup>−7</sup>. This is the ordinary size estimate. <a href="proof.html#p=fermat,large,bound,height,local,vectors">How the vectors produce these slopes</a></p>
+<h3>2. Apply an arbitrary jet</h3>
+<p>A <a href="proof.html#p=fermat,large,bound,height,spectral,jet">jet</a> is a function <i>D</i> satisfying approximate sum and product rules. <a href="proof.html#p=fermat,large,bound,height,local,jetloss">Lemma 3.2</a> proves that the power of 2 in a fraction with odd denominator drops by at most one under <i>D</i>. Thus |<i>D</i>(128/37)|<sub>2</sub> ≤ 2<sup>−6</sup>. This works for every <i>D</i>. An exact derivative of a rational number would be zero, but the jet rules allow errors.</p>
+<h3>3. Translate the exponents into logarithms</h3>
+<p><a href="proof.html#p=fermat,large,bound,height,spectral,directions">Admissibility</a> requires the slope and its jet values to have absolute values at most exp(−<i>c</i><sub>v</sub>) and exp(−<i>d</i><sub>v</sub>) respectively. We may choose <i>c</i><sub>v</sub> = 7 log 2 and <i>d</i><sub>v</sub> = 6 log 2. At any multiplicity <i>m</i> ≥ 7 the inequality <i>m</i> − 1 ≥ 6<i>m</i>/7 gives the same choice of ratio.</p>
+<h3>4. See which term is smallest</h3>
+<p>With <i>k</i> = 27/40 and <i>w</i><sub>v</sub> = <i>kc</i><sub>v</sub>, the <a href="proof.html#p=fermat,large,bound,height,local">local integral</a> is <i>c</i><sub>v</sub> times the integral of the minimum of <i>ku</i>, 2 − <i>ku</i> and 6/7 against d<i>u</i>/<i>u</i><sup>2</sup> from 1 to 2. At <i>u</i> = 3/2, the three values are 81/80, 79/80 and <strong>6/7</strong>. The jet bound is the smallest.</p>
+<figure class="jet-chart">
+<svg viewBox="0 0 540 283" role="img" aria-labelledby="jt jd" xmlns="http://www.w3.org/2000/svg">
+<title id="jt">The minimum of the three terms from one to two</title>
+<desc id="jd">The lower line rises with ku, is constant at six sevenths between 80/63 and 320/189, and then falls with 2 minus ku.</desc>
+<g font-family="system-ui, sans-serif" font-size="15" fill="#243f52">
+<path d="M56 19V221H505" stroke="#799193" stroke-width="1.25" fill="none"/>
+<path d="M56 140.7143H502M176.35 140.7143V221M365.14 140.7143V221" stroke="#62887d" stroke-dasharray="4 4" fill="none"/>
+<path d="M56 186.25L502 17.5M56 23.75L502 192.5" stroke="#5b7ca1" stroke-width="1.7" fill="none"/>
+<path d="M56 186.25L176.35 140.7143H365.14L502 192.5V221H56Z" fill="#318376" opacity=".10"/>
+<path d="M56 186.25L176.35 140.7143M365.14 140.7143L502 192.5" stroke="#1b4e83" stroke-width="4" fill="none"/>
+<path d="M176.35 140.7143H365.14" stroke="#016a53" stroke-width="5"/>
+<g fill="#016a53"><circle cx="176.35" cy="140.7143" r="4.3"/><circle cx="365.14" cy="140.7143" r="4.3"/><circle cx="279" cy="140.7143" r="4.6" stroke="white" stroke-width="1.6"/></g>
+<g text-anchor="middle"><text x="56" y="245">1</text><text x="502" y="245">2</text><text x="176.35" y="245">80/63</text><text x="365.14" y="245">320/189</text><text x="279" y="180">u = 3/2</text><text x="272" y="97" font-weight="600" fill="#016a53">Jet bound</text></g>
+<text x="15" y="145" font-weight="600" fill="#016a53">6/7</text><text x="68" y="62">2 − ku</text><text x="464" y="59">ku</text><text x="516" y="226" font-style="italic">u</text>
+<path d="M279 162V149M272 105V132" stroke="#016a53" fill="none"/>
+</g></svg>
+<figcaption class="compact">The thick line is the minimum. The jet bound is active on the whole horizontal segment. The vertical scale starts above zero. <a href="proof.html#p=fermat,large,bound,integral">Evaluate the integral in Lemma 4.1</a>.</figcaption>
+</figure>
+<h3>5. Add the prime contributions</h3>
+<p>When the hypotheses hold at every prime, the normalized integral has the same value <i>J</i> at every contributing place. The weighted sum of the <i>c</i><sub>v</sub> is log(<i>ABC</i>). After subtracting the common direction cost, the left side becomes (<i>J</i> − <i>kδ</i>) log(<i>ABC</i>). <a href="proof.html#p=fermat,large,bound,height">Proposition 4.5</a> compares this with log <i>C</i>.</p>
+<p class="compact"><strong>Why this is a local example.</strong> In 37 + 91 = 128 the prime 7 occurs only once in 91. Lemma 3.2 gives only the exponent zero there. This triple illustrates the calculation at 2 and does not satisfy the global seven-full hypothesis.</p>
+<div class="jump"><a href="proof.html#p=fermat,large,bound,height,spectral">Back to Theorem 3.4</a><a href="fermat.pdf#page=16">Dependency index in the paper</a><a href="proof-graph.json">All 74 connections as JSON</a></div>
+</article>
+<article id="fourfull">
+<span class="tag">OpenAI theorem &nbsp; · &nbsp; 5.1</span>
+<h2 style="margin-top:.65rem">The bound for four-full sums</h2>
+<p><strong>From OpenAI.</strong> If three positive, pairwise coprime integers form a sum in any order, and every prime dividing any term occurs at least four times in that term, then the largest term is strictly less than 2<sup>74</sup>. The proof uses the same spectral inequality as Theorem 3.4 together with a local estimate for cyclic covers.</p>
+<p><strong>In this note.</strong> The formal argument translates the multiplicity condition into divisibility by fourth powers of primes. For a primitive solution in fifth powers it gives <i>z</i><sup>5</sup> &lt; 2<sup>74</sup>, so <i>z</i> ≤ 28,526. The argument then recovers a fraction modulo 101<sup>5</sup> and rules out the last possible pair modulo 41.</p>
+<div class="jump"><a href="proof.html#p=fermat,five,limit,fourfull">Theorem 5.1</a><a href="proof.html#p=fermat,five">Fifth powers</a></div>
+<p class="compact">The Lean proof combines <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/LocalEstimate.lean#L88-L104"><code>localBridge</code></a> with the spectral theorem through <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/Bridge.lean#L35-L65"><code>global_of_spectral</code></a>. The resulting global comparison supplies the hypothesis of <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/Rational.lean#L179-L189"><code>rationalBounds</code></a>. The field <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/RationalBounds.lean#L14-L17"><code>c4_lt</code></a> gives the stated bound. This exponent 74 comes from the Lean development.</p>
+</article>
+<article id="classical">
+<span class="tag classical">Classical · Mathlib</span>
+<h2 style="margin-top:.65rem">Cubes, fourth powers and sixth powers</h2>
+<p>For exponents three and four the formal proof invokes Mathlib. The reading gives the classical descents in mathematical language. Exponent six reduces to exponent three by squaring each base. These steps require no spectral estimate.</p>
+<div class="jump"><a href="proof.html#p=fermat,cube">Cubic descent</a><a href="proof.html#p=fermat,four">Fourth-power descent</a></div>
+</article>
+<section id="lean">
+<h2>What Lean checked</h2>
+<p>The final theorem in the namespace <code>FermatGap.Direct</code> supplies the two proved bounds to a deduction covering all exponents.</p>
+<pre><code>theorem fermat : FermatLastTheorem :=
+  assemble product_bound four_full</code></pre>
+<p>Here <a href="https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Basic.lean#L52-L64"><code>FermatLastTheorem</code></a> means that for all natural numbers <i>n</i> ≥ 3 and all nonzero natural numbers <i>x</i>, <i>y</i>, <i>z</i>, one has <i>x</i><sup>n</sup> + <i>y</i><sup>n</sup> ≠ <i>z</i><sup>n</sup>. The replay compared the theorem type with an independently written version of this formula. It also checked that the type differs from the false statement beginning at two.</p>
+<dl class="compact">
+<dt>Local replay</dt><dd>Lean 4.33.1 replayed the declarations in a fresh kernel environment. The final theorem and its dependencies comprise 120,976 declarations. The five conclusions checked together use 120,978 distinct declarations.</dd>
+<dt>Dependencies</dt><dd>The recorded checks required the spectral inequality and the cyclic bounds. They excluded OpenAI’s final Beal theorem and its Fermat corollary. The strict product estimate was checked separately without the cyclic rational bounds.</dd>
+<dt>Axioms</dt><dd>Only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> occurred. No unproved height hypothesis or placeholder axiom remains.</dd>
+<dt>Versions</dt><dd>The local port adapted 190 of 809 OpenAI modules to this Lean version and <a href="https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474">Mathlib revision 0df444a3</a>. The principal spectral statement and proof, cyclic bridge, local estimate and rational bounds match <a href="https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean">OpenAI revision d8a83e95</a>.</dd>
+<dt>Public scope</dt><dd>This page summarizes the project’s recorded check. The complete project sources and replay archive remain private. The public reader contains the proof in English, the closing declaration and excerpts from the cited public libraries. Independent reproduction of the full replay requires the project files.</dd>
+</dl>
+<p>Lean checked the formal derivation. The English text sometimes gives a different proof of an intermediate fact. For example, the note uses a geometric series to bound logarithms, while Lean applies proved estimates. The correspondence between prose and Lean remains a matter for mathematical review.</p>
+</section>
+<section id="labels">
+<h2>Reading the source labels</h2>
+<p>Each label tells you where the current step comes from. A step marked <strong>OpenAI theorem</strong> states an external result. <strong>OpenAI definitions</strong> identifies the framework for that result. The mixed label on Lemma 3.2 distinguishes OpenAI’s local lemmas from their use here.</p>
+<p><a href="index.html#credits">Project credits.</a> Bartosz Naskręcki coordinated this project and reviewed the argument and exposition. The project used Astra 6.3 to optimize the derivation from the cited Lean results.</p>
+<p><strong>In this note</strong> identifies the construction or deduction being explained. It makes no claim of historical priority. The arithmetic and classical labels identify the steps that can be read independently of the height theory. <strong>Lean ↓</strong> opens the corresponding declarations in each reading.</p>
+</section>
+<footer><a href="proof.html">Return to the proof</a> &nbsp;·&nbsp; <a href="https://github.com/nasqret/flt-short#formal-proof">Public repository</a> &nbsp;·&nbsp; <a href="assets/Source-credits.txt">Source credits</a></footer>
+</main>
+</body></html>
