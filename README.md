@@ -8,7 +8,7 @@ The formal target is `FermatGap.Direct.fermat : FermatLastTheorem`. The paper pr
 
 ## Project credits
 
-Bartosz Naskręcki (BN) coordinated this project, reviewed the original argument and its exposition, and brought the reader online. OpenAI’s verified spectral comparison is the key breakthrough behind this route. The project generated the direct derivation from the cited results and used Astra 6.3 to optimize it. Each reading identifies what comes from OpenAI, what comes from Anthropic and Mathlib, and what the note derives.
+Bartosz Naskręcki (BN) coordinated this project, reviewed the original argument and its exposition, and brought the reader online. OpenAI’s verified spectral comparison is the key breakthrough behind this route. The project generated the direct derivation from the cited results and used Astra 6.3 to optimize it. Each reading identifies what comes from OpenAI, what comes from Mathlib, and what the note derives.
 
 The frontispiece is an AI-generated illustration inspired by the three directions in the proof. It is an artistic interpretation.
 
@@ -20,17 +20,27 @@ The frontispiece is an AI-generated illustration inspired by the three direction
 
 Select a reference to open its proof beside the current one. Press **G** to go deeper, **M** for the map and **/** for search. The **Link** button copies the open path. Notes and reading progress stay in the browser. The six layers measure distance from the theorem in this exposition. They group many formal declarations into 35 readings.
 
-The [jet example](https://nasqret.github.io/flt-short/sources.html#jets) follows the slope 128/37 into the spectral integral. The [dependency index](https://nasqret.github.io/flt-short/fermat.pdf#page=17) links the 35 readings in both directions. The [reading graph](proof-graph.json) explains all 72 connections, separately from the Lean kernel dependencies.
+The [jet example](https://nasqret.github.io/flt-short/sources.html#jets) follows the slope 128/37 into the spectral integral. The [dependency index](https://nasqret.github.io/flt-short/fermat.pdf#page=16) links the 35 readings in both directions. The [reading graph](proof-graph.json) explains all 71 connections, separately from the Lean kernel dependencies.
 
 ## Formal proof
 
 The closing argument applies the product estimate and a separate proof for fifth powers. The formal theorem uses the [Mathlib definition](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Basic.lean#L52-L64) with nonzero natural bases and every natural exponent at least three. In particular it includes composite exponents.
 
 - Theorem 3.4 applies [spectral comparison on a single interval](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/SpectralBound/Inequality.lean#L21-L31).
-- Proposition 5.1 adapts [Anthropic’s individual fifth-power proof](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1948-L1989). Only Mathlib is imported by the adapted file. The [earlier edition](https://github.com/nasqret/flt-short/blob/84042b9d7bab4ec0a152448ad3f7d990d03bc847/fermat.pdf) gives an alternative based on a height bound and congruences.
+- Proposition 5.1 uses [GoldenFive.lean](GoldenFive.lean), a single descent for both parities. Its [integer and natural statements](https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L412-L435) import only Mathlib. The [earlier edition](https://github.com/nasqret/flt-short/blob/84042b9d7bab4ec0a152448ad3f7d990d03bc847/fermat.pdf) gives an alternative based on a height bound and congruences.
 - For exponents [three](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Three.lean#L751-L771) and [four](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Four.lean#L267-L271), the formal proof uses Mathlib. The reading gives the descents in ordinary mathematical language.
 
-The Lean 4.33.1 kernel replay checked 120,592 declarations, including the final theorem and its dependencies. The fifth-power result uses 15,535 declarations with none from OpenAI. The full proof and the product estimate reach exactly the same set of OpenAI declarations. The recorded axiom set was `propext`, `Classical.choice`, and `Quot.sound`. That run used a compatibility port of the cited OpenAI development, with edits to 190 of 809 modules. The links here point to the original public versions. This repository publishes the exposition and public source references. It omits the private project sources and replay archive, so this site alone cannot reproduce that run. The prose and its correspondence to Lean remain open to review.
+The Lean 4.33.1 kernel replay checked 120,462 declarations, including the final theorem and its dependencies. The fifth-power result uses 9,599 declarations with none from OpenAI. The full proof and the product estimate reach exactly the same set of OpenAI declarations. The recorded axiom set was `propext`, `Classical.choice`, and `Quot.sound`. That run used a compatibility port of the cited OpenAI development, with edits to 190 of 809 modules. The links here point to the original public versions. This repository publishes the exposition, GoldenFive.lean and public source references. The remaining project files and the full replay archive are private. The case of exponent five can be checked separately. The prose and its correspondence to Lean remain open to review.
+
+### Check exponent five
+
+Place [GoldenFive.lean](GoldenFive.lean) in the root of a Lean 4.33.1 project with [Mathlib at 0df444a3](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). Run
+
+~~~sh
+lake env lean GoldenFive.lean
+~~~
+
+The two final theorems are `FermatGap.Golden.integer_five` and `FermatGap.Golden.fifth_power`. The latter proves `FermatLastTheoremFor 5`. An [intermediate reading](https://github.com/nasqret/flt-short/blob/80f2382282faedaa3e6382854244dfb87964a72c/fermat.pdf) used Anthropic’s formalization of the classical case. The current file works directly over Mathlib.
 
 ## Offline reading and credits
 
@@ -40,6 +50,6 @@ The reader adapts [The proof in layers](https://github.com/nasqret/riemann-rev/t
 
 ## Lean excerpts
 
-Choose **Lean ↓** at the top of a reading to open its references. The 58 distinct numbered passages come from 10 public files. Each link identifies the original commit and line range. Every displayed public passage was compared with the cited source. The panels also identify local declarations by name. These notes explain the mathematical steps and do not claim a line-by-line formal verification of the prose.
+Choose **Lean ↓** at the top of a reading to open its references. The 61 distinct numbered passages come from 10 public files. Each link identifies the original commit and line range. Every displayed public passage was compared with the cited source. The panels also identify local declarations by name. These notes explain the mathematical steps and do not claim a line-by-line formal verification of the prose.
 
-See the [source credits](assets/Source-credits.txt) and the Apache 2.0 licenses for [Mathlib](assets/Mathlib-LICENSE.txt), [openai/math](assets/OpenAI-LICENSE.txt) and [Anthropic](assets/Anthropic-LICENSE.txt). See also the [notice](assets/Anthropic-NOTICE.txt) and [attribution](assets/Anthropic-ATTRIBUTION.md).
+See the [source credits](assets/Source-credits.txt) and the Apache 2.0 licenses for [Mathlib](assets/Mathlib-LICENSE.txt) and [openai/math](assets/OpenAI-LICENSE.txt).

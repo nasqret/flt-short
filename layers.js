@@ -278,8 +278,8 @@
     if (panes[0].i !== G.root) { return; }
     const g = h('aside', 'ghostpane', '<div class="guide"><div class="linecap">Layer 1 · Choose a case</div><h2>Four routes through the proof</h2>'
       + '<div class="paths"></div><div class="guidenote">Use <strong>Map</strong> to see all ' + G.nodes.length + ' readings, or press <kbd>G</kbd> to follow the next result. Your notes stay in this browser.</div></div>');
-    [['large','n ≥ 7','The two bounds on one product','Compare an elementary lower bound with a spectral upper bound.'],['five','n = 5','Descent for fifth powers','Use two norm identities to force a smaller positive integer.'],['cube','n = 3, 6','Descent for cubes','Lower the multiplicity at the ramified prime.'],['four','n = 4','Descent for fourth powers','Construct a smaller solution using two right triangles.']].forEach(([id,tag,title,caption]) => {
-      const source = {large:'Uses OpenAI · Thm. 3.4', five:'Classical · Anthropic', cube:'Classical · Mathlib', four:'Classical · Mathlib'}[id];
+    [['large','n ≥ 7','The two bounds on one product','Compare an elementary lower bound with a spectral upper bound.'],['five','n = 5','Descent for fifth powers','Take a fifth root and decrease the second coefficient.'],['cube','n = 3, 6','Descent for cubes','Lower the multiplicity at the ramified prime.'],['four','n = 4','Descent for fourth powers','Construct a smaller solution using two right triangles.']].forEach(([id,tag,title,caption]) => {
+      const source = {large:'Uses OpenAI · Thm. 3.4', five:'Classical · FLT Short', cube:'Classical · Mathlib', four:'Classical · Mathlib'}[id];
       const btn = h('button','pathpick','<span>'+tag+' <em class="byline by-'+ (id==='large' ? 'oai' : id==='five' ? 'descent' : 'mathlib') +'">'+source+'</em></span><b>'+title+'</b><small>'+caption+'</small>');
       btn.type = 'button';
       btn.addEventListener('click', () => openAt(1,byId.get(id)));
@@ -384,7 +384,7 @@
       + '<p>For n ≥ 7, OpenAI’s spectral comparison gives the key upper bound. The smaller exponents use classical descent, including a separate Lean proof for n = 5.</p>'
       + '<div class="inputs"><a href="' + G.sources.spectral + '" data-trail="spectral">Theorem 3.4 · Spectral comparison</a>'
       + '<a href="' + G.sources.case5 + '" data-trail="case5">Proposition 5.1 · Fifth-power descent</a><a href="sources.html#jets" target="_blank" rel="noopener">Worked example · Jets</a></div>'
-      + '<p class="claim"><a href="sources.html" target="_blank" rel="noopener">Sources and Lean verification</a> &nbsp;·&nbsp; <a href="fermat.pdf" target="_blank" rel="noopener">Seminar paper · 17 pages</a></p></section>';
+      + '<p class="claim"><a href="sources.html" target="_blank" rel="noopener">Sources and Lean verification</a> &nbsp;·&nbsp; <a href="fermat.pdf" target="_blank" rel="noopener">Seminar paper · 16 pages</a></p></section>';
   }
   function head(n, p, extra) {
     const nt = noteOf(n);
@@ -420,7 +420,7 @@
   function purpose(n) {
     const g = n.guide;
     const jetFocus = ['spectral','directions','jetloss','jet','integral','local','metric','size'].includes(n.id);
-    return '<div class="role"><a class="step-index" href="fermat.pdf#page=17" target="_blank" rel="noopener">Step ' +
+    return '<div class="role"><a class="step-index" href="fermat.pdf#page=16" target="_blank" rel="noopener">Step ' +
         g.number + ' of 35</a> ' + esc(g.role)
         + (jetFocus ? ' <a href="sources.html#jets" class="jet-link" target="_blank" rel="noopener">Follow a jet through the proof ↗</a>' : '') + '</div>';
   }
@@ -523,7 +523,7 @@
     const block = !l.statement ? '' : !l.lines ? '<pre>' + esc(l.statement) + '</pre>' :
       '<pre class="source" tabindex="0" aria-label="Lean source from ' + esc(l.file) + '">' + l.statement.split('\n').map((line, n) =>
         '<span class="code-line"><span class="line-no" aria-hidden="true">' + (n+l.lines[0]) + '</span><span>' + esc(line) + '</span></span>').join('\n') + '</pre>';
-    return '<div class="lean"><div class="lh"><span class="byline by-' + (l.project==='OpenAI' ? 'oai' : l.project==='Mathlib' ? 'mathlib' : l.project==='Anthropic' ? 'descent' : 'note') + '">' + esc(l.project || 'This project') + '</span><code>' + esc(l.name) + '</code><span>' + esc(l.kind || '') + '</span><span>' + esc(l.file || '') + lines
+    return '<div class="lean"><div class="lh"><span class="byline by-' + (l.project==='OpenAI' ? 'oai' : l.project==='Mathlib' ? 'mathlib' : l.project==='FLT Short' ? 'descent' : 'note') + '">' + esc(l.project || 'This project') + '</span><code>' + esc(l.name) + '</code><span>' + esc(l.kind || '') + '</span><span>' + esc(l.file || '') + lines
       + '</span>' + (l.own ? '' : '<span>(quoted here; proved elsewhere)</span>') + '</div>' + block
       + '<div class="links">' + (l.gh ? '<a href="' + esc(l.gh) + '" target="_blank" rel="noopener">' + esc(l.project) + ' · view on GitHub ↗</a>' : '')
       + (l.project ? '<a href="assets/Source-credits.txt" target="_blank" rel="noopener">Credits</a>' : '') + '</div></div>';

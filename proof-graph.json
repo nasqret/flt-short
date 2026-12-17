@@ -355,12 +355,12 @@
     },
     "five": {
       "title": "Fifth powers",
-      "role": "The contradiction comes from a decreasing positive integer in a quadratic ring.",
+      "role": "A fifth-power solution would give a least positive coefficient in a quadratic ring and a way to decrease it.",
       "uses": {
-        "mod25": "Exactly one base is divisible by five. Its parity separates two cases.",
-        "shape5": "Both cases split into coprime factors that are fifth powers.",
-        "start5": "Extract a first pair with a positive second coordinate.",
-        "drop5": "Every admissible pair produces one with a smaller positive second coordinate."
+        "mod25": "Among the three bases, exactly one is divisible by five. Choose it as the right hand side.",
+        "shape5": "The fifth-power sum is a product of two coprime integers, one a quadratic norm.",
+        "start5": "The norm and the second coefficient satisfy the conditions needed for descent.",
+        "drop5": "The construction produces a smaller positive second coefficient, contradicting minimality."
       },
       "passages": [
         "five"
@@ -372,7 +372,7 @@
     },
     "mod25": {
       "title": "Signs and residues modulo 25",
-      "role": "Signed permutations place the even term on the right. Units modulo 25 cannot solve the equation.",
+      "role": "Fifth powers of units modulo 25 cannot solve the equation. Signed permutations put the multiple of five on the right.",
       "uses": {
         "reduce": "After signs are arranged, primitive reduction gives pairwise coprimality."
       },
@@ -386,10 +386,10 @@
       ]
     },
     "shape5": {
-      "title": "Two factorizations",
-      "role": "The binomial expansion gives a fourth-degree factor and a multiple of the sum or difference.",
+      "title": "A norm from the sum",
+      "role": "The integral basis gives one factorization for both parities of the sum.",
       "uses": {
-        "mod25": "The unique multiple of five determines which sum or difference to divide by five."
+        "mod25": "The right side has base divisible by five, so x + y = 5r with r nonzero."
       },
       "passages": [
         "shape5"
@@ -397,60 +397,58 @@
       "number": 24,
       "usedBy": [
         "five",
-        "norm5",
         "start5"
       ]
     },
+    "start5": {
+      "title": "The initial element",
+      "role": "Two fifth powers and a coprimality condition give the starting point for the descent.",
+      "uses": {
+        "shape5": "The separate factors are fifth powers. Squaring the first gives the condition on the second coefficient."
+      },
+      "passages": [
+        "start5"
+      ],
+      "number": 25,
+      "usedBy": [
+        "five",
+        "norm5",
+        "step5"
+      ]
+    },
     "ring5": {
-      "title": "Units in the quadratic ring",
-      "role": "The norm gives unique factorization. Reduction modulo five makes the unit in the factorization a fifth power.",
+      "title": "Division and units",
+      "role": "The norm gives unique factorization. Multiplication by a fifth power of a unit reduces its second coefficient in absolute value.",
       "uses": {},
       "passages": [
         "ring5"
       ],
-      "number": 25,
+      "number": 26,
       "usedBy": [
         "norm5"
       ]
     },
     "norm5": {
       "title": "Extracting a fifth root",
-      "role": "Coprime conjugates and the unit calculation turn a norm equation into two coefficient identities.",
+      "role": "Coprimality separates the two conjugates. Reduction modulo five removes the remaining unit.",
       "uses": {
-        "shape5": "The quartics in the two identities are the forms P and Q introduced in the factorizations.",
-        "ring5": "Unique factorization and the unit calculation remove the ambiguity in a fifth root."
+        "start5": "The definition of admissibility supplies coprimality, the fifth-power norm and divisibility by 25.",
+        "ring5": "Unique factorization supplies a root up to a unit. The unit calculation absorbs that factor."
       },
       "passages": [
         "norm5"
       ],
-      "number": 26,
-      "usedBy": [
-        "start5",
-        "step5"
-      ]
-    },
-    "start5": {
-      "title": "The first pair",
-      "role": "Both parity cases produce an admissible pair with initial exponent four.",
-      "uses": {
-        "shape5": "Each factor is a fifth power. The quartic factor can be written as a norm.",
-        "norm5": "The coefficient of the square root of five gives the first positive integer d."
-      },
-      "passages": [
-        "start5"
-      ],
       "number": 27,
       "usedBy": [
-        "five",
         "step5"
       ]
     },
     "step5": {
-      "title": "Repeating the extraction",
-      "role": "A second norm identity preserves the fifth powers as the auxiliary exponent changes from e to 2e+1.",
+      "title": "The next element",
+      "role": "The quartic in the coefficient of a fifth power is the norm of the next element.",
       "uses": {
-        "start5": "The two fifth powers and parity conditions specify exactly what must be preserved.",
-        "norm5": "Apply the same extraction to the new norm formed from the pair."
+        "start5": "The next element must satisfy the same conditions with a possibly larger exponent.",
+        "norm5": "Write the original element as a fifth power to obtain two new integer coordinates."
       },
       "passages": [
         "step5"
@@ -462,9 +460,9 @@
     },
     "drop5": {
       "title": "The strict decrease",
-      "role": "The positive term of degree four forces the new second coordinate to be smaller.",
+      "role": "A lower bound on the quartic shows that the new second coefficient is strictly smaller.",
       "uses": {
-        "step5": "The new pair satisfies the same two fifth-power conditions and an identity relating the two second coordinates."
+        "step5": "The new element is admissible and its second coefficient is the square of the root’s second coefficient."
       },
       "passages": [
         "drop5"
