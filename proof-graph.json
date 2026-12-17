@@ -11,10 +11,7 @@
         "bound",
         "reduce",
         "size",
-        "vectors",
-        "fourfull",
-        "limit",
-        "modp"
+        "vectors"
       ],
       "passages": [
         "full"
@@ -43,7 +40,7 @@
       "role": "Every exponent from three on occurs in one of four cases.",
       "uses": {
         "large": "One comparison rules out every exponent at least seven.",
-        "five": "A bounded congruence argument excludes fifth powers.",
+        "five": "A classical descent in the real quadratic field excludes exponent five.",
         "cube": "The cubic descent also excludes sixth powers by squaring the bases.",
         "four": "A fourth power is a square, so the stronger quartic descent suffices."
       },
@@ -62,7 +59,7 @@
       },
       "usedBy": [
         "large",
-        "five",
+        "mod25",
         "cube"
       ],
       "passages": [
@@ -182,7 +179,7 @@
     "spectral": {
       "number": 12,
       "title": "The spectral comparison",
-      "role": "The comparison puts a global upper bound on the sum of the local contributions. It is also an input to the four-full theorem.",
+      "role": "OpenAI’s one-interval comparison bounds the sum of local contributions. It is used in the proof of the product estimate for exponents at least seven.",
       "uses": {
         "band": "The local degrees give the averaging weights. The interval contributes its width, ratio and normalization.",
         "directions": "A permitted family has to pass both the local slope tests and a uniform test over all lines.",
@@ -190,8 +187,7 @@
         "jet": "The bound for every jet is what permits the third entry in the minimum defining the integral."
       },
       "usedBy": [
-        "height",
-        "fourfull"
+        "height"
       ],
       "passages": [
         "spectral"
@@ -357,123 +353,125 @@
         "error"
       ]
     },
-    "fourfull": {
-      "number": 22,
-      "title": "The four-full bound",
-      "role": "This estimate bounds the three fifth powers themselves. Taking fifth roots then bounds their bases.",
+    "five": {
+      "title": "Fifth powers",
+      "role": "The contradiction comes from a decreasing positive integer in a quadratic ring.",
       "uses": {
-        "spectral": "The spectral comparison and the local cyclic estimate together give the global hypothesis of the rational bounds.",
-        "full": "Every prime factor of each term must occur at least four times."
+        "mod25": "Exactly one base is divisible by five. Its parity separates two cases.",
+        "shape5": "Both cases split into coprime factors that are fifth powers.",
+        "start5": "Extract a first pair with a positive second coordinate.",
+        "drop5": "Every admissible pair produces one with a smaller positive second coordinate."
       },
-      "usedBy": [
-        "limit"
-      ],
       "passages": [
-        "fourfull"
-      ]
-    },
-    "limit": {
-      "number": 23,
-      "title": "Fifth roots of the bound",
-      "role": "The bound on the bases is small enough to turn a congruence of two products into an equality.",
-      "uses": {
-        "fourfull": "Apply the bound to the three fifth powers before taking roots.",
-        "full": "Every fifth power is four-full."
-      },
-      "usedBy": [
-        "five",
-        "identify"
-      ],
-      "passages": [
-        "limit"
-      ]
-    },
-    "modp": {
-      "number": 24,
-      "title": "Separation modulo 101",
-      "role": "The residue classes force exactly one base to be divisible by 101. The other two give a tenth root of unity.",
-      "uses": {
-        "full": "Pairwise coprimality rules out two bases divisible by 101."
-      },
-      "usedBy": [
         "five"
       ],
-      "passages": [
-        "modp"
-      ]
-    },
-    "lift": {
-      "number": 25,
-      "title": "Lifting to the fifth power of 101",
-      "role": "The cofactor of the difference of two tenth powers is a unit. The congruence of the two units therefore lifts uniquely.",
-      "uses": {},
-      "usedBy": [
-        "five",
-        "identify"
-      ],
-      "passages": [
-        "lift"
-      ]
-    },
-    "five": {
-      "number": 26,
-      "title": "Fifth powers",
-      "role": "The height bound and two small primes exclude the one exponent left between four and seven apart from six.",
-      "uses": {
-        "limit": "All bases lie below the threshold for rational reconstruction.",
-        "modp": "Separate the divisible base and obtain the tenth-power congruence on the other two.",
-        "ratios": "Choose a representative of their quotient modulo 101.",
-        "lift": "Lift the congruence of the cross products.",
-        "identify": "The height bound forces equality of the two cross products, leaving one pair.",
-        "mod41": "The last pair cannot be completed by any fifth power.",
-        "reduce": "Coprime bases are needed for both the height bound and reconstruction."
-      },
+      "number": 22,
       "usedBy": [
         "fermat"
-      ],
-      "passages": [
-        "five"
       ]
     },
-    "ratios": {
-      "number": 27,
-      "title": "Ten representatives",
-      "role": "The table gives all possible residues with representatives small enough to recover a rational number.",
-      "uses": {},
+    "mod25": {
+      "title": "Signs and residues modulo 25",
+      "role": "Signed permutations place the even term on the right. Units modulo 25 cannot solve the equation.",
+      "uses": {
+        "reduce": "After signs are arranged, primitive reduction gives pairwise coprimality."
+      },
+      "passages": [
+        "mod25"
+      ],
+      "number": 23,
       "usedBy": [
         "five",
-        "identify"
-      ],
-      "passages": [
-        "ratios"
+        "shape5"
       ]
     },
-    "identify": {
-      "number": 28,
-      "title": "Recovering the fraction",
-      "role": "The products are too small to differ by a nonzero multiple of the modulus. The reduced fractions are equal.",
+    "shape5": {
+      "title": "Two factorizations",
+      "role": "The binomial expansion gives a fourth-degree factor and a multiple of the sum or difference.",
       "uses": {
-        "ratios": "Only the ten tabulated residues need to be considered.",
-        "lift": "The congruence of the cross products holds modulo the fifth power of 101.",
-        "limit": "The bound on both bases puts the two positive cross products below the modulus."
+        "mod25": "The unique multiple of five determines which sum or difference to divide by five."
       },
-      "usedBy": [
-        "five"
-      ],
       "passages": [
-        "identify"
+        "shape5"
+      ],
+      "number": 24,
+      "usedBy": [
+        "five",
+        "norm5",
+        "start5"
       ]
     },
-    "mod41": {
-      "number": 29,
-      "title": "The obstruction modulo 41",
-      "role": "The one surviving pair gives three possible residues for the missing fifth power. None is a fifth power modulo 41.",
+    "ring5": {
+      "title": "Units in the quadratic ring",
+      "role": "The norm gives unique factorization. Reduction modulo five makes the unit in the factorization a fifth power.",
       "uses": {},
+      "passages": [
+        "ring5"
+      ],
+      "number": 25,
+      "usedBy": [
+        "norm5"
+      ]
+    },
+    "norm5": {
+      "title": "Extracting a fifth root",
+      "role": "Coprime conjugates and the unit calculation turn a norm equation into two coefficient identities.",
+      "uses": {
+        "shape5": "The quartics in the two identities are the forms P and Q introduced in the factorizations.",
+        "ring5": "Unique factorization and the unit calculation remove the ambiguity in a fifth root."
+      },
+      "passages": [
+        "norm5"
+      ],
+      "number": 26,
+      "usedBy": [
+        "start5",
+        "step5"
+      ]
+    },
+    "start5": {
+      "title": "The first pair",
+      "role": "Both parity cases produce an admissible pair with initial exponent four.",
+      "uses": {
+        "shape5": "Each factor is a fifth power. The quartic factor can be written as a norm.",
+        "norm5": "The coefficient of the square root of five gives the first positive integer d."
+      },
+      "passages": [
+        "start5"
+      ],
+      "number": 27,
+      "usedBy": [
+        "five",
+        "step5"
+      ]
+    },
+    "step5": {
+      "title": "Repeating the extraction",
+      "role": "A second norm identity preserves the fifth powers as the auxiliary exponent changes from e to 2e+1.",
+      "uses": {
+        "start5": "The two fifth powers and parity conditions specify exactly what must be preserved.",
+        "norm5": "Apply the same extraction to the new norm formed from the pair."
+      },
+      "passages": [
+        "step5"
+      ],
+      "number": 28,
+      "usedBy": [
+        "drop5"
+      ]
+    },
+    "drop5": {
+      "title": "The strict decrease",
+      "role": "The positive term of degree four forces the new second coordinate to be smaller.",
+      "uses": {
+        "step5": "The new pair satisfies the same two fifth-power conditions and an identity relating the two second coordinates."
+      },
+      "passages": [
+        "drop5"
+      ],
+      "number": 29,
       "usedBy": [
         "five"
-      ],
-      "passages": [
-        "mod41"
       ]
     },
     "cube": {

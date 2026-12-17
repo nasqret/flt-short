@@ -1,4 +1,4 @@
-The reader quotes unchanged Lean lines from openai/math and leanprover-community/mathlib4.
+The reader quotes unchanged Lean lines from openai/math, anthropics/fermats-last-theorem and leanprover-community/mathlib4.
 Each passage links to its source file, revision and line range. See the Apache 2.0 licenses in this directory.
 
 Mathlib/NumberTheory/FLT/Basic.lean
@@ -16,3 +16,8 @@ Copyright (c) 2024 Riccardo Brasca. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Riccardo Brasca, Sanyam Gupta, Omar Haddad, David Lowry-Duda,
   Lorenzo Luccioli, Pietro Monticone, Alexis Saurin, Florent Schaffhauser
+
+P2M/Sol/S_fermatLastTheoremFive.lean
+Copyright 2026 Anthropic, PBC
+https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean
+See Anthropic-LICENSE.txt, Anthropic-NOTICE.txt and Anthropic-ATTRIBUTION.md.

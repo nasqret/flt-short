@@ -380,6 +380,7 @@ details.more > summary:hover { color: var(--accent); }
 .by-mixed {--src-ink:#6d4710;--src-fill:#fff3dc;--src-line:#c89345}
 .by-note {--src-ink:#1a507f;--src-fill:#e8f0fa;--src-line:#6995c1}
 .by-arithmetic,.by-standard {--src-ink:#424f61;--src-fill:#edf0f4;--src-line:#99a7b9}
+.by-descent {--src-ink:#714120;--src-fill:#fdf0e3;--src-line:#c18347}
 .by-mathlib {--src-ink:#544384;--src-fill:#f0ecfb;--src-line:#8977b2}
 .byline {display:inline-block;font:650 .69rem/1.35 var(--sans);color:var(--src-ink);background:var(--src-fill);padding:.13rem .38rem;border-radius:.28rem;vertical-align:middle;white-space:normal}
 .pathpick .byline {margin-left:.5rem;font-size:.68rem}

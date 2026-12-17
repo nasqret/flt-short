@@ -4,7 +4,7 @@ window.FLT_READING = {
   "artifact": {
    "repository": "nasqret/flt-short",
    "edition": "Lean 4.33.1",
-   "commit": "c961b632d4b72b0dacd4419000a00651dbc239862e2ba17c72b7c62ca20ee4b8"
+   "commit": "1b1ec1cc305de253bc59c4cff474a496a89079336200aa91aa68aef2e78b1a80"
   },
   "root": 0,
   "notes": [
@@ -21,7 +21,7 @@ window.FLT_READING = {
    {
     "slug": "section3",
     "title": "§3 · Spectral comparison",
-    "href": "fermat.pdf#page=3"
+    "href": "fermat.pdf#page=4"
    },
    {
     "slug": "section4",
@@ -35,8 +35,8 @@ window.FLT_READING = {
    },
    {
     "slug": "section6",
-    "title": "§6 · Classical descent",
-    "href": "fermat.pdf#page=13"
+    "title": "§6 · Cubes, fourth powers and the conclusion",
+    "href": "fermat.pdf#page=14"
    }
   ],
   "fields": [
@@ -53,7 +53,7 @@ window.FLT_READING = {
     "name": "Local arithmetic"
    },
    {
-    "name": "Congruences"
+    "name": "Quadratic descent"
    },
    {
     "name": "Descent"
@@ -71,7 +71,7 @@ window.FLT_READING = {
      "role": "Every exponent from three on occurs in one of four cases.",
      "uses": {
       "large": "One comparison rules out every exponent at least seven.",
-      "five": "A bounded congruence argument excludes fifth powers.",
+      "five": "A classical descent in the real quadratic field excludes exponent five.",
       "cube": "The cubic descent also excludes sixth powers by squaring the bases.",
       "four": "A fourth power is a square, so the stronger quartic descent suffices."
      },
@@ -98,7 +98,7 @@ window.FLT_READING = {
     "origin": {
      "group": "note",
      "label": "This note · final deduction",
-     "description": "The closing argument combines two height estimates, the congruence argument for fifth powers and the classical descents. The recorded Lean proof has no outstanding mathematical hypotheses."
+     "description": "The spectral comparison is used only in the product estimate for exponents at least seven. The smaller exponents follow by classical descent."
     }
    },
    {
@@ -126,64 +126,60 @@ window.FLT_READING = {
     "fd": 0,
     "p": 3,
     "u": [
+     6,
      5,
-     8,
-     6
+     8
     ],
     "keywords": "FermatGap.Direct.large_exponents FermatGap.theorem2  For every integer  n\\ge7  there are no positive integers  x,y,z  with   x^n+y^n=z^n .   7 n ≥ 7 large exponents",
-    "up": 0,
     "L": 1,
     "origin": {
      "group": "note",
      "label": "Deduction in this note",
      "description": "The gap in Lemma 2.2 is elementary. For the upper bound, Proposition 4.5 uses an elementary estimate for small products and OpenAI’s spectral comparison (Theorem 3.4) for large products. This case needs no enumeration of possible solutions."
-    }
+    },
+    "up": 0
    },
    {
     "id": "five",
-    "guide": {
-     "number": 26,
-     "title": "Fifth powers",
-     "role": "The height bound and two small primes exclude the one exponent left between four and seven apart from six.",
-     "uses": {
-      "limit": "All bases lie below the threshold for rational reconstruction.",
-      "modp": "Separate the divisible base and obtain the tenth-power congruence on the other two.",
-      "ratios": "Choose a representative of their quotient modulo 101.",
-      "lift": "Lift the congruence of the cross products.",
-      "identify": "The height bound forces equality of the two cross products, leaving one pair.",
-      "mod41": "The last pair cannot be completed by any fifth power.",
-      "reduce": "Coprime bases are needed for both the height bound and reconstruction."
-     },
-     "usedBy": [
-      "fermat"
-     ],
-     "passages": [
-      "five"
-     ]
-    },
     "n": 4,
     "k": "P",
-    "d": "Proposition 5.4",
+    "d": "Proposition 5.1",
     "t": "Fifth powers",
     "fd": 4,
-    "p": 12,
+    "p": 11,
     "u": [
      24,
-     26,
+     25,
      28,
-     27,
-     29,
-     30,
-     6
+     30
     ],
-    "keywords": "FermatGap.Bounded.Fifth.no_pair FermatGap.Bounded.Fifth.descend  There are no positive integers  x,y,z  with   x^5+y^5=z^5 .  ",
-    "up": 0,
-    "L": 1,
+    "keywords": "FermatGap.Direct.five solution flt_five_int flt_five_coprime  For nonzero integers  x,y,z  one has  x^5+y^5\\ne z^5. ",
     "origin": {
-     "group": "note",
-     "label": "Deduction in this note",
-     "description": "OpenAI’s four-full bound limits the size of the bases. The argument here recovers a fraction modulo 101⁵ and rules out the last pair modulo 41."
-    }
+     "group": "descent",
+     "label": "Classical descent · Lean by Anthropic",
+     "description": "Dirichlet and Legendre settled the fifth exponent in 1825. This reading follows the Lean descent in the real quadratic ring, with no spectral input.",
+     "cite": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1987-L1989",
+     "citeName": "solution"
+    },
+    "guide": {
+     "title": "Fifth powers",
+     "role": "The contradiction comes from a decreasing positive integer in a quadratic ring.",
+     "uses": {
+      "mod25": "Exactly one base is divisible by five. Its parity separates two cases.",
+      "shape5": "Both cases split into coprime factors that are fifth powers.",
+      "start5": "Extract a first pair with a positive second coordinate.",
+      "drop5": "Every admissible pair produces one with a smaller positive second coordinate."
+     },
+     "passages": [
+      "five"
+     ],
+     "number": 22,
+     "usedBy": [
+      "fermat"
+     ]
+    },
+    "up": 0,
+    "L": 1
    },
    {
     "id": "cube",
@@ -209,7 +205,7 @@ window.FLT_READING = {
     "d": "Proposition 6.1",
     "t": "Descent in the Eisenstein integers",
     "fd": 5,
-    "p": 13,
+    "p": 14,
     "u": [
      31,
      32,
@@ -217,7 +213,6 @@ window.FLT_READING = {
      6
     ],
     "keywords": "fermatLastTheoremThree FermatLastTheoremForThreeGen  For all positive integers  x,y,z  one has   x^3+y^3\\ne z^3 .   3 6 sixth power",
-    "up": 0,
     "L": 1,
     "origin": {
      "group": "mathlib",
@@ -225,7 +220,8 @@ window.FLT_READING = {
      "description": "The formal proof invokes Mathlib’s theorem for cubes. The descent below explains the classical argument. Squaring the bases also settles exponent six.",
      "cite": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Three.lean#L751-L771",
      "citeName": "fermatLastTheoremThree"
-    }
+    },
+    "up": 0
    },
    {
     "id": "four",
@@ -249,12 +245,11 @@ window.FLT_READING = {
     "d": "Proposition 6.2",
     "t": "Two right triangles and a smaller square",
     "fd": 5,
-    "p": 14,
+    "p": 15,
     "u": [
      34
     ],
     "keywords": "not_fermat_42 fermatLastTheoremFour not_minimal  For all nonzero integers  x,y  and every integer   w ,    x^4+y^4\\ne w^2 .  In particular  x^4+y^4\\ne z^4  for all positive integers   x,y,z .  ",
-    "up": 0,
     "L": 1,
     "origin": {
      "group": "mathlib",
@@ -262,7 +257,8 @@ window.FLT_READING = {
      "description": "Mathlib proves the stronger assertion with a square on the right. The descent below explains how a smaller solution would follow.",
      "cite": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Four.lean#L257-L261",
      "citeName": "not_fermat_42"
-    }
+    },
+    "up": 0
    },
    {
     "id": "gap",
@@ -286,13 +282,13 @@ window.FLT_READING = {
     "p": 3,
     "u": [],
     "keywords": "FermatGap.growth FermatGap.product_gap FermatGap.seventh_power FermatGap.exclude  Suppose that   n\\ge4 ,   0&lt;y&lt;z  are integers, and  0&lt;A\\le B=y^n  with   A+B=C=z^n .  Then  C^2\\le zAB .  If   n\\ge7 ,  it follows that   C^{13}\\le(AB)^7 .  ",
-    "up": 1,
     "L": 2,
     "origin": {
      "group": "arithmetic",
      "label": "Elementary argument",
      "description": "This lower bound uses the gap between distinct positive integers. The height theory enters only when we compare it with the upper bound."
-    }
+    },
+    "up": 1
    },
    {
     "id": "reduce",
@@ -305,7 +301,7 @@ window.FLT_READING = {
      },
      "usedBy": [
       "large",
-      "five",
+      "mod25",
       "cube"
      ],
      "passages": [
@@ -322,13 +318,13 @@ window.FLT_READING = {
      7
     ],
     "keywords": "FermatGap.primitive_reduction FermatGap.coprime_sum FermatGap.sevenFull_product  Let  n\\ge1  and let  x,y,z  be positive integers satisfying   x^n+y^n=z^n .  If   g=\\gcd(x,y) ,  then  g\\mid z  and  (x/g)^n+(y/g)^n=(z/g)^n  is primitive. Its three terms have  n -full product. ",
-    "up": 1,
     "L": 2,
     "origin": {
      "group": "arithmetic",
      "label": "Elementary argument",
      "description": "Division by the greatest common divisor and unique factorization give this reduction before any height estimates are used."
-    }
+    },
+    "up": 1
    },
    {
     "id": "full",
@@ -341,10 +337,7 @@ window.FLT_READING = {
       "bound",
       "reduce",
       "size",
-      "vectors",
-      "fourfull",
-      "limit",
-      "modp"
+      "vectors"
      ],
      "passages": [
       "full"
@@ -357,16 +350,14 @@ window.FLT_READING = {
     "fd": 1,
     "p": 1,
     "u": [],
-    "keywords": "FermatGap.SevenFull FermatGap.Direct.Data PrimitiveSum  For an integer   k\\ge1 ,  a positive integer  m  is   k -full  if  p^k\\mid m  for every prime   p\\mid m .  We call a sum  A+B=C   primitive  if  A,B,C  are pairwise coprime positive integers.  primitive k-full 7-full four-full",
-    "up": 8,
+    "keywords": "FermatGap.SevenFull FermatGap.Direct.Data  For an integer   k\\ge1 ,  a positive integer  m  is   k -full  if  p^k\\mid m  for every prime   p\\mid m .  We call a sum  A+B=C   primitive  if  A,B,C  are pairwise coprime positive integers.  primitive k-full 7-full",
     "L": 3,
     "origin": {
      "group": "standard",
      "label": "Standard terminology",
-     "description": "These are standard divisibility and coprimality conditions. OpenAI’s Lean definition allows any of the three terms to be the sum of the others.",
-     "cite": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/PrimitiveSum.lean#L16-L26",
-     "citeName": "PrimitiveSum"
-    }
+     "description": "Coprimality separates the three factors. The large-exponent argument needs only the case k = 7."
+    },
+    "up": 6
    },
    {
     "id": "bound",
@@ -394,18 +385,18 @@ window.FLT_READING = {
     "fd": 2,
     "p": 1,
     "u": [
+     7,
      9,
-     12,
-     7
+     12
     ],
     "keywords": "FermatGap.Direct.product_bound FermatGap.Direct.product FermatGap.Direct.proposition1  The words primitive and seven-full refer to  Definition 1.1 .  For every primitive sum  A+B=C  for which  ABC  is  7 -full,  (AB)^7&lt;C^{13}. ",
-    "up": 1,
     "L": 2,
     "origin": {
      "group": "note",
      "label": "Deduction in this note",
      "description": "This is the product estimate derived here from Proposition 4.5. The general result supplied by OpenAI is the spectral comparison in Theorem 3.4."
-    }
+    },
+    "up": 1
    },
    {
     "id": "height",
@@ -447,13 +438,13 @@ window.FLT_READING = {
      10
     ],
     "keywords": "FermatGap.Direct.logarithmic_bound FermatGap.Direct.charge FermatGap.Direct.height  Let  A+B=C  be primitive with  ABC   7 -full. With  q  as in  (4.2) , one has  q\\log(ABC)&lt;\\log C .  Here   X=\\log(AB) ,   Y=\\log C  and  q=J-k\\delta  with the  constants of §4 .  spectral height stability coefficient q",
-    "up": 8,
     "L": 3,
     "origin": {
      "group": "note",
      "label": "Application of OpenAI’s theorem",
      "description": "The coefficient alone settles the smaller range. In the larger range, the chosen vectors and weights make OpenAI’s inequality (3.2) applicable. The negative error gives strictness."
-    }
+    },
+    "up": 8
    },
    {
     "id": "size",
@@ -486,18 +477,18 @@ window.FLT_READING = {
     "fd": 2,
     "p": 7,
     "u": [
-     23,
      7,
+     23,
      19
     ],
     "keywords": "FermatGap.Direct.order_of_factor FermatGap.Direct.Data.big FermatGap.Direct.Data.logC  For the rest of this section suppose that  A+B=C  is primitive and  ABC  is  7 -full. Every prime divides at most one of   A,B,C .  In particular, each is  7 -full. Since  C\\ge2  has a prime divisor,  C\\ge2^7=128,\\qquad \\log C&gt;4 .  Write  X=\\log(AB)  and   Y=\\log C .  We use the interval   [1,2) ,  for which  W=1/2  and   R=2 .  Put   k=27/40 ,   r=6/7  and   \\delta=\\tfrac14\\log(4/3) .  Define  J=\\int_1^2\\min\\{ku,r,2-ku\\}\\,\\frac{\\dd u}{u^2},\\quad q=J-k\\delta .  Here  r  is a lower bound for the fraction of each nonzero multiplicity retained under every jet,  k  gives the local weight per unit of logarithmic multiplicity, and  \\delta  is the cost per unit of weight. Thus  q  is the coefficient that remains after the direction cost is subtracted. ",
-    "up": 9,
     "L": 4,
     "origin": {
      "group": "note",
      "label": "Parameters in this note",
      "description": "The interval, weights and coefficient in this application specialize the definitions of Section 3 to seven-full sums."
-    }
+    },
+    "up": 9
    },
    {
     "id": "split",
@@ -528,13 +519,13 @@ window.FLT_READING = {
      10
     ],
     "keywords": "FermatGap.Direct.Large FermatGap.Direct.net  Let  A+B=C  be primitive with  ABC  seven-full. We seek  q\\log(ABC)&lt;\\log C  for the  coefficient    q=J-k\\delta .   With   X=\\log(AB) ,    Y=\\log C ,  it suffices to treat the range   2X\\ge3Y .  ",
-    "up": 9,
     "L": 4,
     "origin": {
      "group": "note",
      "label": "Deduction in this note",
      "description": "The small-product case follows by elementary inequalities. In the other case the strict stability hypothesis of OpenAI’s comparison can be verified."
-    }
+    },
+    "up": 9
    },
    {
     "id": "integral",
@@ -564,13 +555,13 @@ window.FLT_READING = {
      10
     ],
     "keywords": "FermatGap.Direct.J FermatGap.Direct.J_log FermatGap.Direct.J_eval FermatGap.Direct.coefficient FermatGap.Direct.coefficient_upper  The  constants  come from the weight, the jet estimate and the common cost. The variable  u  ranges over   [1,2) .   Let   k=27/40 ,   r=6/7  and   \\delta=\\tfrac14\\log(4/3) .  Set  J=\\int_1^2\\min\\{ku,r,2-ku\\}\\,\\frac{\\dd u}{u^2},\\quad q=J-k\\delta .  We have  J=\\frac7{20}+k\\log\\frac{12800}{11907}, \\qquad \\frac7{20}&lt;q&lt;\\frac38. ",
-    "up": 8,
     "L": 3,
     "origin": {
      "group": "note",
      "label": "Calculation in this note",
      "description": "The note evaluates the integral for the chosen weights. Its lower bound supplies the exponent in Theorem 1.2."
-    }
+    },
+    "up": 8
    },
    {
     "id": "error",
@@ -600,13 +591,13 @@ window.FLT_READING = {
      19
     ],
     "keywords": "FermatGap.Direct.euler_lower FermatGap.Direct.real_bound  The constant  \\log(2\\pi)  and Euler’s constant enter through the  interval normalization .  For  C\\ge128  and Euler’s constant   \\gamma ,   \\begin{aligned} &amp;\\tfrac12\\log(1+C^{-2})+\\tfrac14\\log3\\\\ &amp;\\quad +3\\log2-\\gamma-\\log(2\\pi)&lt;0. \\end{aligned} ",
-    "up": 9,
     "L": 4,
     "origin": {
      "group": "arithmetic",
      "label": "Elementary argument",
      "description": "This estimate uses standard real inequalities to make the final logarithmic bound strict. Lean uses proved bounds for logarithms in place of the displayed series calculation."
-    }
+    },
+    "up": 9
    },
    {
     "id": "vectors",
@@ -640,13 +631,13 @@ window.FLT_READING = {
      10
     ],
     "keywords": "FermatGap.Direct.basis FermatGap.Direct.basis_det FermatGap.Direct.flag FermatGap.Direct.Data.fits_prime  We seek slopes with numerators  -A,B,C  as prescribed by the  determinant formula . For a  primitive sum  each denominator in the table is a unit at the indicated prime. The  constants   k  and  r  then fix the weights.  Assume  A+B=C  is primitive and  ABC  is  7 -full. Put   k=27/40 ,   r=6/7  and   [u,v]=u_1v_2-u_2v_1 .   Take   K=\\Q(\\zeta_3) ,  where  \\zeta_3  is a primitive cube root of unity. This imaginary quadratic field is totally complex and Galois. Put   x=(A,C) .  For  v\\mid p  let  m_p=\\ord_p(ABC),\\qquad c_v=m_p\\log p,\\qquad w_v=kc_v,\\qquad d_v=rc_v.  Choose the two vectors in the following table. The last case includes all primes outside   ABC .   \\begin{array}{ccccc} &amp;\\alpha_v&amp;\\beta_v&amp;[x,\\beta_v]&amp;[\\alpha_v,x]/[x,\\beta_v]\\\\ \\hline p\\mid A &amp;(0,1)&amp;(-1,0)&amp; C&amp;-A/C\\\\ p\\mid B &amp;(1,1)&amp;(0,1)&amp; A&amp;B/A\\\\ p\\nmid AB &amp;(1,0)&amp;(0,1)&amp; A&amp;C/A\\\\ \\end{array} ",
-    "up": 15,
     "L": 5,
     "origin": {
      "group": "note",
      "label": "Construction in this note",
      "description": "OpenAI specifies what a local direction must satisfy. The table here selects three particular bases to recover the prime factors of A, B and C."
-    }
+    },
+    "up": 15
    },
    {
     "id": "local",
@@ -684,13 +675,13 @@ window.FLT_READING = {
      21
     ],
     "keywords": "FermatGap.Direct.Data.fits FermatGap.Direct.finite_flags FermatGap.Direct.psi_scaled FermatGap.Direct.total_mass  Let  A+B=C  be primitive with  ABC  seven-full. Put   x=(A,C) ,   X=\\log(AB)  and   Y=\\log C .  For  v  above   p ,  take   c_v=\\ord_p(ABC)\\log p ,   w_v=kc_v  and   d_v=rc_v ,  with  k=27/40  and   r=6/7 .  Write  m_p=\\ord_p(ABC)  and let  \\Psi_v  be the  local integral  for the slope  t_v  of Definition 3.3. Here  J  denotes the integral of  \\min\\{ku,r,2-ku\\}/u^2  from  1  to   2 .   Take the  three directions  with  I=[1,2)  and the  constants of §4 .  These data are admissible at   x ,  and  \\Psi_v=c_v J,\\qquad \\sum_v n_v c_v=X+Y . ",
-    "up": 9,
     "L": 4,
     "origin": {
      "group": "note",
      "label": "Deduction in this note",
      "description": "The local conditions come from OpenAI. Here the three slopes satisfy them, and unique factorization turns the sum over primes into a logarithm."
-    }
+    },
+    "up": 9
    },
    {
     "id": "stable",
@@ -724,13 +715,13 @@ window.FLT_READING = {
      11
     ],
     "keywords": "FermatGap.Direct.Data.signed_mass FermatGap.Direct.Data.balance_le FermatGap.Direct.Data.stable  Let  A+B=C  be primitive with  ABC  seven-full. Set   X=\\log(AB) ,   Y=\\log C  and   k=27/40 .  In the  large-product range , a nonzero test vector  z  contributes a minus sign exactly for the directions parallel to it.  With the  parameters of §4 , assume   2X\\ge3Y .  The  local data  are stable for   [1,2) .  ",
-    "up": 9,
     "L": 4,
     "origin": {
      "group": "note",
      "label": "Deduction in this note",
      "description": "OpenAI’s stability hypothesis is uniform over all test vectors. The three directions chosen here give the same lower bound for every such vector."
-    }
+    },
+    "up": 9
    },
    {
     "id": "form",
@@ -761,20 +752,20 @@ window.FLT_READING = {
      14
     ],
     "keywords": "FermatGap.Direct.frame FermatGap.Direct.frame_gram FermatGap.Direct.input FermatGap.Direct.adj_value FermatGap.Direct.fee_metric  Let  A+B=C  be a primitive sum of positive integers with  ABC  seven-full. Work over   K=\\Q(\\zeta_3) ,  where  \\zeta_3  is a primitive cube root of unity.  Use  x=(A,C)  and the  three directions . Let   \\delta=\\tfrac14\\log(4/3) .   Let  D_0=C^2+1  and   N=C^2+2AB .  For the family of vectors  (A,C),\\quad (B,C),\\quad (1,1),\\quad \\underbrace{(1,0),\\ldots,(1,0)}_{N\\ \\text{copies}},\\quad (0,0),\\quad (0,0),  the conditions of Section  3.3  hold. For every embedding  \\sigma  and every finite place   v ,   M_\\sigma=D_0\\begin{pmatrix}2&amp;1\\\\1&amp;2\\end{pmatrix}, \\qquad h=\\tfrac12\\log(3D_0^2),\\qquad S_v=\\delta .  inverse quadratic form equal cost matrix",
-    "up": 9,
     "L": 4,
     "origin": {
      "group": "note",
      "label": "Construction in this note",
      "description": "OpenAI’s construction specifies the matrix and its cost. The integral vectors in this lemma realize a form with equal cost in the three directions."
-    }
+    },
+    "up": 9
    },
    {
     "id": "spectral",
     "guide": {
      "number": 12,
      "title": "The spectral comparison",
-     "role": "The comparison puts a global upper bound on the sum of the local contributions. It is also an input to the four-full theorem.",
+     "role": "OpenAI’s one-interval comparison bounds the sum of local contributions. It is used in the proof of the product estimate for exponents at least seven.",
      "uses": {
       "band": "The local degrees give the averaging weights. The interval contributes its width, ratio and normalization.",
       "directions": "A permitted family has to pass both the local slope tests and a uniform test over all lines.",
@@ -782,8 +773,7 @@ window.FLT_READING = {
       "jet": "The bound for every jet is what permits the third entry in the minimum defining the integral."
      },
      "usedBy": [
-      "height",
-      "fourfull"
+      "height"
      ],
      "passages": [
       "spectral"
@@ -802,15 +792,15 @@ window.FLT_READING = {
      22
     ],
     "keywords": "Bound SpectralInequality inequality  Choose a nonzero vector  x=(x_1,x_2)  of algebraic integers in a totally complex Galois number field   K .  Fix a positive interval  I=[a,b)  with   0&lt;a&lt;b .  Choose a  list of integral vectors   u_1,\\ldots,u_{m+2}\\in\\mathcal O_K^2  with   m\\ge0 .  The last two vectors are zero. Each Galois conjugate of  x  must occur. One entry may serve several automorphisms.  Write   [y,z]=y_1 z_2-y_2 z_1 .  At every finite place  v  above   p ,  choose  \\alpha_v,\\beta_v\\in\\Z^2  with   [\\alpha_v,\\beta_v]=1 .  Take real parameters   w_v\\ge0 ,    c_v\\ge0 ,    d_v\\le c_v ,  all zero outside a finite set. Require  [x,\\beta_v]\\ne0  and form the slope  t_v=\\frac{[\\alpha_v,x]}{[x,\\beta_v]}.  Use the embedding at  v  and normalize   |p|_p=p^{-1} .  Even where all three parameters vanish, require  |t_v|_p\\le e^{-c_v},\\qquad |D(t_v)|_p\\le e^{-d_v}  for every  jet   D  at   p .  Assume  uniform stability . For some  \\rho&gt;W=1/a-1/b  and every nonzero   z\\in K^2 ,  the signed sum of the weights  n_vw_v/2  is at least   \\rho .  A term has negative sign exactly when   [\\alpha_v,z]=0 .  Then  \\sum_v n_v\\bigl(\\Psi_v+2W\\Delta_v-w_vS_v\\bigr) \\le W\\bigl(h+2\\log R+4\\theta_I\\bigr).  Here  n_v=[K_v:\\Q_p]/[K:\\Q]  is the  local degree weight . The terms on the left are the local integral   \\Psi_v ,  the common divisibility term  \\Delta_v  and the cost  S_v  of the direction with weight   w_v .  On the right,  h  is the height of the list of vectors. The interval determines   W,R,\\theta_I .  ",
-    "up": 9,
     "L": 4,
     "origin": {
      "group": "oai",
      "label": "OpenAI theorem · spectral comparison",
-     "description": "OpenAI proves this one-interval inequality in Lean. Proposition 4.5 applies it directly. Theorem 5.1 also uses it through a comparison for cyclic covers.",
+     "description": "OpenAI proves this one-interval inequality in Lean. Proposition 4.5 applies it to the three directions. Every use in the final proof goes through the product bound.",
      "cite": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/SpectralBound/Inequality.lean#L21-L31",
      "citeName": "inequality"
-    }
+    },
+    "up": 9
    },
    {
     "id": "band",
@@ -839,7 +829,6 @@ window.FLT_READING = {
     "p": 5,
     "u": [],
     "keywords": "len width theta  Use natural logarithms and write   [u,v]=u_1v_2-u_2v_1 .   Let  K/\\Q  be a totally complex Galois number field with ring of integers   \\mathcal O_K .  For every finite place  v  over   p ,  fix an embedding  K\\hookrightarrow\\overline{\\Q}_p  inducing   v .  Use  |p|_v=p^{-1},\\qquad n_v=\\frac{[K_v:\\Q_p]}{[K:\\Q]} .  In particular   \\sum_{v\\mid p}n_v=1 ,  since  K\\otimes_\\Q\\Q_p\\simeq\\prod_{v\\mid p}K_v  as  \\Q_p -algebras. All sums indexed by  v  below run over finite places. For an interval  I=[a,b)  with   0&lt;a&lt;b ,  put   R=b/a ,   W=1/a-1/b  and  \\theta_I=\\frac12\\left(\\frac{R\\log R}{R-1}-\\log(R-1)-\\gamma-\\log(2\\pi)\\right),  where   \\gamma=\\lim_{j\\to\\infty}(\\sum_{i=1}^j1/i-\\log j) .   A finite place  v  is a choice of  p -adic absolute value on  K  extending the given one on   \\Q ,  and  K_v  is its completion. The weight  n_v  ensures that a rational contribution is counted once above   p .  In the application   I=[1,2) ,  so   R=2 ,   W=1/2  and   2\\theta_I=2\\log 2-\\gamma-\\log(2\\pi) .  The width  W  sets the threshold in the stability condition below. ",
-    "up": 15,
     "L": 5,
     "origin": {
      "group": "framework",
@@ -847,7 +836,8 @@ window.FLT_READING = {
      "description": "The local degree weights are standard. OpenAI fixes the interval width and specifies how Euler’s constant enters the estimate.",
      "cite": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Spectral.lean#L81-L84",
      "citeName": "theta"
-    }
+    },
+    "up": 15
    },
    {
     "id": "metric",
@@ -879,7 +869,6 @@ window.FLT_READING = {
      21
     ],
     "keywords": "Input Xi psi fee  Use the  field and interval  and  local data  of §3. The direction is   \\alpha_v ,  its weight is   w_v ,  and  c_v,d_v  bound the slope and its jet values in logarithmic units. The variable  u  in the integral is real, while each  u_\\nu  is a vector.  Choose an integer  m\\ge0  and vectors  u_1,\\ldots,u_{m+2}  in   \\mathcal O_K^2 .  The last two must be zero. For each  \\tau\\in\\operatorname{Gal}(K/\\Q)  at least one of the vectors must be   \\tau x .  Different automorphisms may use the same index. For a complex embedding  \\sigma  of   K ,  let  M_\\sigma  be the Hermitian matrix with entries  (M_\\sigma)_{ij}=\\mathbf{1}_{i=j}+ \\sum_{\\nu=1}^{m+2}\\overline{\\sigma(u_{\\nu,i})}\\,\\sigma(u_{\\nu,j}) \\qquad(1\\le i,j\\le2).  The identity term makes  M_\\sigma  positive definite. Write  \\langle\\,\\cdot\\,\\rangle_\\sigma  for the arithmetic mean over all  [K:\\Q]  embeddings into   \\C ,  and regard  \\alpha_v  as a column vector. Put  \\begin{aligned} h&amp;=\\left\\langle \\tfrac12\\log\\det M_\\sigma\\right\\rangle_\\sigma,\\\\ S_v&amp;=\\left\\langle\\tfrac14\\log\\det M_\\sigma+ \\tfrac12\\log(\\alpha_v^{\\tr} M_\\sigma^{-1}\\alpha_v) \\right\\rangle_\\sigma,\\\\ \\Delta_v&amp;=-\\log\\max(\\abs{x_1}_v,\\abs{x_2}_v),\\\\ \\Psi_v&amp;=\\int_a^b\\min\\{w_v,\\,2c_v/u-w_v,\\,d_v/u\\}\\,\\frac{\\dd u}{u}. \\end{aligned}  Both arguments of the logarithms in  S_v  are positive. The quantity  \\Delta_v  is nonnegative by integrality and vanishes at almost all places because at least one coordinate of  x  is nonzero. ",
-    "up": 15,
     "L": 5,
     "origin": {
      "group": "framework",
@@ -887,7 +876,8 @@ window.FLT_READING = {
      "description": "These are the matrix, height and local terms in OpenAI’s Lean statement. Lemma 4.4 supplies the particular matrix used in this application.",
      "cite": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Spectral.lean#L88-L100",
      "citeName": "Input"
-    }
+    },
+    "up": 15
    },
    {
     "id": "directions",
@@ -921,7 +911,6 @@ window.FLT_READING = {
      22
     ],
     "keywords": "Flag Fits Stable  At a  finite place  above   p ,  write   [u,v]=u_1v_2-u_2v_1 .  In this definition  x  is a vector, and  z  ranges over test vectors. Neither letter stands for a base in Fermat’s equation.  Let  x\\in\\mathcal O_K^2  be nonzero. At every finite place  v\\mid p  choose vectors  \\alpha_v,\\beta_v\\in\\Z^2  with  [\\alpha_v,\\beta_v]=1  and real numbers  w_v,c_v,d_v  satisfying  w_v\\ge0,\\qquad c_v\\ge0,\\qquad d_v\\le c_v .  Require  w_v=c_v=d_v=0  outside a finite set. The data are  admissible at  x   if  [x,\\beta_v]\\ne0  at every finite place and the slope   t_v=[\\alpha_v,x]/[x,\\beta_v] ,  in the chosen embedding, satisfies  \\abs{t_v}_p\\le e^{-c_v},\\qquad \\abs{D(t_v)}_p\\le e^{-d_v}\\quad\\text{for every jet }D\\text{ at }p .  These are precisely the two bounds of Definition  3.1  with exponents  c_v/\\log p  and   d_v/\\log p ,  since   p^{-c_v/\\log p}=e^{-c_v} .  They are required even when all three parameters vanish. The data are  stable for  I   if there is a number  \\rho&gt;W  such that, for every   0\\ne z\\in K^2 ,   \\sum_v n_v\\frac{w_v}{2}\\varepsilon_v(z)\\ge\\rho,\\qquad \\varepsilon_v(z)= \\begin{cases}-1 &amp;[\\alpha_v,z]=0,\\\\ 1 &amp;[\\alpha_v,z]\\ne0.\\end{cases} ",
-    "up": 15,
     "L": 5,
     "origin": {
      "group": "framework",
@@ -929,7 +918,8 @@ window.FLT_READING = {
      "description": "These are OpenAI’s admissibility and stability conditions. Lemmas 4.2 and 4.3 verify them for the three chosen directions.",
      "cite": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Spectral.lean#L72-L75",
      "citeName": "Stable"
-    }
+    },
+    "up": 15
    },
    {
     "id": "jet",
@@ -955,7 +945,6 @@ window.FLT_READING = {
     "p": 4,
     "u": [],
     "keywords": "Jet JBound  Fix a rational prime   p .  Use the absolute value  \\abs p_p=p^{-1}  on  \\overline{\\Q}_p  and on its completion   \\C_p .   A  jet  at  p  is a function  D:\\overline{\\Q}_p\\longrightarrow\\C_p  satisfying, for all   s,t ,   \\begin{aligned} \\abs{D(s+t)-D(s)-D(t)}_p&amp;\\le\\max(\\abs{s}_p,\\abs{t}_p),\\\\ \\abs{D(st)-sD(t)-tD(s)}_p&amp;\\le\\abs{s}_p\\abs{t}_p . \\end{aligned}  We say that  t  satisfies the local bounds  (a,b)\\in\\R^2  if  \\abs t_p\\le p^{-a}  and  \\abs{D(t)}_p\\le p^{-b}  for every jet  D  at   p .  ",
-    "up": 18,
     "L": 5,
     "origin": {
      "group": "framework",
@@ -963,7 +952,8 @@ window.FLT_READING = {
      "description": "OpenAI uses these approximate derivations to measure a second kind of local divisibility. The second bound must hold for every jet.",
      "cite": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Jets.lean#L15-L18",
      "citeName": "Jet"
-    }
+    },
+    "up": 18
    },
    {
     "id": "jetloss",
@@ -992,7 +982,6 @@ window.FLT_READING = {
      22
     ],
     "keywords": "JExact.natCast JBound.div_loss FermatGap.Direct.two_layers  Write  \\ord_p(a)  for the exponent of  p  in   a .  The quantifier over jets is the one in  Definition 3.1 .  Let  a,b  be nonzero rational integers with  p\\nmid b  and put   m=\\ord_p(a) .  Then   \\abs{a/b}_p=p^{-m} .  Every jet at  p  satisfies  \\abs{D(a/b)}_p\\le \\begin{cases}1&amp;m=0,\\\\ p^{1-m}&amp;m\\ge1.\\end{cases}  In particular  a/b  satisfies the local bounds  (m,6m/7)  if  m=0  or   m\\ge7 .  ",
-    "up": 15,
     "L": 5,
     "origin": {
      "group": "mixed",
@@ -1000,246 +989,267 @@ window.FLT_READING = {
      "description": "The Lean argument uses OpenAI’s lemmas on integer values and division. The note specializes them to multiplicities at least seven. The proof below also derives the estimate directly.",
      "cite": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Jets/Algebra.lean#L231-L233",
      "citeName": "JBound.div_loss"
-    }
+    },
+    "up": 15
    },
    {
-    "id": "limit",
-    "guide": {
-     "number": 23,
-     "title": "Fifth roots of the bound",
-     "role": "The bound on the bases is small enough to turn a congruence of two products into an equality.",
-     "uses": {
-      "fourfull": "Apply the bound to the three fifth powers before taking roots.",
-      "full": "Every fifth power is four-full."
-     },
-     "usedBy": [
-      "five",
-      "identify"
-     ],
-     "passages": [
-      "limit"
-     ]
-    },
+    "id": "mod25",
     "n": 4,
     "k": "L",
-    "d": "Bound · §5",
-    "t": "The size of the bases",
-    "fd": 1,
+    "d": "Reduction · §5",
+    "t": "Signs and residues modulo 25",
+    "fd": 4,
     "p": 11,
     "u": [
-     25,
-     7
+     6
     ],
-    "keywords": "FermatGap.Bounded.specialize FermatGap.Bounded.Fifth.descend  Each of the three fifth powers is  four-full  because every nonzero prime multiplicity is a positive multiple of five.  In any primitive solution  x^5+y^5=z^5  one has   x,y&lt;z\\le28526 .  ",
+    "keywords": "zmod25_units_pow_five case_one normalize_parity  If a nonzero signed solution exists, then one exists with pairwise coprime bases, with  x,y  odd and  z  even, and with exactly one base divisible by   5 .  ",
+    "origin": {
+     "group": "descent",
+     "label": "Classical descent · Lean by Anthropic",
+     "description": "The fifth-power argument uses only elementary arithmetic and the quadratic ring. The source link opens the corresponding Lean proof in Anthropic’s development.",
+     "cite": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1222-L1225",
+     "citeName": "zmod25_units_pow_five"
+    },
+    "guide": {
+     "title": "Signs and residues modulo 25",
+     "role": "Signed permutations place the even term on the right. Units modulo 25 cannot solve the equation.",
+     "uses": {
+      "reduce": "After signs are arranged, primitive reduction gives pairwise coprimality."
+     },
+     "passages": [
+      "mod25"
+     ],
+     "number": 23,
+     "usedBy": [
+      "five",
+      "shape5"
+     ]
+    },
     "up": 2,
-    "L": 2,
-    "origin": {
-     "group": "note",
-     "label": "Application of OpenAI’s theorem",
-     "description": "The bound supplied by OpenAI is on the three fifth powers. Taking fifth roots gives the bound on their bases used here."
-    }
+    "L": 2
    },
    {
-    "id": "fourfull",
-    "guide": {
-     "number": 22,
-     "title": "The four-full bound",
-     "role": "This estimate bounds the three fifth powers themselves. Taking fifth roots then bounds their bases.",
-     "uses": {
-      "spectral": "The spectral comparison and the local cyclic estimate together give the global hypothesis of the rational bounds.",
-      "full": "Every prime factor of each term must occur at least four times."
-     },
-     "usedBy": [
-      "limit"
-     ],
-     "passages": [
-      "fourfull"
-     ]
-    },
+    "id": "shape5",
     "n": 4,
-    "k": "T",
-    "d": "Theorem 5.1",
-    "t": "A bound for four-full sums",
-    "fd": 2,
+    "k": "L",
+    "d": "Factorization · §5",
+    "t": "Two factorizations",
+    "fd": 4,
     "p": 11,
     "u": [
-     18,
-     7
+     24
     ],
-    "keywords": "FermatGap.Direct.four_full RationalBounds rationalBounds global_of_spectral localBridge c4 on_PrimSum expense_four valid_four  Let  T,U,V  be positive, pairwise coprime integers satisfying one of  T=U+V,\\qquad U=T+V,\\qquad V=T+U .  If each of  T,U,V  is  4 -full, then  \\max\\{T,U,V\\}&lt;2^{74}. ",
-    "up": 24,
-    "L": 3,
+    "keywords": "shape_extraction shape_extraction_odd int_pow_of_coprime_of_mul_eq_pow  Use the quartics  P(u,v)=u^4+50u^2v^2+125v^4,  Q(u,v)=u^4+10u^2v^2+5v^4.  A hypothetical solution gives coprime integers  q,r  with   5\\nmid q ,   5\\mid r  and   r\\ne0 .  Two coprime factors are fifth powers in each case. ",
     "origin": {
-     "group": "oai",
-     "label": "OpenAI theorem · four-full bound",
-     "description": "This is the four-full part of OpenAI’s proved rational bounds. It combines Theorem 3.4 with a local estimate for cyclic covers. Here the condition on prime multiplicities is written as divisibility.",
-     "cite": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/Rational.lean#L179-L189",
-     "citeName": "rationalBounds"
-    }
-   },
-   {
-    "id": "modp",
+     "group": "descent",
+     "label": "Classical descent · Lean by Anthropic",
+     "description": "The fifth-power argument uses only elementary arithmetic and the quadratic ring. The source link opens the corresponding Lean proof in Anthropic’s development.",
+     "cite": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1283-L1377",
+     "citeName": "shape_extraction"
+    },
     "guide": {
-     "number": 24,
-     "title": "Separation modulo 101",
-     "role": "The residue classes force exactly one base to be divisible by 101. The other two give a tenth root of unity.",
+     "title": "Two factorizations",
+     "role": "The binomial expansion gives a fourth-degree factor and a multiple of the sum or difference.",
      "uses": {
-      "full": "Pairwise coprimality rules out two bases divisible by 101."
+      "mod25": "The unique multiple of five determines which sum or difference to divide by five."
      },
-     "usedBy": [
-      "five"
-     ],
      "passages": [
-      "modp"
+      "shape5"
+     ],
+     "number": 24,
+     "usedBy": [
+      "five",
+      "norm5",
+      "start5"
      ]
     },
+    "up": 2,
+    "L": 2
+   },
+   {
+    "id": "ring5",
+    "n": 4,
+    "k": "L",
+    "d": "Quadratic arithmetic · §5",
+    "t": "Units in the quadratic ring",
+    "fd": 4,
+    "p": 12,
+    "u": [],
+    "keywords": "eq_pow_five_of_isUnit_of_congruent exists_phi_pow_of_isUnit EuclideanDomain pow_five_congr_int  Put   \\varphi=(1+\\sqrt5)/2 .  The ring  R=\\mathbb Z[\\varphi]  has unique factorization. Each unit congruent to a rational integer modulo  5R  is a fifth power. ",
+    "origin": {
+     "group": "descent",
+     "label": "Classical descent · Lean by Anthropic",
+     "description": "The fifth-power argument uses only elementary arithmetic and the quadratic ring. The source link opens the corresponding Lean proof in Anthropic’s development.",
+     "cite": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L679-L734",
+     "citeName": "eq_pow_five_of_isUnit_of_congruent"
+    },
+    "guide": {
+     "title": "Units in the quadratic ring",
+     "role": "The norm gives unique factorization. Reduction modulo five makes the unit in the factorization a fifth power.",
+     "uses": {},
+     "passages": [
+      "ring5"
+     ],
+     "number": 25,
+     "usedBy": [
+      "norm5"
+     ]
+    },
+    "up": 27,
+    "L": 4
+   },
+   {
+    "id": "norm5",
     "n": 4,
     "k": "L",
     "d": "Lemma 5.2",
-    "t": "Separation modulo 101",
+    "t": "Extracting a fifth root",
     "fd": 4,
-    "p": 11,
+    "p": 12,
     "u": [
-     7
+     25,
+     26
     ],
-    "keywords": "FermatGap.Bounded.Fifth.sep FermatGap.Bounded.divides_one FermatGap.Bounded.square_mod  In a  primitive sum  the bases of the three powers are pairwise coprime.  In a primitive solution  x^5+y^5=z^5  precisely one base is divisible by   101 .  Denote that base by  c  and the other two by   a,b .  Then  a,b  are distinct, coprime and prime to   101 ,  and  a^{10}\\equiv b^{10}\\pmod{101^5}. ",
-    "up": 2,
-    "L": 2,
+    "keywords": "key_lemma_int key_lemma_half isCoprime_conj_int isCoprime_conj_half eq_pow_five_of_conj_mul  Let  a,b  be coprime integers with  a  odd,   5\\nmid a ,   b&gt;0  and   25\\mid b .  Write  P,Q  for the  two quartics . Let  w  be an integer. In case (i) suppose  b  is even and   a^2-5b^2=w^5 .  In case (ii) suppose  b  is odd and   a^2-5b^2=4w^5 .   There are coprime integers  c,d  with  c  odd,   5\\nmid c ,    5\\mid d ,    d&gt;0 ,  and  d  of the same parity as   b ,  satisfying  La=cP(c,d),\\qquad Lb=5dQ(c,d),  where  L=1  in (i) and  L=16  in (ii). ",
     "origin": {
-     "group": "arithmetic",
-     "label": "Elementary argument",
-     "description": "This computation uses residue classes and coprimality. It is independent of the height bound on the bases."
-    }
-   },
-   {
-    "id": "lift",
-    "guide": {
-     "number": 25,
-     "title": "Lifting to the fifth power of 101",
-     "role": "The cofactor of the difference of two tenth powers is a unit. The congruence of the two units therefore lifts uniquely.",
-     "uses": {},
-     "usedBy": [
-      "five",
-      "identify"
-     ],
-     "passages": [
-      "lift"
-     ]
+     "group": "descent",
+     "label": "Classical descent · Lean by Anthropic",
+     "description": "The fifth-power argument uses only elementary arithmetic and the quadratic ring. The source link opens the corresponding Lean proof in Anthropic’s development.",
+     "cite": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L971-L1098",
+     "citeName": "key_lemma_int"
     },
-    "n": 4,
-    "k": "L",
-    "d": "Lemma 5.3",
-    "t": "Lifting the congruence of two units",
-    "fd": 4,
-    "p": 12,
-    "u": [],
-    "keywords": "FermatGap.Bounded.Fifth.lift  Put   M=101^5 .  If  s,t  are integers with  s\\equiv t\\not\\equiv0  modulo  101  and  s^{10}\\equiv t^{10}  modulo   M ,  then   s\\equiv t\\pmod M .  ",
-    "up": 2,
-    "L": 2,
-    "origin": {
-     "group": "arithmetic",
-     "label": "Elementary argument",
-     "description": "Factoring a difference of tenth powers proves the lifting step. The only required invertibility is modulo 101."
-    }
-   },
-   {
-    "id": "ratios",
     "guide": {
-     "number": 27,
-     "title": "Ten representatives",
-     "role": "The table gives all possible residues with representatives small enough to recover a rational number.",
-     "uses": {},
-     "usedBy": [
-      "five",
-      "identify"
-     ],
-     "passages": [
-      "ratios"
-     ]
-    },
-    "n": 4,
-    "k": "L",
-    "d": "Table · §5",
-    "t": "The ten possible residues",
-    "fd": 4,
-    "p": 12,
-    "u": [],
-    "keywords": "FermatGap.Bounded.Fifth.ratios FermatGap.Bounded.Fifth.covers_all FermatGap.Bounded.Fifth.classify FermatGap.Bounded.Fifth.representatives  Put   M=101^5 .  The tenth roots of unity modulo  101  are  \\pm1  and the eight ratios  u/v,v/u  below. Each pair satisfies   u^{10}\\equiv v^{10}\\pmod{M} .  ",
-    "up": 2,
-    "L": 2,
-    "origin": {
-     "group": "arithmetic",
-     "label": "Elementary argument",
-     "description": "The representatives are checked by modular arithmetic. Their completeness follows from the degree of the polynomial."
-    }
-   },
-   {
-    "id": "identify",
-    "guide": {
-     "number": 28,
-     "title": "Recovering the fraction",
-     "role": "The products are too small to differ by a nonzero multiple of the modulus. The reduced fractions are equal.",
+     "title": "Extracting a fifth root",
+     "role": "Coprime conjugates and the unit calculation turn a norm equation into two coefficient identities.",
      "uses": {
-      "ratios": "Only the ten tabulated residues need to be considered.",
-      "lift": "The congruence of the cross products holds modulo the fifth power of 101.",
-      "limit": "The bound on both bases puts the two positive cross products below the modulus."
+      "shape5": "The quartics in the two identities are the forms P and Q introduced in the factorizations.",
+      "ring5": "Unique factorization and the unit calculation remove the ambiguity in a fifth root."
      },
-     "usedBy": [
-      "five"
-     ],
      "passages": [
-      "identify"
+      "norm5"
+     ],
+     "number": 26,
+     "usedBy": [
+      "start5",
+      "step5"
      ]
     },
-    "n": 4,
-    "k": "L",
-    "d": "Reconstruction · §5",
-    "t": "From a residue to a rational number",
-    "fd": 4,
-    "p": 12,
-    "u": [
-     28,
-     27,
-     24
-    ],
-    "keywords": "FermatGap.Bounded.Fifth.identify  Let  a,b  be distinct coprime positive integers at most  28526  with  101\\nmid ab  and   a^{10}\\equiv b^{10}\\pmod{M} ,  where   M=101^5 .  Then   \\{a,b\\}=\\{7111,24504\\} .  ",
-    "up": 2,
-    "L": 2,
-    "origin": {
-     "group": "note",
-     "label": "Deduction in this note",
-     "description": "The reconstruction itself is elementary. The upper bound on the bases comes from OpenAI’s four-full bound (Theorem 5.1) and makes the congruence an equality."
-    }
+    "up": 28,
+    "L": 3
    },
    {
-    "id": "mod41",
-    "guide": {
-     "number": 29,
-     "title": "The obstruction modulo 41",
-     "role": "The one surviving pair gives three possible residues for the missing fifth power. None is a fifth power modulo 41.",
-     "uses": {},
-     "usedBy": [
-      "five"
-     ],
-     "passages": [
-      "mod41"
-     ]
-    },
+    "id": "start5",
     "n": 4,
     "k": "L",
-    "d": "Final obstruction · §5",
-    "t": "The last pair modulo 41",
+    "d": "First extraction · §5",
+    "t": "The first pair",
     "fd": 4,
     "p": 13,
-    "u": [],
-    "keywords": "FermatGap.Bounded.Fifth.last_pair  Let  a,b  be the two specified bases and let  c  be the third. Depending on which fifth power is the sum,  c^5  is a sum or one of two differences.  The pair  (7111,24504)  cannot occur among the bases of a solution in fifth powers.  7111 24504 mod 41",
-    "up": 2,
-    "L": 2,
+    "u": [
+     25,
+     27
+    ],
+    "keywords": "Desc1 Desc2 first_instance first_instance_odd  Write  (h,L)=(2,1)  if the even base is divisible by five and  (1,16)  otherwise. Seek coprime  c,d  with  c  odd,   5\\nmid c ,    5\\mid d ,   d&gt;0  and  d  respectively even or odd, for which  h\\cdot5^e d,\\qquad Q(c,d)/L  are fifth powers for some integer   e\\ge0 .  There is such a pair with   e=4 .  ",
     "origin": {
-     "group": "arithmetic",
-     "label": "Elementary argument",
-     "description": "Once the pair of bases is known, this final exclusion uses only the list of fifth powers modulo 41."
-    }
+     "group": "descent",
+     "label": "Classical descent · Lean by Anthropic",
+     "description": "The fifth-power argument uses only elementary arithmetic and the quadratic ring. The source link opens the corresponding Lean proof in Anthropic’s development.",
+     "cite": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1254-L1271",
+     "citeName": "Desc1"
+    },
+    "guide": {
+     "title": "The first pair",
+     "role": "Both parity cases produce an admissible pair with initial exponent four.",
+     "uses": {
+      "shape5": "Each factor is a fifth power. The quartic factor can be written as a norm.",
+      "norm5": "The coefficient of the square root of five gives the first positive integer d."
+     },
+     "passages": [
+      "start5"
+     ],
+     "number": 27,
+     "usedBy": [
+      "five",
+      "step5"
+     ]
+    },
+    "up": 2,
+    "L": 2
+   },
+   {
+    "id": "step5",
+    "n": 4,
+    "k": "L",
+    "d": "Second extraction · §5",
+    "t": "Repeating the extraction",
+    "fd": 4,
+    "p": 13,
+    "u": [
+     28,
+     27
+    ],
+    "keywords": "desc1_step desc2_step  Given a pair  c,d  with  the two fifth powers  at exponent   e ,  there is another such pair  c',d'  at exponent  2e+1  satisfying  h d^2=5d'Q(c',d')/L. ",
+    "origin": {
+     "group": "descent",
+     "label": "Classical descent · Lean by Anthropic",
+     "description": "The fifth-power argument uses only elementary arithmetic and the quadratic ring. The source link opens the corresponding Lean proof in Anthropic’s development.",
+     "cite": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1469-L1541",
+     "citeName": "desc1_step"
+    },
+    "guide": {
+     "title": "Repeating the extraction",
+     "role": "A second norm identity preserves the fifth powers as the auxiliary exponent changes from e to 2e+1.",
+     "uses": {
+      "start5": "The two fifth powers and parity conditions specify exactly what must be preserved.",
+      "norm5": "Apply the same extraction to the new norm formed from the pair."
+     },
+     "passages": [
+      "step5"
+     ],
+     "number": 28,
+     "usedBy": [
+      "drop5"
+     ]
+    },
+    "up": 30,
+    "L": 3
+   },
+   {
+    "id": "drop5",
+    "n": 4,
+    "k": "L",
+    "d": "Descent · §5",
+    "t": "Why the second coordinate decreases",
+    "fd": 4,
+    "p": 13,
+    "u": [
+     29
+    ],
+    "keywords": "desc1_false desc2_false case_two_even case_two_odd  Every admissible pair produces one with a strictly smaller positive second coordinate. ",
+    "origin": {
+     "group": "descent",
+     "label": "Classical descent · Lean by Anthropic",
+     "description": "The fifth-power argument uses only elementary arithmetic and the quadratic ring. The source link opens the corresponding Lean proof in Anthropic’s development.",
+     "cite": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1543-L1553",
+     "citeName": "desc1_false"
+    },
+    "guide": {
+     "title": "The strict decrease",
+     "role": "The positive term of degree four forces the new second coordinate to be smaller.",
+     "uses": {
+      "step5": "The new pair satisfies the same two fifth-power conditions and an identity relating the two second coordinates."
+     },
+     "passages": [
+      "drop5"
+     ],
+     "number": 29,
+     "usedBy": [
+      "five"
+     ]
+    },
+    "up": 2,
+    "L": 2
    },
    {
     "id": "ramified",
@@ -1262,10 +1272,9 @@ window.FLT_READING = {
     "d": "First step · §6.1",
     "t": "Orders at the ramified prime",
     "fd": 5,
-    "p": 13,
+    "p": 14,
     "u": [],
     "keywords": "lambda_sq_dvd_c exists_Solution_of_Solution'  Let   \\mathcal E=\\Z[\\omega] ,  with  \\omega  a primitive cube root of unity, and   \\lambda=\\omega-1 .  Suppose that  \\epsilon  is a unit and  a^3+b^3=\\epsilon c^3,\\qquad c\\ne0,\\quad \\lambda\\nmid ab,\\quad\\lambda\\mid c,\\quad (a,b)=1.  Put   m=\\ord_\\lambda(c) .  Then  m\\ge2  and the factors  P_i=a+\\omega^i b  have orders  3m-2,1,1  in a suitable order. ",
-    "up": 3,
     "L": 2,
     "origin": {
      "group": "mathlib",
@@ -1273,7 +1282,8 @@ window.FLT_READING = {
      "description": "This is the ramified-prime step in the classical descent for cubes. The Mathlib proof works in the third cyclotomic field.",
      "cite": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Three.lean#L279-L290",
      "citeName": "lambda_sq_dvd_c"
-    }
+    },
+    "up": 3
    },
    {
     "id": "factor",
@@ -1297,12 +1307,11 @@ window.FLT_READING = {
     "d": "Second step · §6.1",
     "t": "Extracting cubes from the factors",
     "fd": 5,
-    "p": 14,
+    "p": 15,
     "u": [
      31
     ],
     "keywords": "x_spec exists_cube_associated  Under the  conditions of the first step , rotate  b  so that  P_0  has order   3m-2 .  There are units  u,v  and pairwise coprime nonzero  X,Y,Z  prime to  \\lambda  for which  Y^3+uZ^3=v(\\lambda^{m-1}X)^3. ",
-    "up": 3,
     "L": 2,
     "origin": {
      "group": "mathlib",
@@ -1310,7 +1319,8 @@ window.FLT_READING = {
      "description": "This step uses unique factorization in the Eisenstein integers. Mathlib supplies the corresponding extraction of cubes up to units.",
      "cite": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Three.lean#L567-L579",
      "citeName": "exists_cube_associated"
-    }
+    },
+    "up": 3
    },
    {
     "id": "decrease",
@@ -1334,13 +1344,12 @@ window.FLT_READING = {
     "d": "Third step · §6.1",
     "t": "Lowering the multiplicity by one",
     "fd": 5,
-    "p": 14,
+    "p": 15,
     "u": [
      32,
      31
     ],
     "keywords": "formula2 u₄_eq_one_or_neg_one exists_Solution_multiplicity_lt  In the  factored equation    Y^3+uZ^3=v(\\lambda^{m-1}X)^3 ,  the unit  u  equals   \\pm1 .  A solution of multiplicity  m  therefore gives one of multiplicity   m-1 .  ",
-    "up": 3,
     "L": 2,
     "origin": {
      "group": "mathlib",
@@ -1348,7 +1357,8 @@ window.FLT_READING = {
      "description": "This is the strict decrease in the cubic descent. Mathlib expresses it as the existence of a solution with lower multiplicity.",
      "cite": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Three.lean#L735-L738",
      "citeName": "exists_Solution_multiplicity_lt"
-    }
+    },
+    "up": 3
    },
    {
     "id": "triangle",
@@ -1369,10 +1379,9 @@ window.FLT_READING = {
     "d": "Parametrization · §6.2",
     "t": "Primitive right triangles",
     "fd": 5,
-    "p": 14,
+    "p": 15,
     "u": [],
     "keywords": "not_minimal  If  X^2+Y^2=W^2  for positive integers with  \\gcd(X,Y)=1  and  Y  even, then  X=m^2-l^2,\\qquad Y=2ml,\\qquad W=m^2+l^2  with  m&gt;l&gt;0  coprime and of opposite parity. ",
-    "up": 4,
     "L": 2,
     "origin": {
      "group": "mathlib",
@@ -1380,16 +1389,17 @@ window.FLT_READING = {
      "description": "This is the classical parametrization of primitive Pythagorean triples. The linked Mathlib argument uses it in the fourth-power descent.",
      "cite": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Four.lean#L154-L253",
      "citeName": "not_minimal"
-    }
+    },
+    "up": 4
    }
   ],
   "deepest": 5,
   "counts": [
    1,
    4,
-   13,
-   4,
-   7,
+   11,
+   5,
+   8,
    6
   ],
   "sources": {
@@ -1397,7 +1407,6 @@ window.FLT_READING = {
    "scope": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md#L10-L14",
    "edition": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/README.md#L3-L9",
    "spectral": "#p=fermat,large,bound,height,spectral",
-   "cyclic": "#p=fermat,five,limit,fourfull",
    "product": "#p=fermat,large,bound",
    "gap": "#p=fermat,large,gap",
    "case5": "#p=fermat,five",
@@ -1406,11 +1415,11 @@ window.FLT_READING = {
    "height": "#p=fermat,large,bound,height",
    "spectralProof": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/SpectralBound/Inequality.lean#L21-L31",
    "spectralDef": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Spectral.lean#L129-L131",
-   "rationalDef": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/RationalBounds.lean#L14-L17",
-   "rationalProof": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/Rational.lean#L179-L189",
-   "local": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/LocalEstimate.lean#L88-L104",
-   "bridge": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/Bridge.lean#L35-L65",
-   "target": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Basic.lean#L52-L64"
+   "target": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Basic.lean#L52-L64",
+   "fifthProof": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1948-L1989",
+   "previous": "https://github.com/nasqret/flt-short/blob/84042b9d7bab4ec0a152448ad3f7d990d03bc847/fermat.pdf",
+   "drop": "#p=fermat,five,drop5",
+   "fifthRing": "#p=fermat,five,start5,norm5,ring5"
   }
  },
  "note": {
@@ -1420,7 +1429,7 @@ window.FLT_READING = {
     "st": "<p>For every integer <span class=\"m\">n\\ge3</span> and all positive integers <span class=\"nw\"><span class=\"m\">x,y,z</span>,</span></p><div class=\"dm\">x^n+y^n\\ne z^n .</div>",
     "pf": [
      {
-      "html": "<p>Suppose that a solution exists. For <span class=\"nw\"><span class=\"m\">n\\ge7</span>,</span> <a class=\"r\" href=\"#p=large\" data-n=\"large\">Corollary 2.3</a> gives a contradiction. To see the key step, divide out the common factor and put <span class=\"nw\"><span class=\"m\">A=x^n</span>,</span> <span class=\"m\">B=y^n</span> and <span class=\"nw\"><span class=\"m\">C=z^n</span>.</span> After interchanging <span class=\"m\">x,y</span> if necessary, the gap between successive powers and the height estimate give</p><div class=\"dm\">C^{13}\\le (AB)^7 &lt; C^{13}.</div><p>The first inequality comes from <span class=\"nw\"><span class=\"m\">z-y\\ge1</span>.</span> The strict inequality follows from the height estimate. In the large-product range this estimate uses OpenAI’s spectral comparison and the prime multiplicities of <span class=\"nw\"><span class=\"m\">ABC</span>.</span></p><p>For <span class=\"nw\"><span class=\"m\">n=5</span>,</span> <a class=\"r\" href=\"#p=five\" data-n=\"five\">Proposition 5.4</a> uses OpenAI’s four-full bound and two congruences. The cases <span class=\"m\">n=3</span> and <span class=\"m\">n=4</span> follow by <a class=\"r\" href=\"#p=cube\" data-n=\"cube\">descent for cubes</a> and <a class=\"r\" href=\"#p=four\" data-n=\"four\">descent for fourth powers</a>. Finally, a solution for <span class=\"m\">n=6</span> would give</p><div class=\"dm\">(x^2)^3+(y^2)^3=(z^2)^3,</div><p>contradicting the cubic case. This exhausts the exponents.</p>"
+      "html": "<p>Suppose that a solution exists. For <span class=\"nw\"><span class=\"m\">n\\ge7</span>,</span> <a class=\"r\" href=\"#p=large\" data-n=\"large\">Corollary 2.3</a> gives a contradiction. To see the key step, divide out the common factor and put <span class=\"nw\"><span class=\"m\">A=x^n</span>,</span> <span class=\"m\">B=y^n</span> and <span class=\"nw\"><span class=\"m\">C=z^n</span>.</span> After interchanging <span class=\"m\">x,y</span> if necessary, the gap between successive powers and the height estimate give</p><div class=\"dm\">C^{13}\\le (AB)^7 &lt; C^{13}.</div><p>The first inequality comes from <span class=\"nw\"><span class=\"m\">z-y\\ge1</span>.</span> The strict inequality follows from the height estimate. In the large-product range this estimate uses OpenAI’s spectral comparison and the prime multiplicities of <span class=\"nw\"><span class=\"m\">ABC</span>.</span></p><p>For <span class=\"nw\"><span class=\"m\">n=5</span>,</span> <a class=\"r\" href=\"#p=five\" data-n=\"five\">Proposition 5.1</a> uses classical descent in <span class=\"m\">\\mathbb Q(\\sqrt5)</span>. The cases <span class=\"m\">n=3</span> and <span class=\"m\">n=4</span> follow by <a class=\"r\" href=\"#p=cube\" data-n=\"cube\">descent for cubes</a> and <a class=\"r\" href=\"#p=four\" data-n=\"four\">descent for fourth powers</a>. Finally, a solution for <span class=\"m\">n=6</span> would give</p><div class=\"dm\">(x^2)^3+(y^2)^3=(z^2)^3,</div><p>contradicting the cubic case. This exhausts the exponents.</p>"
      }
     ],
     "heading": "Proof",
@@ -1429,7 +1438,7 @@ window.FLT_READING = {
       "name": "FermatGap.Direct.fermat",
       "kind": "closed",
       "own": true,
-      "statement": "theorem fermat : FermatLastTheorem :=\n  assemble product_bound four_full",
+      "statement": "theorem fermat : FermatLastTheorem :=\n  assemble product_bound five",
       "walk": true
      },
      {
@@ -1477,23 +1486,59 @@ window.FLT_READING = {
    },
    "five": {
     "ti": "Fifth powers",
-    "st": "<p>There are no positive integers <span class=\"m\">x,y,z</span> with <span class=\"nw\"><span class=\"m\">x^5+y^5=z^5</span>.</span></p>",
+    "st": "<p>For nonzero integers <span class=\"m\">x,y,z</span> one has</p><div class=\"dm\">x^5+y^5\\ne z^5.</div>",
     "pf": [
      {
-      "html": "<p>By <a class=\"r\" href=\"#p=reduce\" data-n=\"reduce\">Lemma 2.1</a> take a primitive solution. Its terms are four-full. The <a class=\"r\" href=\"#p=limit\" data-n=\"limit\">bound deduced from OpenAI’s four-full estimate</a> gives <span class=\"nw\"><span class=\"m\">x,y,z\\le28526</span>.</span> By <a class=\"r\" href=\"#p=modp\" data-n=\"modp\">Lemma 5.2</a>, exactly one base <span class=\"m\">c</span> is divisible by <span class=\"nw\"><span class=\"m\">101</span>.</span> The remaining bases <span class=\"m\">a,b</span> satisfy</p><div class=\"dm\">a^{10}\\equiv b^{10}\\pmod{101^5}.</div><p>Thus <span class=\"m\">a/b</span> is a tenth root of unity modulo <span class=\"nw\"><span class=\"m\">101</span>.</span> The <a class=\"r\" href=\"#p=ratios\" data-n=\"ratios\">table of representatives</a> and <a class=\"r\" href=\"#p=lift\" data-n=\"lift\">Lemma 5.3</a> let us <a class=\"r\" href=\"#p=identify\" data-n=\"identify\">recover the fraction</a> from its residue modulo <span class=\"nw\"><span class=\"m\">101^5</span>.</span> Up to order the only possibility is <span class=\"nw\"><span class=\"m\">(a,b)=(7111,24504)</span>.</span> A <a class=\"r\" href=\"#p=mod41\" data-n=\"mod41\">last calculation modulo 41</a> rules it out.</p>"
+      "html": "<p>Suppose there were a solution. <a class=\"r\" href=\"#p=mod25\" data-n=\"mod25\">Signs and a test modulo 25</a> put the even base on the right and show that exactly one base is divisible by <span class=\"nw\"><span class=\"m\">5</span>.</span> The parity of that base gives <a class=\"r\" href=\"#p=shape5\" data-n=\"shape5\">two factorizations</a>. Both lead to the same strategy.</p><p>Extract a fifth root in <span class=\"nw\"><span class=\"m\">\\mathbb Z[(1+\\sqrt5)/2]</span>.</span> It supplies <a class=\"r\" href=\"#p=start5\" data-n=\"start5\">a pair of coprime integers</a> <span class=\"m\">c,d</span> with <span class=\"nw\"><span class=\"m\">d&gt;0</span>.</span> Choose a pair with <span class=\"m\">d</span> as small as possible. A second extraction gives <span class=\"nw\"><span class=\"m\">0&lt;d'&lt;d</span>,</span> a <a class=\"r\" href=\"#p=drop5\" data-n=\"drop5\">contradiction</a>.</p><p>The quantity that decreases is the auxiliary integer <span class=\"nw\"><span class=\"m\">d</span>.</span> No upper bound on the original solution is needed.</p>"
      }
     ],
-    "heading": "Proof",
+    "heading": "Why descent works",
     "lean": [
      {
-      "name": "FermatGap.Bounded.Fifth.no_pair",
-      "kind": "lemma",
-      "own": true
+      "name": "FermatGap.Direct.five",
+      "kind": "closed",
+      "own": true,
+      "walk": true,
+      "statement": "theorem five : FermatLastTheoremFor 5 :=\n  P2MW.S_fermatLastTheoremFive.solution"
      },
      {
-      "name": "FermatGap.Bounded.Fifth.descend",
-      "kind": "deduction",
-      "own": true
+      "name": "solution",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1987-L1989",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1987,
+       1989
+      ],
+      "statement": "theorem solution : FermatLastTheoremFor 5 := by\n  rw [fermatLastTheoremFor_iff_int]\n  exact FLT5.flt_five_int",
+      "project": "Anthropic"
+     },
+     {
+      "name": "flt_five_int",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1961-L1982",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1961,
+       1982
+      ],
+      "statement": "theorem flt_five_int : FermatLastTheoremWith ℤ 5 := by\n  refine fermatLastTheoremWith_of_fermatLastTheoremWith_coprime\n    (fun x y z hx hy hz Hgcd ↦ ?_)\n  intro heq\n  have Hg : Finset.gcd {x, y, -z} id = 1 := by\n    simp only [← Hgcd, Finset.gcd_insert, Finset.gcd_singleton, id_eq,\n      ← Int.abs_eq_normalize, abs_neg]\n  have Hg2 : Finset.gcd {y, -z, x} id = 1 := by\n    rw [Finset.pair_comm (-z) x, Finset.insert_comm y x]; exact Hg\n  have Hg3 : Finset.gcd {x, -z, y} id = 1 := by\n    rw [Finset.pair_comm (-z) y]; exact Hg\n  have hxy : IsCoprime x y :=\n    isCoprime_of_gcd_eq_one_of_FLT Hg (n := 5) (by linear_combination heq)\n  have hyz : IsCoprime y z := by\n    have h := isCoprime_of_gcd_eq_one_of_FLT Hg2 (n := 5) (by linear_combination heq)\n    simpa using h.neg_right\n  have hxz : IsCoprime x z := by\n    have h := isCoprime_of_gcd_eq_one_of_FLT Hg3 (n := 5) (by linear_combination heq)\n    simpa using h.neg_right\n  obtain ⟨a, b, c, ha, hb, hc, hao, hbo, hce, hab, hbc, hac, heq5, -⟩ :=\n    normalize_parity hx hy hz hxy hyz hxz heq\n  exact flt_five_coprime ha hb hc hao hbo hce hab hbc hac heq5",
+      "project": "Anthropic"
+     },
+     {
+      "name": "flt_five_coprime",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1948-L1959",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1948,
+       1959
+      ],
+      "statement": "theorem flt_five_coprime {a b c : ℤ} (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)\n    (hao : Odd a) (hbo : Odd b) (hce : Even c)\n    (hab : IsCoprime a b) (hbc : IsCoprime b c) (hac : IsCoprime a c) :\n    a ^ 5 + b ^ 5 ≠ c ^ 5 := by\n  by_cases h5c : (5:ℤ) ∣ c\n  · exact case_two_even hc hao hbo hab h5c\n  by_cases h5a : (5:ℤ) ∣ a\n  · exact case_two_odd ha hao hbo hce hbc h5a\n  by_cases h5b : (5:ℤ) ∣ b\n  · rw [add_comm]\n    exact case_two_odd hb hbo hao hce hac h5b\n  exact case_one h5a h5b h5c",
+      "project": "Anthropic"
      }
     ]
    },
@@ -1664,19 +1709,6 @@ window.FLT_READING = {
       "name": "FermatGap.Direct.Data",
       "kind": "definition",
       "own": true
-     },
-     {
-      "name": "PrimitiveSum",
-      "kind": "definition",
-      "own": true,
-      "gh": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/PrimitiveSum.lean#L16-L26",
-      "file": "PrimitiveSum.lean",
-      "lines": [
-       16,
-       26
-      ],
-      "statement": "structure PrimitiveSum (a b c : ℕ) : Prop where\n  a_pos : 0 < a\n  b_pos : 0 < b\n  c_pos : 0 < c\n  ab : a.Coprime b\n  bc : b.Coprime c\n  ac : a.Coprime c\n  eqn : a = b+c ∨ b = a+c ∨ c = a+b\n\ndef Full (k n : ℕ) : Prop :=\n  ∀ p : ℕ, p.Prime → p ∣ n → k ≤ n.factorization p",
-      "project": "OpenAI"
      }
     ]
    },
@@ -2270,260 +2302,6 @@ window.FLT_READING = {
      }
     ]
    },
-   "limit": {
-    "ti": "The size of the bases",
-    "st": "<p>Each of the three fifth powers is <a class=\"r\" href=\"#p=full\" data-n=\"full\">four-full</a> because every nonzero prime multiplicity is a positive multiple of five.</p><p>In any primitive solution <span class=\"m\">x^5+y^5=z^5</span> one has <span class=\"nw\"><span class=\"m\">x,y&lt;z\\le28526</span>.</span></p>",
-    "pf": [
-     {
-      "html": "<p>Each fifth power is <a class=\"r\" href=\"#p=full\" data-n=\"full\">four-full</a>. By <a class=\"r\" href=\"#p=fourfull\" data-n=\"fourfull\">Theorem 5.1</a> we have <span class=\"nw\"><span class=\"m\">z^5&lt;2^{74}</span>.</span> Now <span class=\"nw\"><span class=\"m\">28526^5&lt;2^{74}&lt;28527^5</span>,</span> which proves the bound.</p>"
-     }
-    ],
-    "heading": "Proof",
-    "lean": [
-     {
-      "name": "FermatGap.Bounded.specialize",
-      "kind": "deduction",
-      "own": true
-     },
-     {
-      "name": "FermatGap.Bounded.Fifth.descend",
-      "kind": "deduction",
-      "own": true
-     }
-    ]
-   },
-   "fourfull": {
-    "ti": "A bound for four-full sums",
-    "st": "<p>Let <span class=\"m\">T,U,V</span> be positive, pairwise coprime integers satisfying one of</p><div class=\"dm\">T=U+V,\\qquad U=T+V,\\qquad V=T+U .</div><p>If each of <span class=\"m\">T,U,V</span> is <span class=\"m\">4</span>-full, then</p><div class=\"dm\">\\max\\{T,U,V\\}&lt;2^{74}.</div>",
-    "pf": [
-     {
-      "html": "<p>OpenAI’s Lean proof combines <a class=\"r\" href=\"#p=spectral\" data-n=\"spectral\">the spectral inequality</a> with a local cyclic estimate. For positive integers the inequality <span class=\"m\">\\operatorname{ord}_p(T)\\ge4</span> for every prime <span class=\"m\">p\\mid T</span> is equivalent to <span class=\"m\">p^4\\mid T</span> for each such prime. The bound applies to the terms themselves. In the application these terms are fifth powers.</p><p>Here <a class=\"r\" href=\"#p=full\" data-n=\"full\">four-full</a> means that every prime divisor occurs with exponent at least four.</p>"
-     }
-    ],
-    "heading": "Source and specialization",
-    "lean": [
-     {
-      "name": "FermatGap.Direct.four_full",
-      "kind": "closed",
-      "own": true,
-      "walk": true
-     },
-     {
-      "name": "RationalBounds",
-      "kind": "definition",
-      "own": true,
-      "gh": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/RationalBounds.lean#L14-L17",
-      "file": "RationalBounds.lean",
-      "lines": [
-       14,
-       17
-      ],
-      "statement": "structure RationalBounds : Prop where\n  c4_lt {T U V : ℕ} :\n    PrimitiveSum T U V → Full 4 T → Full 4 U → Full 4 V →\n    max T (max U V) < 2^74",
-      "project": "OpenAI"
-     },
-     {
-      "name": "rationalBounds",
-      "kind": "imported",
-      "own": true,
-      "gh": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/Rational.lean#L179-L189",
-      "file": "Rational.lean",
-      "lines": [
-       179,
-       189
-      ],
-      "statement": "public theorem rationalBounds (global : Global Shape.Local) : RationalBounds where\n  c4_lt h fT fU fV := by\n    rcases h.eqn with e|e|e\n    · have := Fiber.c4 global h fT fU fV e\n      omega\n    · have := Fiber.c4 global h.bac fU fT fV e\n      omega\n    · have := Fiber.c4 global h.cab fV fT fU e\n      omega\n  c6 := Fiber.c6 global\n  c3_lt := Fiber.c3 global",
-      "project": "OpenAI"
-     },
-     {
-      "name": "global_of_spectral",
-      "kind": "imported",
-      "own": true,
-      "gh": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/Bridge.lean#L35-L65",
-      "file": "Bridge.lean",
-      "lines": [
-       35,
-       65
-      ],
-      "statement": "public theorem global_of_spectral (hsi : SpectralInequality) (hlb : LocalBridge) :\n    Global Shape.Local := by\n  intro s w R ι _ _ a b q A g cap hw hs hr hab hq hg hc hA hl hcap\n  choose z hz using fun i ↦ IsAlgClosed.exists_pow_nat_eq (a i / b i) s.n_pos\n  obtain ⟨K, _, _, _, f, hf⟩ := exists_field\n    ((((Set.finite_range a).union (Set.finite_range b)).union (Set.finite_range z)).insert w)\n  obtain ⟨w', rfl⟩ := hf (Set.mem_insert _ _)\n  choose a' ha using fun i ↦ hf (show a i ∈ _ from .inr (.inl (.inl ⟨i, rfl⟩)))\n  choose b' hb using fun i ↦ hf (show b i ∈ _ from .inr (.inl (.inr ⟨i, rfl⟩)))\n  choose z' he using fun i ↦ hf (show z i ∈ _ from .inr (.inr ⟨i, rfl⟩))\n  have hw' : s.Root w' := f.injective (by simpa [Shape.Root] using hw)\n  have := totally_complex hw'\n  have hz' (i) : z' i ^ s.n = a' i / b' i :=\n    f.injective (by rw [map_pow, he, hz, map_div₀, ha, hb])\n  have hm (i) : f (a' i / b' i) ∈ R := by rw [map_div₀, ha, hb]; exact hab i\n  obtain ⟨L, hL, hf'⟩ := cyclic_framed s f R w' hw' hs hr\n  have hframe (i) := hf' (z' i) (by rw [hz']; exact hm i)\n  refine (field_bound hsi hlb hq a' b' z' hw' hz' ?_ hframe hg hc ?_ ?_ hcap).trans ?_\n  · intro i\n    obtain ⟨h₀, h₁, h₂⟩ := hr _ (hm i)\n    exact ⟨fun h ↦ h₀ (by rw [h, map_zero]), fun h ↦ h₁ (by rw [h, map_one]),\n      fun h ↦ h₂ (by rw [h, map_neg, map_one])⟩\n  · intro i σ\n    obtain ⟨τ, rfl⟩ := Emb.exists_comp_eq f σ\n    simpa only [RingHom.comp_apply, ha, hb] using hA i τ\n  · intro p σ\n    obtain ⟨τ, rfl⟩ := Emb.exists_comp_eq f σ\n    simpa only [RingHom.comp_apply, ha, hb] using hl p τ\n  · obtain ⟨i⟩ : Nonempty ι := inferInstance\n    have hp := (hframe i).1\n    gcongr",
-      "project": "OpenAI"
-     },
-     {
-      "name": "localBridge",
-      "kind": "imported",
-      "own": true,
-      "gh": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/LocalEstimate.lean#L88-L104",
-      "file": "LocalEstimate.lean",
-      "lines": [
-       88,
-       104
-      ],
-      "statement": "theorem localBridge : LocalBridge := by\n  intro s p q hq w z t g hw he _ h₁ h₂ h\n  subst t\n  change s.Witness hq w z g\n  have hn (b : Bool) : z ^ s.n ≠ ε b := by cases b <;> assumption\n  cases h with\n  | inactive hz _ hg => exact witness_inactive hq hw h₁ hz hg\n  | active b c d hz ht hc hd hd₀ hdc hg =>\n    obtain ⟨hcorr, hcl, F, hσ, hp, hne, hs⟩ := active_slope hw hz ht (hn b)\n    rw [← hσ] at hg\n    exact Witness.mark hq hcorr (s.vf_le p.val b) F hp hne\n      (hσ.ge.trans' (s.weightLog_nonneg b)) hd₀ hdc (hs.mono hc hd) hg b hcl\n  | light b hz ht hg =>\n    obtain ⟨hcorr, _, F, _, hp, _, hs⟩ := active_slope hw hz ht (hn b)\n    rw [← sub_le_iff_le_add', le_min_iff] at hg\n    exact Witness.zero hq hcorr (s.vf_le p.val b) F hp hg.1\n      (hs.mono (s.depth_pos p.val b ht).le hg.2)",
-      "project": "OpenAI"
-     },
-     {
-      "name": "c4",
-      "kind": "imported",
-      "own": true,
-      "gh": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/Rational.lean#L127-L147",
-      "file": "Rational.lean",
-      "lines": [
-       127,
-       147
-      ],
-      "statement": "private lemma c4 (global : Global Shape.Local)\n    (h : PrimitiveSum T U V) (fT : Full 4 T) (fU : Full 4 U) (fV : Full 4 V)\n    (eq : T = U + V) :\n    T < 2^74 := by\n  by_contra! ge\n  have low : 74 * log 2 ≤ log T := by exact_mod_cast bitlog ge\n  have g : four.Valid (4 : ℕ) 0.54638 := by exact_mod_cast valid_four\n  have tp := h.a_pos\n  have up := h.b_pos\n  have big : 9 ≤ (log 2 + log T)/2 := by linarith only [low,log_two_gt_d9]\n  have top : log ((U : ℝ) ^ (2/four.d) + (V : ℝ) ^ (2/four.d))\n      ≤ (log 2 + log T)/2 := by\n    rw [show 2/four.d = 1/2 by norm_num [d_four], ← sqrt_eq_rpow,\n      ← sqrt_eq_rpow, ← log_mul (by norm_num) (by positivity),\n      ← log_sqrt (by positivity), eq, Nat.cast_add]\n    refine log_le_log (by positivity) (le_sqrt_of_sq_le ?_)\n    linarith only [sq_nonneg (√(U:ℝ) - √(V:ℝ)),\n      sq_sqrt (Nat.cast_nonneg U), sq_sqrt (Nat.cast_nonneg V)]\n  have b := on_PrimSum global h fT fU fV g le_rfl\n    (by norm_num [d_four]) (by norm_num [d_four]) big top\n  linarith only [b, expense_four, low, log_two_gt_d9]",
-      "project": "OpenAI"
-     },
-     {
-      "name": "on_PrimSum",
-      "kind": "imported",
-      "own": true,
-      "gh": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/Rational.lean#L67-L99",
-      "file": "Rational.lean",
-      "lines": [
-       67,
-       99
-      ],
-      "statement": "private lemma on_PrimSum (global : Global Shape.Local)\n    (h : PrimitiveSum T U V) (fT : Full m T) (fU : Full u U) (fV : Full v V)\n    (good : F.Valid m j) (nn : 0 ≤ r)\n    (rateU : 1 ≤ r*u + u / F.d) (rateV : F.d ≤ v)\n    {A : ℝ} (big : 9 ≤ A)\n    (top : log ((U : ℝ) ^ (2 / F.d) + (V : ℝ) ^ (2 / F.d)) ≤ A) :\n    j * log T - r * log U ≤ A + F.expense 1 := by\n  have m3 : 3 ≤ m := by exact_mod_cast good.min_three\n  obtain ⟨X,Y,absX,absY,diff,opp⟩ := signed h fT (by omega)\n  have fam : F.Family (fun _ : Unit => (X : Qbar)) (fun _ => (Y : Qbar)) := by\n    have x : (X : Qbar) ≠ 0 := by exact_mod_cast show X ≠ 0 from by have := h.b_pos; omega\n    have y : (Y : Qbar) ≠ 0 := by exact_mod_cast show Y ≠ 0 from by have := h.c_pos; omega\n    have xy : (X : Qbar) ≠ Y := by exact_mod_cast show X ≠ Y from by have := h.a_pos; omega\n    exact ⟨fun _ => x, fun _ => y, fun _ => xy, fun _ _ => by exact_mod_cast opp, by simp⟩\n  rw [← Fintype.card_unit]\n  refine bound global good fam\n    (((HasPrimeSum.factorization T).const_mul j).sub\n      ((HasPrimeSum.factorization U).const_mul r)) big ?_ ?_\n  · intro σ i\n    have norm (z : ℤ) : ‖σ z‖ = z.natAbs := by simp\n    rw [arch, norm, norm, absX, absY]\n    exact top\n  · intro p σ\n    rw [map_intCast, map_intCast]\n    have inp : F.Input m j (X : PadicAlgCl p.val) Y (j * ν p T - r * ν p U) := by\n      have tax := mul_nonneg nn (ν_nonneg p U)\n      refine .mk (pays_int p h.b_pos absX fU nn rateU) ?_ (ν_min p h) ?_\n        (ν_order p fT) tax le_rfl\n      · exact (pays_int p h.c_pos absY fV (le_refl 0)\n          (by simpa using (one_le_div F.d_pos).mpr rateV)).mono (by simpa using tax)\n      · rw [← Int.cast_sub, diff, Int.cast_natCast, ν, Nat.factorization_def _ p.property]\n        exact .natCast h.a_pos.ne'\n    exact ⟨fun _ => _, fun _ => inp, by simp [ν]⟩",
-      "project": "OpenAI"
-     },
-     {
-      "name": "expense_four",
-      "kind": "imported",
-      "own": true,
-      "gh": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/FiberNumbers.lean#L20-L22",
-      "file": "FiberNumbers.lean",
-      "lines": [
-       20,
-       22
-      ],
-      "statement": "lemma expense_four : four.expense 1 ≤ 2.020 := by\n  simp [expense, s, delta, e, d, k, n, budget, q, totalLoss]\n  beal_num",
-      "project": "OpenAI"
-     },
-     {
-      "name": "valid_four",
-      "kind": "imported",
-      "own": true,
-      "gh": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/FiberNumbers.lean#L28-L29",
-      "file": "FiberNumbers.lean",
-      "lines": [
-       28,
-       29
-      ],
-      "statement": "lemma valid_four : four.Valid 4 0.54638 := by\n  constructor <;> simp [unitGain, q, minM, s, score, weightLog, same, cap] <;> beal_num",
-      "project": "OpenAI"
-     }
-    ]
-   },
-   "modp": {
-    "ti": "Separation modulo 101",
-    "st": "<p>In a <a class=\"r\" href=\"#p=full\" data-n=\"full\">primitive sum</a> the bases of the three powers are pairwise coprime.</p><p>In a primitive solution <span class=\"m\">x^5+y^5=z^5</span> precisely one base is divisible by <span class=\"nw\"><span class=\"m\">101</span>.</span> Denote that base by <span class=\"m\">c</span> and the other two by <span class=\"nw\"><span class=\"m\">a,b</span>.</span> Then <span class=\"m\">a,b</span> are distinct, coprime and prime to <span class=\"nw\"><span class=\"m\">101</span>,</span> and</p><div class=\"dm\">a^{10}\\equiv b^{10}\\pmod{101^5}.</div>",
-    "pf": [
-     {
-      "html": "<p>The nonzero fifth powers modulo <span class=\"m\">101</span> form the set</p><div class=\"dm\">S=\\{\\pm1,\\pm6,\\pm10,\\pm14,\\pm17,\\pm32,\\pm36,\\pm39,\\pm41,\\pm44\\}.</div><p>One can obtain this list by taking successive powers of <span class=\"nw\"><span class=\"m\">32=2^5</span>.</span> They give twenty distinct residues, and every nonzero fifth power satisfies <span class=\"m\">t^{20}=1</span> in <span class=\"nw\"><span class=\"m\">\\mathbb F_{101}</span>.</span> Subtracting <span class=\"m\">1</span> from each entry shows that <span class=\"m\">S</span> and <span class=\"m\">1+S</span> are disjoint. Since <span class=\"m\">S</span> is a multiplicative group, dividing a putative relation <span class=\"m\">s+t=u</span> in <span class=\"m\">S</span> by <span class=\"m\">s</span> rules out every such relation. At least one base is divisible by <span class=\"nw\"><span class=\"m\">101</span>,</span> and coprimality permits only one. Equality of the two summands would force <span class=\"nw\"><span class=\"m\">x=y=1</span>,</span> which is impossible since <span class=\"m\">2</span> is not a fifth power. Both summands are smaller than the sum. Finally <span class=\"nw\"><span class=\"m\">c^5\\equiv0\\pmod{101^5}</span>,</span> so <span class=\"m\">a^5\\equiv\\pm b^5</span> modulo <span class=\"m\">101^5</span> in every ordering. Squaring proves the claim.</p>"
-     }
-    ],
-    "heading": "Proof",
-    "lean": [
-     {
-      "name": "FermatGap.Bounded.Fifth.sep",
-      "kind": "calculation",
-      "own": true
-     },
-     {
-      "name": "FermatGap.Bounded.divides_one",
-      "kind": "lemma",
-      "own": true
-     },
-     {
-      "name": "FermatGap.Bounded.square_mod",
-      "kind": "lemma",
-      "own": true
-     }
-    ]
-   },
-   "lift": {
-    "ti": "Lifting the congruence of two units",
-    "st": "<p>Put <span class=\"nw\"><span class=\"m\">M=101^5</span>.</span> If <span class=\"m\">s,t</span> are integers with <span class=\"m\">s\\equiv t\\not\\equiv0</span> modulo <span class=\"m\">101</span> and <span class=\"m\">s^{10}\\equiv t^{10}</span> modulo <span class=\"nw\"><span class=\"m\">M</span>,</span> then <span class=\"nw\"><span class=\"m\">s\\equiv t\\pmod M</span>.</span></p>",
-    "pf": [
-     {
-      "html": "<p>In the factorization</p><div class=\"dm\">s^{10}-t^{10}=(s-t)\\sum_{j=0}^9s^{9-j}t^j</div><p>the sum is congruent to <span class=\"nw\"><span class=\"m\">10s^9\\not\\equiv0\\pmod{101}</span>.</span> It is therefore invertible modulo <span class=\"nw\"><span class=\"m\">M</span>.</span></p>"
-     }
-    ],
-    "heading": "Proof",
-    "lean": [
-     {
-      "name": "FermatGap.Bounded.Fifth.lift",
-      "kind": "lemma",
-      "own": true
-     }
-    ]
-   },
-   "ratios": {
-    "ti": "The ten possible residues",
-    "st": "<p>Put <span class=\"nw\"><span class=\"m\">M=101^5</span>.</span> The tenth roots of unity modulo <span class=\"m\">101</span> are <span class=\"m\">\\pm1</span> and the eight ratios <span class=\"m\">u/v,v/u</span> below. Each pair satisfies <span class=\"nw\"><span class=\"m\">u^{10}\\equiv v^{10}\\pmod{M}</span>.</span></p>",
-    "pf": [
-     {
-      "html": "<div class=\"dm\">\\begin{array}{rrrrr} u &amp; v &amp; u/v\\bmod101 &amp; v/u\\bmod101 &amp; u^{10},v^{10}\\bmod M\\\\ \\hline 64081 &amp;6657 &amp;6&amp;17&amp;135766203\\\\ 337944&amp;313475&amp;14&amp;65&amp;5325259556\\\\ 24504&amp;7111&amp;36&amp;87&amp;10358406782\\\\ 148229&amp;151936&amp;84&amp;95&amp;1921326635\\\\ \\end{array}</div><p>For each pair one checks <span class=\"nw\"><span class=\"m\">\\gcd(u,v)=1</span>,</span> <span class=\"m\">101\\nmid uv</span> and <span class=\"nw\"><span class=\"m\">u^{10}\\equiv v^{10}\\pmod M</span>.</span> For the last column, square twice, multiply by the original number and square again, reducing after each step. The eight residues are distinct and different from <span class=\"nw\"><span class=\"m\">\\pm1</span>.</span> A polynomial of degree ten over a field has at most ten roots, so the list is exhaustive.</p>"
-     }
-    ],
-    "heading": "Proof",
-    "lean": [
-     {
-      "name": "FermatGap.Bounded.Fifth.ratios",
-      "kind": "definition",
-      "own": true
-     },
-     {
-      "name": "FermatGap.Bounded.Fifth.covers_all",
-      "kind": "calculation",
-      "own": true
-     },
-     {
-      "name": "FermatGap.Bounded.Fifth.classify",
-      "kind": "lemma",
-      "own": true
-     },
-     {
-      "name": "FermatGap.Bounded.Fifth.representatives",
-      "kind": "calculation",
-      "own": true
-     }
-    ]
-   },
-   "identify": {
-    "ti": "From a residue to a rational number",
-    "st": "<p>Let <span class=\"m\">a,b</span> be distinct coprime positive integers at most <span class=\"m\">28526</span> with <span class=\"m\">101\\nmid ab</span> and <span class=\"nw\"><span class=\"m\">a^{10}\\equiv b^{10}\\pmod{M}</span>,</span> where <span class=\"nw\"><span class=\"m\">M=101^5</span>.</span> Then <span class=\"nw\"><span class=\"m\">\\{a,b\\}=\\{7111,24504\\}</span>.</span></p>",
-    "pf": [
-     {
-      "html": "<p>Use the <a class=\"r\" href=\"#p=ratios\" data-n=\"ratios\">table of representatives</a> for the tenth root of unity <span class=\"m\">a/b</span> modulo <span class=\"nw\"><span class=\"m\">101</span>.</span></p><p>If <span class=\"nw\"><span class=\"m\">a/b\\equiv-1\\pmod{101}</span>,</span> apply Lemma <a class=\"r\" href=\"#p=lift\" data-n=\"lift\">5.3</a> to <span class=\"m\">a</span> and <span class=\"nw\"><span class=\"m\">M-b</span>.</span> Then <span class=\"nw\"><span class=\"m\">M\\mid a+b</span>,</span> impossible since <span class=\"nw\"><span class=\"m\">0&lt;a+b&lt;M</span>.</span> In every other case choose <span class=\"m\">(u,v)</span> from the table or reverse its entries, using <span class=\"m\">(1,1)</span> for the root <span class=\"nw\"><span class=\"m\">1</span>.</span> Thus</p><div class=\"dm\">va\\equiv ub\\pmod{101},\\qquad (va)^{10}\\equiv(ub)^{10}\\pmod M .</div><p>By Lemma <a class=\"r\" href=\"#p=lift\" data-n=\"lift\">5.3</a>, <span class=\"nw\"><span class=\"m\">va\\equiv ub\\pmod M</span>.</span> Both products are positive and at most</p><div class=\"dm\">337944\\cdot28526&lt;101^5 .</div><p>They must be equal. Since <span class=\"m\">a/b</span> and <span class=\"m\">u/v</span> are both in lowest terms, we obtain <span class=\"nw\"><span class=\"m\">(a,b)=(u,v)</span>.</span> The pair <span class=\"m\">(1,1)</span> is excluded by <span class=\"nw\"><span class=\"m\">a\\ne b</span>.</span> The only remaining pair consistent with <a class=\"r\" href=\"#p=limit\" data-n=\"limit\">(5.1)</a>, up to interchange, is <span class=\"nw\"><span class=\"m\">(7111,24504)</span>.</span></p>"
-     }
-    ],
-    "heading": "Proof",
-    "lean": [
-     {
-      "name": "FermatGap.Bounded.Fifth.identify",
-      "kind": "lemma",
-      "own": true
-     }
-    ]
-   },
-   "mod41": {
-    "ti": "The last pair modulo 41",
-    "st": "<p>Let <span class=\"m\">a,b</span> be the two specified bases and let <span class=\"m\">c</span> be the third. Depending on which fifth power is the sum, <span class=\"m\">c^5</span> is a sum or one of two differences.</p><p>The pair <span class=\"m\">(7111,24504)</span> cannot occur among the bases of a solution in fifth powers.</p>",
-    "pf": [
-     {
-      "html": "<p>Modulo <span class=\"m\">41</span> these two bases have fifth powers <span class=\"m\">1</span> and <span class=\"nw\"><span class=\"m\">14</span>.</span> Depending on the position of <span class=\"m\">c</span> in the equation, <span class=\"m\">c^5</span> would be <span class=\"nw\"><span class=\"m\">15</span>,</span> <span class=\"m\">13</span> or <span class=\"m\">28</span> modulo <span class=\"nw\"><span class=\"m\">41</span>.</span> The complete list of fifth powers modulo <span class=\"m\">41</span> is <span class=\"nw\"><span class=\"m\">0,1,3,9,14,27,32,38,40</span>.</span> It contains none of these three residues.</p>"
-     }
-    ],
-    "heading": "Proof",
-    "lean": [
-     {
-      "name": "FermatGap.Bounded.Fifth.last_pair",
-      "kind": "calculation",
-      "own": true
-     }
-    ]
-   },
    "ramified": {
     "ti": "Orders at the ramified prime",
     "st": "<p>Let <span class=\"nw\"><span class=\"m\">\\mathcal E=\\Z[\\omega]</span>,</span> with <span class=\"m\">\\omega</span> a primitive cube root of unity, and <span class=\"nw\"><span class=\"m\">\\lambda=\\omega-1</span>.</span> Suppose that <span class=\"m\">\\epsilon</span> is a unit and</p><div class=\"dm\">a^3+b^3=\\epsilon c^3,\\qquad c\\ne0,\\quad \\lambda\\nmid ab,\\quad\\lambda\\mid c,\\quad (a,b)=1.</div><p>Put <span class=\"nw\"><span class=\"m\">m=\\ord_\\lambda(c)</span>.</span> Then <span class=\"m\">m\\ge2</span> and the factors <span class=\"m\">P_i=a+\\omega^i b</span> have orders <span class=\"m\">3m-2,1,1</span> in a suitable order.</p>",
@@ -2675,6 +2453,415 @@ window.FLT_READING = {
       "project": "Mathlib"
      }
     ]
+   },
+   "mod25": {
+    "ti": "Signs and residues modulo 25",
+    "st": "<p>If a nonzero signed solution exists, then one exists with pairwise coprime bases, with <span class=\"m\">x,y</span> odd and <span class=\"m\">z</span> even, and with exactly one base divisible by <span class=\"nw\"><span class=\"m\">5</span>.</span></p>",
+    "pf": [
+     {
+      "html": "<p>Move signs to obtain a sum of positive fifth powers. <a class=\"r\" href=\"#p=reduce\" data-n=\"reduce\">Primitive reduction</a> makes the bases pairwise coprime. Exactly one is even. Permute the terms in <span class=\"m\">x^5+y^5+(-z)^5=0</span> and change signs to place that even base on the right. We now allow negative integers.</p><p>Since <span class=\"nw\"><span class=\"m\">(u+5k)^5\\equiv u^5\\pmod{25}</span>,</span> the fifth powers of units modulo <span class=\"m\">25</span> are precisely <span class=\"nw\"><span class=\"m\">\\pm1,\\pm7</span>.</span> No sum of two elements of this set belongs to it. Thus at least one base is divisible by <span class=\"nw\"><span class=\"m\">5</span>,</span> and coprimality permits only one.</p>"
+     }
+    ],
+    "heading": "Proof",
+    "lean": [
+     {
+      "name": "zmod25_units_pow_five",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1222-L1225",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1222,
+       1225
+      ],
+      "statement": "theorem zmod25_units_pow_five :\n    ∀ x y z : ZMod 25, IsUnit x → IsUnit y → IsUnit z →\n      x ^ 5 + y ^ 5 ≠ z ^ 5 := by\n  decide",
+      "project": "Anthropic"
+     },
+     {
+      "name": "case_one",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1227-L1247",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1227,
+       1247
+      ],
+      "statement": "theorem case_one {x y z : ℤ} (hx : ¬(5:ℤ) ∣ x) (hy : ¬(5:ℤ) ∣ y)\n    (hz : ¬(5:ℤ) ∣ z) : x ^ 5 + y ^ 5 ≠ z ^ 5 := by\n  have hunit : ∀ a : ℤ, ¬(5:ℤ) ∣ a → IsUnit ((a : ZMod 25)) := by\n    intro a ha\n    have h5 : Prime (5:ℤ) := by norm_num\n    have hc : IsCoprime (5:ℤ) a := (h5.coprime_iff_not_dvd).mpr ha\n    have hc25 : IsCoprime a (25:ℤ) := by\n      have h : (25:ℤ) = 5 ^ 2 := by norm_num\n      rw [h]\n      exact hc.symm.pow_right\n    have hm := hc25.map (Int.castRingHom (ZMod 25))\n    simp only [eq_intCast] at hm\n    have h0 : ((25:ℤ) : ZMod 25) = 0 := by decide\n    rw [h0] at hm\n    exact isCoprime_zero_right.mp hm\n  intro h\n  apply zmod25_units_pow_five (x : ZMod 25) (y : ZMod 25) (z : ZMod 25)\n    (hunit x hx) (hunit y hy) (hunit z hz)\n  have hc := congrArg (fun t : ℤ => (t : ZMod 25)) h\n  push_cast at hc\n  exact hc",
+      "project": "Anthropic"
+     },
+     {
+      "name": "normalize_parity",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1906-L1946",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1906,
+       1946
+      ],
+      "statement": "theorem normalize_parity {x y z : ℤ} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0)\n    (hxy : IsCoprime x y) (hyz : IsCoprime y z) (hxz : IsCoprime x z)\n    (heq : x ^ 5 + y ^ 5 = z ^ 5) :\n    ∃ a b c : ℤ, a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0 ∧\n      Odd a ∧ Odd b ∧ Even c ∧\n      IsCoprime a b ∧ IsCoprime b c ∧ IsCoprime a c ∧\n      a ^ 5 + b ^ 5 = c ^ 5 ∧\n      (a * b * c).natAbs = (x * y * z).natAbs := by\n  rcases Int.even_or_odd x with hxe | hxo\n  ·\n    have hyo : Odd y := by\n      rcases Int.even_or_odd y with hye | hyo\n      · exact absurd (Int.isUnit_iff.mp (hxy.isUnit_of_dvd' hxe.two_dvd hye.two_dvd))\n          (by norm_num)\n      · exact hyo\n    have hzo : Odd z := by\n      have h5 : Odd (z ^ 5) := by\n        rw [← heq]\n        exact (Int.even_pow.mpr ⟨hxe, by norm_num⟩).add_odd hyo.pow\n      exact (Int.odd_pow.mp h5).resolve_right (by norm_num)\n    refine ⟨y, -z, -x, hy, neg_ne_zero.mpr hz, neg_ne_zero.mpr hx,\n      hyo, hzo.neg, hxe.neg, hyz.neg_right, ?_, hxy.symm.neg_right,\n      by linear_combination heq, by rw [show y * -z * -x = x * y * z by ring]⟩\n    exact hxz.symm.neg_left.neg_right\n  · rcases Int.even_or_odd y with hye | hyo\n    ·\n      have hzo : Odd z := by\n        have h5 : Odd (z ^ 5) := by\n          rw [← heq, add_comm]\n          exact (Int.even_pow.mpr ⟨hye, by norm_num⟩).add_odd hxo.pow\n        exact (Int.odd_pow.mp h5).resolve_right (by norm_num)\n      refine ⟨x, -z, -y, hx, neg_ne_zero.mpr hz, neg_ne_zero.mpr hy,\n        hxo, hzo.neg, hye.neg, hxz.neg_right, ?_, hxy.neg_right,\n        by linear_combination heq, by rw [show x * -z * -y = x * y * z by ring]⟩\n      exact hyz.symm.neg_left.neg_right\n    ·\n      have hze : Even z := by\n        have h5 : Even (z ^ 5) := by\n          rw [← heq]; exact hxo.pow.add_odd hyo.pow\n        exact (Int.even_pow.mp h5).1\n      exact ⟨x, y, z, hx, hy, hz, hxo, hyo, hze, hxy, hyz, hxz, heq, rfl⟩",
+      "project": "Anthropic"
+     }
+    ]
+   },
+   "shape5": {
+    "ti": "Two factorizations",
+    "st": "<p>Use the quartics</p><div class=\"dm\">P(u,v)=u^4+50u^2v^2+125v^4,</div><div class=\"dm\">Q(u,v)=u^4+10u^2v^2+5v^4.</div><p>A hypothetical solution gives coprime integers <span class=\"m\">q,r</span> with <span class=\"nw\"><span class=\"m\">5\\nmid q</span>,</span> <span class=\"m\">5\\mid r</span> and <span class=\"nw\"><span class=\"m\">r\\ne0</span>.</span> Two coprime factors are fifth powers in each case.</p>",
+    "pf": [
+     {
+      "html": "<p>The <a class=\"r\" href=\"#p=mod25\" data-n=\"mod25\">unique multiple of five</a> is either the even base <span class=\"m\">z</span> or, after interchanging <span class=\"nw\"><span class=\"m\">x,y</span>,</span> the odd base <span class=\"nw\"><span class=\"m\">x</span>.</span></p><p>(i) If <span class=\"nw\"><span class=\"m\">5\\mid z</span>,</span> put <span class=\"m\">p=(x+y)/2</span> and <span class=\"nw\"><span class=\"m\">q=(x-y)/2</span>.</span> They are coprime and of opposite parity.</p><p>(ii) If <span class=\"nw\"><span class=\"m\">5\\mid x</span>,</span> put <span class=\"nw\"><span class=\"m\">p=z-y</span>,</span> <span class=\"nw\"><span class=\"m\">q=z+y</span>.</span> Both are odd, and any common prime would divide <span class=\"nw\"><span class=\"m\">y,z</span>.</span></p><p>In both cases <span class=\"m\">p=5r</span> by reduction modulo five. Expand <span class=\"m\">(p+q)^5+(p-q)^5=2pQ(p,q)</span> and use <span class=\"nw\"><span class=\"m\">Q(5r,q)=5P(q,r)</span>.</span> Thus</p><div class=\"dm\">\\text{(i)}\\quad z^5=(2\\cdot 5^2r)P(q,r),</div><div class=\"dm\">\\text{(ii)}\\quad x^5=(5^2r)P(q,r)/16.</div><p>In (ii), the terms before taking fifth powers are <span class=\"m\">2z</span> and <span class=\"nw\"><span class=\"m\">-2y</span>.</span> For odd <span class=\"nw\"><span class=\"m\">q,r</span>,</span> the quartic <span class=\"m\">P(q,r)</span> is <span class=\"m\">16</span> modulo <span class=\"nw\"><span class=\"m\">32</span>.</span> In (i) it is odd. It is prime to <span class=\"m\">5r</span> since it reduces to <span class=\"m\">q^4</span> modulo <span class=\"m\">5</span> and modulo <span class=\"nw\"><span class=\"m\">r</span>.</span> Each factor is a fifth power. The order of <span class=\"m\">5</span> in <span class=\"m\">r</span> plus two must be a multiple of five, so <span class=\"nw\"><span class=\"m\">5\\mid r</span>.</span></p>"
+     }
+    ],
+    "heading": "Proof",
+    "lean": [
+     {
+      "name": "shape_extraction",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1283-L1377",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1283,
+       1377
+      ],
+      "statement": "theorem shape_extraction {x y z : ℤ} (hz0 : z ≠ 0) (hx : Odd x) (hy : Odd y)\n    (hcop : IsCoprime x y) (h5 : (5:ℤ) ∣ z) (heq : x ^ 5 + y ^ 5 = z ^ 5) :\n    ∃ q r : ℤ, IsCoprime q r ∧ Odd (q + r) ∧ ¬(5:ℤ) ∣ q ∧ (5:ℤ) ∣ r ∧\n      r ≠ 0 ∧\n      IsFifthPower (2 * 5 ^ 2 * r) ∧\n      IsFifthPower (q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4) := by\n  have p5 : Prime (5:ℤ) := by norm_num\n  obtain ⟨p, q, hxpq, hypq, hpq, hoddpq⟩ := exists_half_sum_diff hx hy hcop\n  have hz5 : z ^ 5 = 2 * p * (p ^ 4 + 10 * p ^ 2 * q ^ 2 + 5 * q ^ 4) := by\n    rw [← heq, hxpq, hypq]; ring\n\n  have h5p : (5:ℤ) ∣ p := by\n    have h5z5 : (5:ℤ) ∣ z ^ 5 := dvd_pow h5 (by norm_num)\n    rw [hz5] at h5z5\n    rcases p5.dvd_mul.mp h5z5 with h | h\n    · rcases p5.dvd_mul.mp h with h' | h'\n      · norm_num at h'\n      · exact h'\n    · have h'' : (5:ℤ) ∣ 10 * p ^ 2 * q ^ 2 + 5 * q ^ 4 :=\n        ⟨2 * p ^ 2 * q ^ 2 + q ^ 4, by ring⟩\n      have h4 := dvd_sub h h''\n      have he : p ^ 4 + 10 * p ^ 2 * q ^ 2 + 5 * q ^ 4 -\n          (10 * p ^ 2 * q ^ 2 + 5 * q ^ 4) = p ^ 4 := by ring\n      rw [he] at h4\n      exact p5.dvd_of_dvd_pow h4\n  have h5q : ¬(5:ℤ) ∣ q := fun hq =>\n    absurd (Int.isUnit_iff.mp (hpq.isUnit_of_dvd' h5p hq)) (by norm_num)\n  obtain ⟨r, hr⟩ := h5p\n  subst hr\n  have hqr : IsCoprime q r := hpq.of_mul_left_right.symm\n  obtain ⟨k, hk⟩ := hoddpq\n  have hoddqr : Odd (q + r) := ⟨k - 2 * r, by omega⟩\n  have hz5' : z ^ 5 =\n      (2 * 5 ^ 2 * r) * (q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4) := by\n    rw [hz5]; ring\n  have h5T : ¬(5:ℤ) ∣ (q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4) := by\n    intro h\n    have h'' : (5:ℤ) ∣ 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4 :=\n      ⟨10 * q ^ 2 * r ^ 2 + 25 * r ^ 4, by ring⟩\n    have h4 := dvd_sub h h''\n    have he : q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4 -\n        (50 * q ^ 2 * r ^ 2 + 125 * r ^ 4) = q ^ 4 := by ring\n    rw [he] at h4\n    exact h5q (p5.dvd_of_dvd_pow h4)\n\n  have h5r : (5:ℤ) ∣ r := by\n    obtain ⟨u, hu⟩ := h5\n    have h1 : (25:ℤ) * (2 * r * (q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4)) =\n        25 * (5 ^ 3 * u ^ 5) := by\n      linear_combination (-1 : ℤ) * hz5' + (z ^ 4 + 5 * u * z ^ 3 +\n        25 * u ^ 2 * z ^ 2 + 125 * u ^ 3 * z + 625 * u ^ 4) * hu\n    have h2 := mul_left_cancel₀ (by norm_num : (25:ℤ) ≠ 0) h1\n    have h5lhs : (5:ℤ) ∣ 2 * r * (q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4) := by\n      rw [h2]; exact ⟨5 ^ 2 * u ^ 5, by ring⟩\n    rcases p5.dvd_mul.mp h5lhs with h | h\n    · rcases p5.dvd_mul.mp h with h' | h'\n      · norm_num at h'\n      · exact h'\n    · exact absurd h h5T\n  have hr0 : r ≠ 0 := by\n    intro h0\n    apply hz0\n    have hzz : z ^ 5 = 0 := by rw [hz5', h0]; ring\n    exact (pow_eq_zero_iff (by norm_num : (5:ℕ) ≠ 0)).mp hzz\n  have hoddT : Odd (q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4) := by\n    rcases Int.even_or_odd q with ⟨m, hm⟩ | ⟨m, hm⟩ <;>\n      rcases Int.even_or_odd r with ⟨n, hn⟩ | ⟨n, hn⟩\n    · omega\n    · exact ⟨8 * m ^ 4 + 400 * m ^ 2 * n ^ 2 + 400 * m ^ 2 * n + 100 * m ^ 2 +\n        1000 * n ^ 4 + 2000 * n ^ 3 + 1500 * n ^ 2 + 500 * n + 62,\n        by subst hm hn; ring⟩\n    · exact ⟨8 * m ^ 4 + 16 * m ^ 3 + 12 * m ^ 2 + 4 * m + 400 * m ^ 2 * n ^ 2 +\n        400 * m * n ^ 2 + 100 * n ^ 2 + 1000 * n ^ 4, by subst hm hn; ring⟩\n    · omega\n  have hAT : IsCoprime (2 * 5 ^ 2 * r)\n      (q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4) := by\n    have h2T : IsCoprime (2:ℤ) (q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4) := by\n      obtain ⟨t, ht⟩ := hoddT\n      exact ⟨-t, 1, by rw [ht]; ring⟩\n    have h5T' : IsCoprime (5:ℤ) (q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4) := by\n      have hq5 : IsCoprime (5:ℤ) (q ^ 4) :=\n        (p5.coprime_iff_not_dvd).mpr fun h => h5q (p5.dvd_of_dvd_pow h)\n      have h := hq5.add_mul_left_right (10 * q ^ 2 * r ^ 2 + 25 * r ^ 4)\n      have he : q ^ 4 + 5 * (10 * q ^ 2 * r ^ 2 + 25 * r ^ 4) =\n          q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4 := by ring\n      rwa [he] at h\n    have hrT : IsCoprime r (q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4) := by\n      have h := (hqr.symm.pow_right (n := 4)).add_mul_left_right\n        (50 * q ^ 2 * r + 125 * r ^ 3)\n      have he : q ^ 4 + r * (50 * q ^ 2 * r + 125 * r ^ 3) =\n          q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4 := by ring\n      rwa [he] at h\n    exact (h2T.mul_left (h5T'.pow_left (m := 2))).mul_left hrT\n  obtain ⟨hP1, hP2⟩ := int_pow_pow_of_coprime_of_mul_eq_pow hAT hz5'.symm\n  exact ⟨q, r, hqr, hoddqr, h5q, h5r, hr0, hP1, hP2⟩",
+      "project": "Anthropic"
+     },
+     {
+      "name": "shape_extraction_odd",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1586-L1693",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1586,
+       1693
+      ],
+      "statement": "theorem shape_extraction_odd {x y z : ℤ} (_hx0 : x ≠ 0) (hy : Odd y)\n    (hz : Even z) (hcop : IsCoprime y z) (h5x : (5:ℤ) ∣ x)\n    (heq : x ^ 5 + y ^ 5 = z ^ 5) :\n    ∃ q r : ℤ, IsCoprime q r ∧ Odd q ∧ Odd r ∧ ¬(5:ℤ) ∣ q ∧ (5:ℤ) ∣ r ∧\n      IsFifthPower (5 ^ 2 * r) ∧\n      (∃ w : ℤ, q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4 = 16 * w ^ 5) := by\n  have hp5 : Prime (5 : ℤ) := by norm_num\n  obtain ⟨p, hp_def⟩ : ∃ p : ℤ, p = z - y := ⟨_, rfl⟩\n  obtain ⟨q, hq_def⟩ : ∃ q : ℤ, q = z + y := ⟨_, rfl⟩\n  obtain ⟨m, hm⟩ := hy\n  obtain ⟨n, hn⟩ := hz\n  have hpodd : Odd p := ⟨n - m - 1, by omega⟩\n  have hqodd : Odd q := ⟨n + m, by omega⟩\n\n  have hkey : 32 * x ^ 5 = 2 * p * (p ^ 4 + 10 * p ^ 2 * q ^ 2 + 5 * q ^ 4) := by\n    rw [hp_def, hq_def]\n    linear_combination 32 * heq\n\n  have hpq : IsCoprime p q := by\n    obtain ⟨u, v, huv⟩ := hcop\n    obtain ⟨k, hk⟩ := hpodd\n    refine ⟨1 - k * (v - u), -(k * (v + u)), ?_⟩\n    rw [hp_def] at hk\n    rw [hp_def, hq_def]\n    linear_combination hk - 2 * k * huv\n\n  have h5p : (5:ℤ) ∣ p := by\n    have h1 : (5:ℤ) ∣ 2 * p * (p ^ 4 + 10 * p ^ 2 * q ^ 2 + 5 * q ^ 4) := by\n      rw [← hkey]\n      exact Dvd.dvd.mul_left (dvd_pow h5x (by norm_num)) 32\n    rcases hp5.dvd_mul.mp h1 with h2 | h2\n    · rcases hp5.dvd_mul.mp h2 with h3 | h3\n      · norm_num at h3\n      · exact h3\n    · have h4 : (5:ℤ) ∣ p ^ 4 := by\n        have hrw : p ^ 4 =\n            (p ^ 4 + 10 * p ^ 2 * q ^ 2 + 5 * q ^ 4) -\n              5 * (2 * p ^ 2 * q ^ 2 + q ^ 4) := by ring\n        rw [hrw]\n        exact dvd_sub h2 ⟨2 * p ^ 2 * q ^ 2 + q ^ 4, rfl⟩\n      exact hp5.dvd_of_dvd_pow h4\n\n  have h5q : ¬(5:ℤ) ∣ q := by\n    intro h\n    have hu := hpq.isUnit_of_dvd' h5p h\n    rw [Int.isUnit_iff] at hu\n    norm_num at hu\n  obtain ⟨r, hr⟩ := h5p\n  have hrodd : Odd r := by\n    rw [Int.odd_iff] at hpodd ⊢\n    omega\n  have hqr : IsCoprime q r :=\n    hpq.symm.of_isCoprime_of_dvd_right ⟨5, by rw [hr]; ring⟩\n\n  obtain ⟨Q, hQdef⟩ : ∃ Q : ℤ, Q = q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4 :=\n    ⟨_, rfl⟩\n  have hkey2 : 32 * x ^ 5 = 2 * 5 ^ 2 * r * Q := by\n    rw [hQdef, hkey, hr]; ring\n\n  have h5Q : ¬(5:ℤ) ∣ Q := by\n    intro h\n    have h4 : (5:ℤ) ∣ q ^ 4 := by\n      have hrw : q ^ 4 = Q - 5 * (10 * q ^ 2 * r ^ 2 + 25 * r ^ 4) := by\n        rw [hQdef]; ring\n      rw [hrw]\n      exact dvd_sub h ⟨10 * q ^ 2 * r ^ 2 + 25 * r ^ 4, rfl⟩\n    exact h5q (hp5.dvd_of_dvd_pow h4)\n\n  have h5r : (5:ℤ) ∣ r := by\n    obtain ⟨t, ht⟩ := pow_dvd_pow_of_dvd h5x 5\n    have h3 : (5:ℤ) ^ 2 * (2 * r * Q) = 5 ^ 2 * (5 ^ 3 * 32 * t) := by\n      linear_combination -hkey2 + 32 * ht\n    have h4 := mul_left_cancel₀ (by norm_num : ((5:ℤ) ^ 2) ≠ 0) h3\n    have h5 : (5:ℤ) ∣ 2 * r * Q := ⟨5 ^ 2 * 32 * t, by rw [h4]; ring⟩\n    rcases hp5.dvd_mul.mp h5 with h6 | h6\n    · rcases hp5.dvd_mul.mp h6 with h7 | h7\n      · norm_num at h7\n      · exact h7\n    · exact absurd h6 h5Q\n\n  have hmod : (p ^ 4 + 10 * p ^ 2 * q ^ 2 + 5 * q ^ 4) % 32 = 16 :=\n    quartic_mod_32 hpodd hqodd\n  have h5Qeq : p ^ 4 + 10 * p ^ 2 * q ^ 2 + 5 * q ^ 4 = 5 * Q := by\n    rw [hQdef, hr]; ring\n  have hQmod : Q % 32 = 16 := by rw [h5Qeq] at hmod; omega\n  obtain ⟨Q', hQ'⟩ : ∃ Q' : ℤ, Q = 16 * Q' := ⟨Q / 16, by omega⟩\n\n  have h32 : (32:ℤ) * x ^ 5 = 32 * (5 ^ 2 * r * Q') := by\n    linear_combination hkey2 + 2 * 5 ^ 2 * r * hQ'\n  have hx5 : 5 ^ 2 * r * Q' = x ^ 5 :=\n    (mul_left_cancel₀ (by norm_num : (32:ℤ) ≠ 0) h32).symm\n\n  have hQ'dvd : Q' ∣ Q := ⟨16, by rw [hQ']; ring⟩\n  have h5Q' : ¬(5:ℤ) ∣ Q' := fun h => h5Q (h.trans hQ'dvd)\n  have hrQ : IsCoprime r Q := by\n    have h1 : IsCoprime r (q ^ 4) := hqr.symm.pow_right\n    have h2 := h1.add_mul_left_right (50 * q ^ 2 * r + 125 * r ^ 3)\n    have hrw : Q = q ^ 4 + r * (50 * q ^ 2 * r + 125 * r ^ 3) := by\n      rw [hQdef]; ring\n    rw [hrw]; exact h2\n  have hrQ' : IsCoprime r Q' := hrQ.of_isCoprime_of_dvd_right hQ'dvd\n  have hcop' : IsCoprime (5 ^ 2 * r) Q' :=\n    ((hp5.coprime_iff_not_dvd.mpr h5Q').pow_left).mul_left hrQ'\n\n  obtain ⟨hfifth, hQ'fifth⟩ := int_pow_pow_of_coprime_of_mul_eq_pow hcop' hx5\n  obtain ⟨w, hw⟩ := hQ'fifth\n  exact ⟨q, r, hqr, hqodd, hrodd, h5q, h5r, hfifth,\n    ⟨w, by linear_combination -hQdef + hQ' + 16 * hw⟩⟩",
+      "project": "Anthropic"
+     },
+     {
+      "name": "int_pow_of_coprime_of_mul_eq_pow",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L770-L776",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       770,
+       776
+      ],
+      "statement": "theorem int_pow_of_coprime_of_mul_eq_pow {a b c : ℤ} (hab : IsCoprime a b)\n    (h : a * b = c ^ 5) : IsFifthPower a := by\n  have hu : IsUnit (gcd a b) := hab.isUnit_of_dvd' (gcd_dvd_left a b) (gcd_dvd_right a b)\n  obtain ⟨d, hd⟩ := exists_associated_pow_of_mul_eq_pow hu h\n  rcases Int.associated_iff.mp hd with h1 | h1\n  · exact ⟨d, h1.symm⟩\n  · exact ⟨-d, by rw [← neg_neg a, ← h1]; ring⟩",
+      "project": "Anthropic"
+     }
+    ]
+   },
+   "ring5": {
+    "ti": "Units in the quadratic ring",
+    "st": "<p>Put <span class=\"nw\"><span class=\"m\">\\varphi=(1+\\sqrt5)/2</span>.</span> The ring <span class=\"m\">R=\\mathbb Z[\\varphi]</span> has unique factorization. Each unit congruent to a rational integer modulo <span class=\"m\">5R</span> is a fifth power.</p>",
+    "pf": [
+     {
+      "html": "<p>The norm of <span class=\"m\">u+v\\varphi</span> is <span class=\"nw\"><span class=\"m\">u^2+uv-v^2</span>.</span> Round both coefficients of a quotient independently. The error has absolute norm at most <span class=\"nw\"><span class=\"m\">3/4</span>,</span> so the absolute norm gives Euclidean division.</p><p>A unit can be multiplied by a sign and a power of <span class=\"m\">\\varphi</span> to give <span class=\"nw\"><span class=\"m\">1\\le t&lt;\\varphi</span>.</span> If <span class=\"nw\"><span class=\"m\">t&gt;1</span>,</span> its trace is <span class=\"m\">t+t^{-1}</span> or <span class=\"nw\"><span class=\"m\">t-t^{-1}</span>.</span> These lie respectively between <span class=\"m\">2</span> and <span class=\"nw\"><span class=\"m\">\\sqrt5</span>,</span> or <span class=\"m\">0</span> and <span class=\"nw\"><span class=\"m\">1</span>,</span> contradicting integrality. Thus every unit is <span class=\"m\">\\pm\\varphi^j</span> for some integer <span class=\"nw\"><span class=\"m\">j</span>.</span></p><p>In <span class=\"m\">R/5R</span> write <span class=\"nw\"><span class=\"m\">\\epsilon=\\sqrt5\\bmod 5R</span>.</span> Then <span class=\"m\">1,\\epsilon</span> are a basis over <span class=\"m\">\\mathbb F_5</span> and <span class=\"nw\"><span class=\"m\">\\epsilon^2=0</span>,</span> so <span class=\"nw\"><span class=\"m\">\\varphi^j=2^{-j}(1+j\\epsilon)</span>.</span> A scalar unit has <span class=\"nw\"><span class=\"m\">5\\mid j</span>.</span> Its sign is itself a fifth power.</p><p>The formal proof uses induction on coefficients and Fibonacci numbers for the unit calculation.</p>"
+     }
+    ],
+    "heading": "Proof",
+    "lean": [
+     {
+      "name": "eq_pow_five_of_isUnit_of_congruent",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L679-L734",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       679,
+       734
+      ],
+      "statement": "theorem eq_pow_five_of_isUnit_of_congruent (u : Zphi) (hu : IsUnit u)\n    (m : ℤ) (hm : (5 : Zphi) ∣ (u - (m : Zphi))) :\n    ∃ v : Zphi, IsUnit v ∧ u = v ^ 5 := by\n  obtain ⟨c, hc⟩ := hm\n  have h5im : (5:ℤ) ∣ u.im := ⟨c.im, by simpa using congrArg im hc⟩\n  obtain ⟨n, hn | hn | hn | hn⟩ := exists_phi_pow_of_isUnit u hu\n  ·\n    have h5fib : (5:ℕ) ∣ Nat.fib n := by\n      have h1 : (5:ℤ) ∣ (Nat.fib n : ℤ) := by rw [← im_phi_pow, ← hn]; exact h5im\n      exact_mod_cast h1\n    obtain ⟨k, rfl⟩ := (fib_five_dvd_iff n).mp h5fib\n    exact ⟨phi ^ k, isUnit_phi.pow k, by rw [hn, ← pow_mul, mul_comm k 5]⟩\n  ·\n    have h5fib : (5:ℕ) ∣ Nat.fib n := by\n      have h1 : (5:ℤ) ∣ -(Nat.fib n : ℤ) := by\n        rw [← im_phi_pow]\n        simpa [hn] using h5im\n      have h2 := (dvd_neg).mp h1\n      exact_mod_cast h2\n    obtain ⟨k, rfl⟩ := (fib_five_dvd_iff n).mp h5fib\n    refine ⟨-(phi ^ k), (isUnit_phi.pow k).neg, ?_⟩\n    rw [hn, Odd.neg_pow (by norm_num : Odd 5), ← pow_mul, mul_comm k 5]\n  ·\n    have hu_eq : u = (phi - 1) ^ n := by\n      have hinv : phi ^ n * (phi - 1) ^ n = 1 := by\n        rw [← mul_pow, phi_mul_phi_sub_one, one_pow]\n      calc u = u * (phi ^ n * (phi - 1) ^ n) := by rw [hinv, mul_one]\n        _ = (u * phi ^ n) * (phi - 1) ^ n := by ring\n        _ = (phi - 1) ^ n := by rw [hn, one_mul]\n    have h5fib : (5:ℕ) ∣ Nat.fib n := by\n      have h2 : (5:ℤ) ∣ (-1)^(n+1) * (Nat.fib n : ℤ) := by\n        have h : u.im = (-1)^(n+1) * (Nat.fib n : ℤ) := by\n          rw [hu_eq, phi_sub_one_pow_coords]\n        rwa [h] at h5im\n      have h3 := Int.natAbs_dvd_natAbs.mpr h2\n      simpa [Int.natAbs_mul, Int.natAbs_pow] using h3\n    obtain ⟨k, rfl⟩ := (fib_five_dvd_iff n).mp h5fib\n    exact ⟨(phi - 1) ^ k, isUnit_phi_sub_one.pow k,\n      by rw [hu_eq, ← pow_mul, mul_comm k 5]⟩\n  ·\n    have hu_eq : u = -((phi - 1) ^ n) := by\n      have hinv : phi ^ n * (phi - 1) ^ n = 1 := by\n        rw [← mul_pow, phi_mul_phi_sub_one, one_pow]\n      calc u = u * (phi ^ n * (phi - 1) ^ n) := by rw [hinv, mul_one]\n        _ = (u * phi ^ n) * (phi - 1) ^ n := by ring\n        _ = -((phi - 1) ^ n) := by rw [hn]; ring\n    have h5fib : (5:ℕ) ∣ Nat.fib n := by\n      have h2 : (5:ℤ) ∣ -((-1)^(n+1) * (Nat.fib n : ℤ)) := by\n        have h : u.im = -((-1)^(n+1) * (Nat.fib n : ℤ)) := by\n          rw [hu_eq, phi_sub_one_pow_coords]; simp\n        rwa [h] at h5im\n      have h3 := Int.natAbs_dvd_natAbs.mpr h2\n      simpa [Int.natAbs_mul, Int.natAbs_pow] using h3\n    obtain ⟨k, rfl⟩ := (fib_five_dvd_iff n).mp h5fib\n    refine ⟨-((phi - 1) ^ k), (isUnit_phi_sub_one.pow k).neg, ?_⟩\n    rw [hu_eq, Odd.neg_pow (by norm_num : Odd 5), ← pow_mul, mul_comm k 5]",
+      "project": "Anthropic"
+     },
+     {
+      "name": "exists_phi_pow_of_isUnit",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L623-L677",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       623,
+       677
+      ],
+      "statement": "theorem exists_phi_pow_of_isUnit (z : Zphi) (hz : IsUnit z) :\n    ∃ n : ℕ, z = phi ^ n ∨ z = -(phi ^ n) ∨ z * phi ^ n = 1 ∨ z * phi ^ n = -1 := by\n  suffices H : ∀ s : ℕ, ∀ z : Zphi, IsUnit z → z.re.natAbs + z.im.natAbs = s →\n      ∃ n : ℕ, z = phi ^ n ∨ z = -(phi ^ n) ∨ z * phi ^ n = 1 ∨ z * phi ^ n = -1 by\n    exact H _ z hz rfl\n  intro s\n  induction s using Nat.strong_induction_on with\n  | _ s ih =>\n  intro z hz hs\n  have hnorm := (isUnit_iff_natAbs_norm z).mp hz\n  have habs : z.re * z.re + z.re * z.im - z.im * z.im = 1 ∨\n      z.re * z.re + z.re * z.im - z.im * z.im = -1 := Int.natAbs_eq_iff.mp hnorm\n  by_cases hq1 : 0 ≤ z.re ∧ 0 ≤ z.im\n  · obtain ⟨n, hn⟩ := isUnit_nonneg_classify z hz hq1.1 hq1.2\n    exact ⟨n, Or.inl hn⟩\n  by_cases hq3 : z.re ≤ 0 ∧ z.im ≤ 0\n  · have hz' : IsUnit (-z) := hz.neg\n    obtain ⟨n, hn⟩ := isUnit_nonneg_classify (-z) hz'\n      (by simpa using neg_nonneg.mpr hq3.1) (by simpa using neg_nonneg.mpr hq3.2)\n    exact ⟨n, Or.inr (Or.inl (by rw [← hn]; ring))⟩\n\n  have hmixed : (0 < z.re ∧ z.im < 0) ∨ (z.re < 0 ∧ 0 < z.im) := by omega\n\n  have hbound : (z.re + z.im).natAbs < z.re.natAbs := by\n    rcases hmixed with ⟨ha, hb⟩ | ⟨ha, hb⟩\n    · have h2 : 0 < 2 * z.re + z.im := by\n        rcases habs with h | h <;> nlinarith\n      omega\n    · have h2 : 2 * z.re + z.im < 0 := by\n        rcases habs with h | h <;> nlinarith\n      omega\n  have hwre : (z * phi).re = z.im := by simp\n  have hwim : (z * phi).im = z.re + z.im := by simp\n  have hwunit : IsUnit (z * phi) := hz.mul isUnit_phi\n  have hlt : (z * phi).re.natAbs + (z * phi).im.natAbs < s := by\n    rw [hwre, hwim]; omega\n  obtain ⟨n, hn | hn | hn | hn⟩ := ih _ hlt (z * phi) hwunit rfl\n  ·\n    cases n with\n    | zero => exact ⟨1, Or.inr (Or.inr (Or.inl (by simpa using hn)))⟩\n    | succ k =>\n      refine ⟨k, Or.inl ?_⟩\n      have h : z * phi = phi ^ k * phi := by rw [hn, pow_succ]\n      exact mul_right_cancel₀ phi_ne_zero h\n  ·\n    cases n with\n    | zero => exact ⟨1, Or.inr (Or.inr (Or.inr (by simpa using hn)))⟩\n    | succ k =>\n      refine ⟨k, Or.inr (Or.inl ?_)⟩\n      have h : z * phi = -(phi ^ k) * phi := by rw [hn, pow_succ]; ring\n      exact mul_right_cancel₀ phi_ne_zero h\n  ·\n    exact ⟨n + 1, Or.inr (Or.inr (Or.inl (by rw [← hn, pow_succ]; ring)))⟩\n  ·\n    exact ⟨n + 1, Or.inr (Or.inr (Or.inr (by rw [← hn, pow_succ]; ring)))⟩",
+      "project": "Anthropic"
+     },
+     {
+      "name": "EuclideanDomain",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L480-L490",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       480,
+       490
+      ],
+      "statement": "scoped instance : EuclideanDomain Zphi :=\n  { Zphi.commRing, Zphi.nontrivial with\n    quotient := (· / ·)\n    remainder := (· % ·)\n    quotient_zero := div_zero'\n    quotient_mul_add_remainder_eq := quotient_mul_add_remainder\n    r := InvImage (· < ·) (fun z => (norm z).natAbs)\n    r_wellFounded := InvImage.wf _ Nat.lt_wfRel.wf\n    remainder_lt := fun a b hb => natAbs_norm_mod_lt a b hb\n    mul_left_not_lt := fun a b hb h =>\n      absurd h (not_lt_of_ge (natAbs_norm_le_natAbs_norm_mul a b hb)) }",
+      "project": "Anthropic"
+     },
+     {
+      "name": "pow_five_congr_int",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L363-L369",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       363,
+       369
+      ],
+      "statement": "theorem pow_five_congr_int (z : Zphi) :\n    ∃ m : ℤ, (5 : Zphi) ∣ (z ^ 5 - (m : Zphi)) := by\n  refine ⟨z.re ^ 5 + 3 * z.im ^ 5,\n    ⟨⟨2 * z.re ^ 3 * z.im ^ 2 + 2 * z.re ^ 2 * z.im ^ 3 + 2 * z.re * z.im ^ 4,\n      z.re ^ 4 * z.im + 2 * z.re ^ 3 * z.im ^ 2 + 4 * z.re ^ 2 * z.im ^ 3 +\n        3 * z.re * z.im ^ 4 + z.im ^ 5⟩, ?_⟩⟩\n  ext <;> simp [pow_succ] <;> ring",
+      "project": "Anthropic"
+     }
+    ]
+   },
+   "norm5": {
+    "ti": "Extracting a fifth root",
+    "st": "<p>Let <span class=\"m\">a,b</span> be coprime integers with <span class=\"m\">a</span> odd, <span class=\"nw\"><span class=\"m\">5\\nmid a</span>,</span> <span class=\"m\">b&gt;0</span> and <span class=\"nw\"><span class=\"m\">25\\mid b</span>.</span> Write <span class=\"m\">P,Q</span> for the <a class=\"r\" href=\"#p=shape5\" data-n=\"shape5\">two quartics</a>. Let <span class=\"m\">w</span> be an integer. In case (i) suppose <span class=\"m\">b</span> is even and <span class=\"nw\"><span class=\"m\">a^2-5b^2=w^5</span>.</span> In case (ii) suppose <span class=\"m\">b</span> is odd and <span class=\"nw\"><span class=\"m\">a^2-5b^2=4w^5</span>.</span></p><p>There are coprime integers <span class=\"m\">c,d</span> with <span class=\"m\">c</span> odd, <span class=\"nw\"><span class=\"m\">5\\nmid c</span>,</span> <span class=\"nw\"><span class=\"m\">5\\mid d</span>,</span> <span class=\"nw\"><span class=\"m\">d&gt;0</span>,</span> and <span class=\"m\">d</span> of the same parity as <span class=\"nw\"><span class=\"m\">b</span>,</span> satisfying</p><div class=\"dm\">La=cP(c,d),\\qquad Lb=5dQ(c,d),</div><p>where <span class=\"m\">L=1</span> in (i) and <span class=\"m\">L=16</span> in (ii).</p>",
+    "pf": [
+     {
+      "html": "<p>Put <span class=\"m\">\\alpha=a+b\\sqrt5</span> in (i) and <span class=\"m\">\\alpha=(a+b\\sqrt5)/2</span> in (ii). Then <span class=\"nw\"><span class=\"m\">\\alpha\\bar\\alpha=w^5</span>.</span> A prime dividing both factors divides <span class=\"m\">2a</span> and <span class=\"nw\"><span class=\"m\">2b\\sqrt5</span>.</span> Coprimality rules this out away from <span class=\"nw\"><span class=\"m\">2,5</span>.</span> Above <span class=\"m\">5</span> use <span class=\"nw\"><span class=\"m\">5\\nmid a</span>.</span> Above <span class=\"m\">2</span> use <span class=\"m\">\\alpha\\equiv1</span> in (i) and the odd trace <span class=\"m\">a</span> in (ii).</p><p>By <a class=\"r\" href=\"#p=ring5\" data-n=\"ring5\">unique factorization and the unit calculation</a>, <span class=\"m\">\\alpha</span> is a fifth power. Indeed, it is a unit times a fifth power, and modulo <span class=\"m\">5R</span> both <span class=\"m\">\\alpha</span> and the fifth power are nonzero scalars. The unit is therefore a fifth power too.</p><p>In (i) a root with odd numerators <span class=\"m\">(c+d\\sqrt5)/2</span> would give <span class=\"nw\"><span class=\"m\">32b=5dQ(c,d)</span>,</span> impossible since <span class=\"nw\"><span class=\"m\">Q(c,d)\\equiv16\\pmod{32}</span>.</span> Thus the root is <span class=\"nw\"><span class=\"m\">c+d\\sqrt5</span>.</span> In (ii) it must have odd numerators since <span class=\"m\">\\alpha</span> does. Expanding yields the stated formulas.</p><p>In (i) oddness of <span class=\"m\">a</span> forces <span class=\"m\">c</span> odd and <span class=\"m\">d</span> even. A common odd prime of <span class=\"m\">c,d</span> would divide <span class=\"nw\"><span class=\"m\">a,b</span>.</span> Since <span class=\"nw\"><span class=\"m\">5\\nmid c</span>,</span> the factor <span class=\"m\">Q(c,d)</span> is prime to five. Thus <span class=\"m\">25\\mid b</span> forces <span class=\"nw\"><span class=\"m\">5\\mid d</span>,</span> and <span class=\"m\">Q(c,d)&gt;0</span> forces <span class=\"nw\"><span class=\"m\">d&gt;0</span>.</span></p>"
+     }
+    ],
+    "heading": "Proof",
+    "lean": [
+     {
+      "name": "key_lemma_int",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L971-L1098",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       971,
+       1098
+      ],
+      "statement": "theorem key_lemma_int {a b w : ℤ} (hab : IsCoprime a b) (ha : Odd a)\n    (hb : Even b) (h5a : ¬(5:ℤ) ∣ a) (h25b : (25:ℤ) ∣ b) (hbpos : 0 < b)\n    (hw : a ^ 2 - 5 * b ^ 2 = w ^ 5) :\n    ∃ c d : ℤ,\n      a = c * (c ^ 4 + 50 * c ^ 2 * d ^ 2 + 125 * d ^ 4) ∧\n      b = 5 * d * (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4) ∧\n      IsCoprime c d ∧ Odd c ∧ Even d ∧ ¬(5:ℤ) ∣ c ∧ (5:ℤ) ∣ d ∧\n      c ≠ 0 ∧ 0 < d := by\n  have h5' : Prime (5:ℤ) := by norm_num\n  have h5b : (5:ℤ) ∣ b := dvd_trans (by norm_num) h25b\n  set ξ := ofPair a b with hξ\n  have hnorm : norm ξ = w ^ 5 := by rw [hξ, norm_ofPair, hw]\n\n  have h5w : ¬(5:ℤ) ∣ w := by\n    intro h\n    apply h5a\n    apply h5'.dvd_of_dvd_pow (n := 2)\n    have : a ^ 2 = w ^ 5 + 5 * b ^ 2 := by linarith\n    rw [this]\n    exact dvd_add (dvd_pow h (by norm_num)) ⟨b ^ 2, rfl⟩\n\n  have hcong : (5 : Zphi) ∣ (ξ - ((a : ℤ) : Zphi)) := by\n    rw [five_dvd_iff]\n    constructor\n    · have : (ξ - ((a : ℤ) : Zphi)).re = -b := by simp [hξ, ofPair]\n      rw [this]; exact dvd_neg.mpr h5b\n    · have : (ξ - ((a : ℤ) : Zphi)).im = 2 * b := by simp [hξ, ofPair]\n      rw [this]; exact h5b.mul_left 2\n  have hcop : IsCoprime ξ (conj ξ) := isCoprime_conj_int hab ha hb h5a\n  obtain ⟨β, hβ⟩ := eq_pow_five_of_conj_mul ξ w a hcop hnorm h5w hcong\n\n  have hsAξ : sA ξ = 2 * a := by simp [sA, hξ, ofPair]; ring\n  have hsBξ : sB ξ = 2 * b := by simp [sB, hξ, ofPair]\n\n  have hA16 : sA β * ((sA β) ^ 4 + 50 * (sA β) ^ 2 * (sB β) ^ 2 + 125 * (sB β) ^ 4)\n      = 32 * a := by\n    have := sA_pow_five β\n    rw [← hβ, hsAξ] at this\n    linarith\n  have hB16 : 5 * sB β * ((sA β) ^ 4 + 10 * (sA β) ^ 2 * (sB β) ^ 2 + 5 * (sB β) ^ 4)\n      = 32 * b := by\n    have := sB_pow_five β\n    rw [← hβ, hsBξ] at this\n    linarith\n\n  have hBeven : Even (sB β) := by\n    by_contra hBodd'\n    have hBodd : Odd (sB β) := Int.not_even_iff_odd.mp hBodd'\n    have hAodd : Odd (sA β) := by\n      have h2 : sA β % 2 = sB β % 2 := sA_parity β\n      obtain ⟨m, hm⟩ := hBodd\n      exact ⟨(sA β - 1) / 2, by omega⟩\n    have hq := quartic_mod_32 hAodd hBodd\n    obtain ⟨m, hm⟩ := hBodd\n    have hdm := Int.mul_ediv_add_emod ((sA β) ^ 4 + 10 * (sA β) ^ 2 * (sB β) ^ 2 + 5 * (sB β) ^ 4) 32\n    set Q := (sA β) ^ 4 + 10 * (sA β) ^ 2 * (sB β) ^ 2 + 5 * (sB β) ^ 4 with hQ\n    set u := Q / 32 with hu\n    have hQeq : Q = 32 * u + 16 := by omega\n    rw [hQeq] at hB16\n    have hexp : 160 * ((sB β) * u) + 80 * (sB β) = 32 * b := by\n      rw [← hB16]; ring\n    omega\n\n  obtain ⟨c, d, hβcd⟩ := (eq_ofPair_iff_even_im β).mpr hBeven\n  have hsAβ : sA β = 2 * c := by rw [hβcd]; simp [sA, ofPair]; ring\n  have hsBβ : sB β = 2 * d := by rw [hβcd]; simp [sB, ofPair]\n  rw [hsAβ, hsBβ] at hA16 hB16\n\n  have ha_eq : a = c * (c ^ 4 + 50 * c ^ 2 * d ^ 2 + 125 * d ^ 4) := by\n    have h32 : (32:ℤ) * (c * (c ^ 4 + 50 * c ^ 2 * d ^ 2 + 125 * d ^ 4)) = 32 * a := by\n      rw [← hA16]; ring\n    have := mul_left_cancel₀ (by norm_num : (32:ℤ) ≠ 0) h32\n    linarith\n  have hb_eq : b = 5 * d * (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4) := by\n    have h32 : (32:ℤ) * (5 * d * (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4)) = 32 * b := by\n      rw [← hB16]; ring\n    have := mul_left_cancel₀ (by norm_num : (32:ℤ) ≠ 0) h32\n    linarith\n\n  have hc_dvd_a : c ∣ a := Dvd.intro _ ha_eq.symm\n  have hd_dvd_b : d ∣ b := ⟨5 * (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4), by rw [hb_eq]; ring⟩\n  have hcd_cop : IsCoprime c d :=\n    (hab.of_isCoprime_of_dvd_left hc_dvd_a).of_isCoprime_of_dvd_right hd_dvd_b\n  have hc_odd : Odd c := by\n    rw [ha_eq] at ha\n    exact (Int.odd_mul.mp ha).1\n  have hQ1_odd : Odd (c ^ 4 + 50 * c ^ 2 * d ^ 2 + 125 * d ^ 4) := by\n    rw [ha_eq] at ha\n    exact (Int.odd_mul.mp ha).2\n  have hd_even : Even d := by\n    rcases Int.even_or_odd d with h | hd_odd\n    · exact h\n    · exfalso\n      have h1 : Odd (c ^ 4) := hc_odd.pow\n      have h2 : Odd (125 * d ^ 4) := (by norm_num : Odd (125:ℤ)).mul hd_odd.pow\n      have h3 : Even (c ^ 4 + 125 * d ^ 4) := h1.add_odd h2\n      have h4 : Even (50 * c ^ 2 * d ^ 2) := ⟨25 * c ^ 2 * d ^ 2, by ring⟩\n      have h5 : Even (c ^ 4 + 50 * c ^ 2 * d ^ 2 + 125 * d ^ 4) := by\n        have := h3.add h4\n        have e : c ^ 4 + 125 * d ^ 4 + 50 * c ^ 2 * d ^ 2\n            = c ^ 4 + 50 * c ^ 2 * d ^ 2 + 125 * d ^ 4 := by ring\n        rwa [e] at this\n      exact (Int.not_even_iff_odd.mpr hQ1_odd) h5\n  have h5c : ¬(5:ℤ) ∣ c := fun h => h5a (h.trans hc_dvd_a)\n  have h5d : (5:ℤ) ∣ d := by\n    obtain ⟨b', hb'⟩ := h25b\n    have h5dQ : (5:ℤ) ∣ d * (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4) := by\n      have h5eq : 5 * (d * (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4)) = 5 * (5 * b') := by\n        linear_combination hb' - hb_eq\n      have := mul_left_cancel₀ (by norm_num : (5:ℤ) ≠ 0) h5eq\n      exact ⟨b', this⟩\n    rcases h5'.dvd_mul.mp h5dQ with h | h\n    · exact h\n    · exfalso\n      apply h5c\n      apply h5'.dvd_of_dvd_pow (n := 4)\n      have : c ^ 4 = (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4)\n          - 5 * (2 * c ^ 2 * d ^ 2 + d ^ 4) := by ring\n      rw [this]\n      exact dvd_sub h ⟨2 * c ^ 2 * d ^ 2 + d ^ 4, rfl⟩\n  have hc_ne : c ≠ 0 := by\n    rintro rfl\n    rw [ha_eq] at ha\n    simp at ha\n  have hd_pos : 0 < d := by\n    have hQ2 := quartic_pos d hc_ne\n    nlinarith [hb_eq, hbpos]\n  exact ⟨c, d, ha_eq, hb_eq, hcd_cop, hc_odd, hd_even, h5c, h5d, hc_ne, hd_pos⟩",
+      "project": "Anthropic"
+     },
+     {
+      "name": "key_lemma_half",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1102-L1215",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1102,
+       1215
+      ],
+      "statement": "theorem key_lemma_half {a b w : ℤ} (hab : IsCoprime a b) (ha : Odd a)\n    (hb : Odd b) (h5a : ¬(5:ℤ) ∣ a) (h25b : (25:ℤ) ∣ b) (hbpos : 0 < b)\n    (hw : a ^ 2 - 5 * b ^ 2 = 4 * w ^ 5) :\n    ∃ c d : ℤ,\n      16 * a = c * (c ^ 4 + 50 * c ^ 2 * d ^ 2 + 125 * d ^ 4) ∧\n      16 * b = 5 * d * (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4) ∧\n      IsCoprime c d ∧ Odd c ∧ Odd d ∧ ¬(5:ℤ) ∣ c ∧ (5:ℤ) ∣ d ∧\n      c ≠ 0 ∧ 0 < d := by\n  have prime5 : Prime (5:ℤ) := by norm_num\n  obtain ⟨α, hα⟩ := ha\n  obtain ⟨γ, hγ⟩ := hb\n  have hbodd : Odd b := ⟨γ, hγ⟩\n  set ξ : Zphi := ⟨α - γ, b⟩ with hξ\n  have hsA : sA ξ = a := by simp [sA, hξ]; omega\n  have hsB : sB ξ = b := rfl\n  have hnorm : norm ξ = w ^ 5 := by\n    have h4 : 4 * norm ξ = 4 * w ^ 5 := by\n      rw [four_mul_norm, hsA, hsB, hw]\n    exact mul_left_cancel₀ (by norm_num) h4\n  have h5w : ¬(5:ℤ) ∣ w := by\n    intro hdw\n    obtain ⟨t, rfl⟩ := hdw\n    have h5a2 : (5:ℤ) ∣ a ^ 2 := ⟨b ^ 2 + 2500 * t ^ 5, by linear_combination hw⟩\n    exact h5a (Int.Prime.dvd_pow' (by norm_num) h5a2)\n  have him : Odd ξ.im := ⟨γ, hγ⟩\n  have hcopz : IsCoprime ξ (conj ξ) := by\n    apply isCoprime_conj_half ξ him\n    · rw [hsA, hsB]; exact hab\n    · rw [hsA]; exact h5a\n  have h5b : (5:ℤ) ∣ b := dvd_trans ⟨5, by norm_num⟩ h25b\n  have hcong : (5 : Zphi) ∣ (ξ - ((α - γ : ℤ) : Zphi)) := by\n    refine (five_dvd_iff _).mpr ⟨?_, ?_⟩\n    · simp [hξ]\n    · simpa [hξ] using h5b\n  obtain ⟨β, hβ⟩ := eq_pow_five_of_conj_mul ξ w (α - γ) hcopz hnorm h5w hcong\n  have h16a : 16 * a =\n      sA β * ((sA β) ^ 4 + 50 * (sA β) ^ 2 * (sB β) ^ 2 + 125 * (sB β) ^ 4) := by\n    have h := sA_pow_five β\n    rw [← hβ, hsA] at h\n    exact h\n  have h16b : 16 * b =\n      5 * sB β * ((sA β) ^ 4 + 10 * (sA β) ^ 2 * (sB β) ^ 2 + 5 * (sB β) ^ 4) := by\n    have h := sB_pow_five β\n    rw [← hβ, hsB] at h\n    exact h\n  have hpar : sA β % 2 = sB β % 2 := sA_parity β\n  have hdodd : Odd (sB β) := by\n    rcases Int.even_or_odd (sB β) with he | ho\n    · exfalso\n      obtain ⟨d', hd'⟩ := he\n      have hce : Even (sA β) := by\n        rcases Int.even_or_odd (sA β) with h | h\n        · exact h\n        · exfalso; obtain ⟨k, hk⟩ := h; omega\n      obtain ⟨c', hc'⟩ := hce\n      have h32 : 16 * b = 32 * (5 * d' * (c' ^ 4 + 10 * c' ^ 2 * d' ^ 2 + 5 * d' ^ 4)) := by\n        rw [h16b, hc', hd']; ring\n      omega\n    · exact ho\n  have hcodd : Odd (sA β) := by\n    obtain ⟨dd, hdd⟩ := hdodd\n    rcases Int.even_or_odd (sA β) with he | ho\n    · exfalso; obtain ⟨k, hk⟩ := he; omega\n    · exact ho\n  have h5c : ¬(5:ℤ) ∣ sA β := by\n    intro h\n    apply h5a\n    have h516a : (5:ℤ) ∣ 16 * a := by rw [h16a]; exact h.mul_right _\n    rcases prime5.dvd_mul.mp h516a with h16 | ha5\n    · norm_num at h16\n    · exact ha5\n  have h5d : (5:ℤ) ∣ sB β := by\n    obtain ⟨b', hb'⟩ := h25b\n    have h16b' := h16b\n    rw [hb'] at h16b'\n    have hdq : sB β * ((sA β) ^ 4 + 10 * (sA β) ^ 2 * (sB β) ^ 2 + 5 * (sB β) ^ 4)\n        = 80 * b' := by\n      have h5eq : (5:ℤ) * (sB β * ((sA β) ^ 4 + 10 * (sA β) ^ 2 * (sB β) ^ 2 + 5 * (sB β) ^ 4))\n          = 5 * (80 * b') := by linear_combination -h16b'\n      exact mul_left_cancel₀ (by norm_num) h5eq\n    have h5dq : (5:ℤ) ∣ sB β * ((sA β) ^ 4 + 10 * (sA β) ^ 2 * (sB β) ^ 2 + 5 * (sB β) ^ 4) :=\n      ⟨16 * b', by rw [hdq]; ring⟩\n    rcases prime5.dvd_mul.mp h5dq with h | h\n    · exact h\n    · exfalso\n      obtain ⟨q, hq⟩ := h\n      have h5c4 : (5:ℤ) ∣ (sA β) ^ 4 :=\n        ⟨q - 2 * (sA β) ^ 2 * (sB β) ^ 2 - (sB β) ^ 4, by linear_combination hq⟩\n      exact h5c (Int.Prime.dvd_pow' (by norm_num) h5c4)\n  have hc0 : sA β ≠ 0 := by\n    intro h\n    have h16a' := h16a\n    rw [h] at h16a'\n    simp at h16a'\n    omega\n  have hQpos : 0 < (sA β) ^ 4 + 10 * (sA β) ^ 2 * (sB β) ^ 2 + 5 * (sB β) ^ 4 :=\n    quartic_pos (sB β) hc0\n  have hdpos : 0 < sB β := by\n    by_contra hle\n    push Not at hle\n    nlinarith [h16b, hbpos, hQpos, mul_nonpos_of_nonpos_of_nonneg hle hQpos.le]\n  have hcop_cd : IsCoprime (sA β) (sB β) := by\n    obtain ⟨k, hk⟩ := hcodd\n    have hc2 : IsCoprime (sA β) (2:ℤ) := ⟨1, -k, by rw [hk]; ring⟩\n    have hc16 : IsCoprime (sA β) (16:ℤ) := by\n      have h := hc2.pow_right (n := 4)\n      norm_num at h\n      exact h\n    obtain ⟨u, v, huv⟩ := hab\n    obtain ⟨x, y, hxy⟩ := hc16\n    refine ⟨x + y * (u * ((sA β) ^ 4 + 50 * (sA β) ^ 2 * (sB β) ^ 2 + 125 * (sB β) ^ 4)),\n            y * (v * 5 * ((sA β) ^ 4 + 10 * (sA β) ^ 2 * (sB β) ^ 2 + 5 * (sB β) ^ 4)), ?_⟩\n    linear_combination hxy + (16 * y) * huv - (y * u) * h16a - (y * v) * h16b\n  exact ⟨sA β, sB β, h16a, h16b, hcop_cd, hcodd, hdodd, h5c, h5d, hc0, hdpos⟩",
+      "project": "Anthropic"
+     },
+     {
+      "name": "isCoprime_conj_int",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L814-L857",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       814,
+       857
+      ],
+      "statement": "theorem isCoprime_conj_int {a b : ℤ} (hab : IsCoprime a b) (ha : Odd a)\n    (hb : Even b) (h5 : ¬(5:ℤ) ∣ a) :\n    IsCoprime (ofPair a b) (conj (ofPair a b)) := by\n  have h5' : Prime (5:ℤ) := by norm_num\n  have ha5 : IsCoprime a (5:ℤ) := ((Prime.coprime_iff_not_dvd h5').mpr h5).symm\n  obtain ⟨u, v, huv⟩ := ha5.mul_right hab\n  have hNodd : Odd (a ^ 2 - 5 * b ^ 2) := by\n    obtain ⟨m, rfl⟩ := ha\n    obtain ⟨r, rfl⟩ := hb\n    exact ⟨2 * m ^ 2 + 2 * m - 10 * r ^ 2, by ring⟩\n  obtain ⟨k, hk⟩ := hNodd\n  have h2N : IsCoprime (2:ℤ) (a ^ 2 - 5 * b ^ 2) := ⟨-k, 1, by rw [hk]; ring⟩\n  obtain ⟨s, t, hst⟩ := h2N\n  set ξ := ofPair a b with hξ\n  have hsum : ξ + conj ξ = ((2 * a : ℤ) : Zphi) := by\n    (ext <;> simp [ofPair, hξ]); ring\n  have hdiff : ξ - conj ξ = ((2 * b : ℤ) : Zphi) * sqrt5 := by\n    (ext <;> simp [ofPair, sqrt5, hξ]); ring\n  have hmc : ξ * conj ξ = ((a ^ 2 - 5 * b ^ 2 : ℤ) : Zphi) := by\n    rw [mul_conj, norm_ofPair]\n  set p : Zphi := (u:Zphi) + (v:Zphi) * sqrt5 with hp\n  set q : Zphi := (u:Zphi) - (v:Zphi) * sqrt5 with hq\n  have hcomb : p * ξ + q * conj ξ = ((2:ℤ) : Zphi) := by\n    have e1 : p * ξ + q * conj ξ\n        = (u:Zphi) * (ξ + conj ξ) + (v:Zphi) * (ξ - conj ξ) * sqrt5 := by\n      rw [hp, hq]; ring\n    rw [e1, hsum, hdiff]\n    have e2 : (u:Zphi) * ((2*a:ℤ):Zphi) + (v:Zphi) * (((2*b:ℤ):Zphi) * sqrt5) * sqrt5\n        = (u:Zphi) * ((2*a:ℤ):Zphi) + (v:Zphi) * ((2*b:ℤ):Zphi) * (sqrt5 * sqrt5) := by ring\n    rw [e2, sqrt5_sq]\n    have huv2 : ((2 * (u * a + v * (5 * b)) : ℤ) : Zphi) = ((2:ℤ):Zphi) := by\n      rw [huv]; norm_num\n    calc (u:Zphi) * ((2*a:ℤ):Zphi) + (v:Zphi) * ((2*b:ℤ):Zphi) * 5\n        = ((2 * (u * a + v * (5 * b)) : ℤ) : Zphi) := by push_cast; ring\n      _ = ((2:ℤ):Zphi) := huv2\n  refine ⟨(s:Zphi) * p, (s:Zphi) * q + (t:Zphi) * ξ, ?_⟩\n  have hst' : ((s * 2 + t * (a ^ 2 - 5 * b ^ 2) : ℤ) : Zphi) = 1 := by\n    rw [hst]; norm_num\n  calc (s:Zphi) * p * ξ + ((s:Zphi) * q + (t:Zphi) * ξ) * conj ξ\n      = (s:Zphi) * (p * ξ + q * conj ξ) + (t:Zphi) * (ξ * conj ξ) := by ring\n    _ = (s:Zphi) * ((2:ℤ):Zphi) + (t:Zphi) * ((a ^ 2 - 5 * b ^ 2 : ℤ) : Zphi) := by\n        rw [hcomb, hmc]\n    _ = ((s * 2 + t * (a ^ 2 - 5 * b ^ 2) : ℤ) : Zphi) := by push_cast; ring\n    _ = 1 := hst'",
+      "project": "Anthropic"
+     },
+     {
+      "name": "isCoprime_conj_half",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L859-L881",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       859,
+       881
+      ],
+      "statement": "theorem isCoprime_conj_half (z : Zphi) (_him : Odd z.im)\n    (hab : IsCoprime (sA z) (sB z)) (h5 : ¬(5:ℤ) ∣ sA z) :\n    IsCoprime z (conj z) := by\n  have h5' : Prime (5:ℤ) := by norm_num\n  have ha5 : IsCoprime (sA z) (5:ℤ) := ((Prime.coprime_iff_not_dvd h5').mpr h5).symm\n  have hab5 : IsCoprime (sA z) (5 * sB z) := ha5.mul_right hab\n  obtain ⟨u, v, huv⟩ := hab5\n  have h1 : z + conj z = ((sA z : ℤ) : Zphi) := by\n    (ext <;> simp [sA]); ring\n  have h2 : z - conj z = ((sB z : ℤ) : Zphi) * sqrt5 := by\n    (ext <;> simp [sB, sqrt5]); ring\n  refine ⟨(u:Zphi) + (v:Zphi) * sqrt5, (u:Zphi) - (v:Zphi) * sqrt5, ?_⟩\n  have key : ((u:Zphi) + (v:Zphi) * sqrt5) * z + ((u:Zphi) - (v:Zphi) * sqrt5) * conj z\n      = (u:Zphi) * ((sA z : ℤ) : Zphi) + (v:Zphi) * (((sB z : ℤ) : Zphi) * sqrt5) * sqrt5 := by\n    rw [← h1, ← h2]; ring\n  have huv' : ((u * sA z + v * (5 * sB z) : ℤ) : Zphi) = 1 := by\n    rw [huv]; norm_num\n  rw [key]\n  calc (u:Zphi) * ((sA z : ℤ) : Zphi) + (v:Zphi) * (((sB z : ℤ) : Zphi) * sqrt5) * sqrt5\n      = (u:Zphi) * ((sA z : ℤ) : Zphi) + (v:Zphi) * ((sB z : ℤ) : Zphi) * (sqrt5 * sqrt5) := by ring\n    _ = (u:Zphi) * ((sA z : ℤ) : Zphi) + (v:Zphi) * ((sB z : ℤ) : Zphi) * 5 := by rw [sqrt5_sq]\n    _ = ((u * sA z + v * (5 * sB z) : ℤ) : Zphi) := by push_cast; ring\n    _ = 1 := huv'",
+      "project": "Anthropic"
+     },
+     {
+      "name": "eq_pow_five_of_conj_mul",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L953-L964",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       953,
+       964
+      ],
+      "statement": "theorem eq_pow_five_of_conj_mul (z : Zphi) (w a : ℤ)\n    (hcop : IsCoprime z (conj z)) (hw : norm z = w ^ 5) (h5w : ¬(5:ℤ) ∣ w)\n    (hcong : (5 : Zphi) ∣ (z - (a : Zphi))) :\n    ∃ β : Zphi, z = β ^ 5 := by\n  obtain ⟨ε, β, hε, hz⟩ := eq_unit_mul_pow_five z w hcop hw\n  have hn : ¬(5:ℤ) ∣ norm z := by\n    rw [hw]\n    intro hd\n    exact h5w (Int.Prime.dvd_pow' (by norm_num) hd)\n  obtain ⟨m, hm⟩ := unit_congruent_of_pow z ε β a hz hcong hn\n  obtain ⟨v, hv, hev⟩ := eq_pow_five_of_isUnit_of_congruent ε hε m hm\n  exact ⟨v * β, by rw [hz, hev]; ring⟩",
+      "project": "Anthropic"
+     }
+    ]
+   },
+   "start5": {
+    "ti": "The first pair",
+    "st": "<p>Write <span class=\"m\">(h,L)=(2,1)</span> if the even base is divisible by five and <span class=\"m\">(1,16)</span> otherwise. Seek coprime <span class=\"m\">c,d</span> with <span class=\"m\">c</span> odd, <span class=\"nw\"><span class=\"m\">5\\nmid c</span>,</span> <span class=\"nw\"><span class=\"m\">5\\mid d</span>,</span> <span class=\"m\">d&gt;0</span> and <span class=\"m\">d</span> respectively even or odd, for which</p><div class=\"dm\">h\\cdot5^e d,\\qquad Q(c,d)/L</div><p>are fifth powers for some integer <span class=\"nw\"><span class=\"m\">e\\ge0</span>.</span> There is such a pair with <span class=\"nw\"><span class=\"m\">e=4</span>.</span></p>",
+    "pf": [
+     {
+      "html": "<p>The <a class=\"r\" href=\"#p=shape5\" data-n=\"shape5\">two factorizations</a> yield fifth powers <span class=\"m\">h\\cdot5^2r</span> and <span class=\"nw\"><span class=\"m\">P(q,r)/L</span>.</span> Here <span class=\"m\">q,r</span> are coprime, <span class=\"nw\"><span class=\"m\">r\\ne0</span>,</span> <span class=\"m\">5\\mid r</span> and <span class=\"nw\"><span class=\"m\">5\\nmid q</span>.</span> Use</p><div class=\"dm\">P(q,r)=(q^2+25r^2)^2-5(10r^2)^2.</div><p>Apply the <a class=\"r\" href=\"#p=norm5\" data-n=\"norm5\">extraction lemma</a> to <span class=\"m\">(q^2+25r^2,10r^2)</span> in (i) and <span class=\"m\">((q^2+25r^2)/2,5r^2)</span> in (ii). In (ii) the norm expression <span class=\"m\">a^2-5b^2</span> is <span class=\"nw\"><span class=\"m\">P(q,r)/4</span>,</span> four times the given fifth power. The first entry is odd and prime to the second, and <span class=\"m\">25</span> divides the second. The lemma gives <span class=\"nw\"><span class=\"m\">hr^2=dQ(c,d)/L</span>.</span> Thus</p><div class=\"dm\">(h\\cdot 5^2r)^2=(h\\cdot5^4 d)Q(c,d)/L.</div><p>The quartic is prime to <span class=\"m\">5d</span> and is odd in (i). The factors are coprime and therefore individually fifth powers.</p>"
+     }
+    ],
+    "heading": "Proof",
+    "lean": [
+     {
+      "name": "Desc1",
+      "kind": "definition",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1254-L1271",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1254,
+       1271
+      ],
+      "statement": "structure Desc1 where\n\n  c : ℤ\n\n  d : ℤ\n\n  e : ℕ\n  hcop : IsCoprime c d\n  hodd : Odd c\n  heven : Even d\n  h5c : ¬(5:ℤ) ∣ c\n  h5d : (5:ℤ) ∣ d\n  hc0 : c ≠ 0\n  hd0 : 0 < d\n\n  hside : IsFifthPower (2 * 5 ^ e * d)\n\n  hquartic : IsFifthPower (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4)",
+      "project": "Anthropic"
+     },
+     {
+      "name": "Desc2",
+      "kind": "definition",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1568-L1584",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1568,
+       1584
+      ],
+      "statement": "structure Desc2 where\n\n  c : ℤ\n\n  d : ℤ\n\n  e : ℕ\n  hcop : IsCoprime c d\n  hcodd : Odd c\n  hdodd : Odd d\n  h5c : ¬(5:ℤ) ∣ c\n  h5d : (5:ℤ) ∣ d\n  hd0 : 0 < d\n\n  hside : IsFifthPower (5 ^ e * d)\n\n  hquartic : ∃ w : ℤ, c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4 = 16 * w ^ 5",
+      "project": "Anthropic"
+     },
+     {
+      "name": "first_instance",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1379-L1456",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1379,
+       1456
+      ],
+      "statement": "theorem first_instance {q r : ℤ} (hcop : IsCoprime q r) (hpar : Odd (q + r))\n    (h5q : ¬(5:ℤ) ∣ q) (h5r : (5:ℤ) ∣ r) (hr0 : r ≠ 0)\n    (hside : IsFifthPower (2 * 5 ^ 2 * r))\n    (hquart : IsFifthPower (q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4)) :\n    Nonempty Desc1 := by\n  have p5 : Prime (5:ℤ) := by norm_num\n\n  have haodd : Odd (q ^ 2 + 25 * r ^ 2) := by\n    obtain ⟨k, hk⟩ := hpar\n    rcases Int.even_or_odd q with ⟨m, hm⟩ | ⟨m, hm⟩ <;>\n      rcases Int.even_or_odd r with ⟨n, hn⟩ | ⟨n, hn⟩\n    · omega\n    · exact ⟨2 * m ^ 2 + 50 * n ^ 2 + 50 * n + 12, by subst hm hn; ring⟩\n    · exact ⟨2 * m ^ 2 + 2 * m + 50 * n ^ 2, by subst hm hn; ring⟩\n    · omega\n\n  have hab : IsCoprime (q ^ 2 + 25 * r ^ 2) (10 * r ^ 2) := by\n    have h2 : IsCoprime (q ^ 2 + 25 * r ^ 2) 2 := by\n      obtain ⟨t, ht⟩ := haodd\n      exact ⟨1, -t, by rw [ht]; ring⟩\n    have h5' : IsCoprime (q ^ 2 + 25 * r ^ 2) (5:ℤ) := by\n      have hq5 : IsCoprime (5:ℤ) (q ^ 2) :=\n        (p5.coprime_iff_not_dvd).mpr fun h => h5q (p5.dvd_of_dvd_pow h)\n      have h := hq5.add_mul_left_right (5 * r ^ 2)\n      have he : q ^ 2 + 5 * (5 * r ^ 2) = q ^ 2 + 25 * r ^ 2 := by ring\n      rw [he] at h\n      exact h.symm\n    have hr2 : IsCoprime (q ^ 2 + 25 * r ^ 2) (r ^ 2) :=\n      (hcop.pow).add_mul_right_left 25\n    have h := (h2.mul_right h5').mul_right hr2\n    have he : ((2:ℤ) * 5) * r ^ 2 = 10 * r ^ 2 := by norm_num\n    rwa [he] at h\n  have h5a : ¬(5:ℤ) ∣ (q ^ 2 + 25 * r ^ 2) := by\n    intro h\n    have h25 : (5:ℤ) ∣ 25 * r ^ 2 := ⟨5 * r ^ 2, by ring⟩\n    have h1 : (5:ℤ) ∣ q ^ 2 := by\n      have := dvd_sub h h25\n      simpa using this\n    exact h5q (p5.dvd_of_dvd_pow h1)\n  have h25b : (25:ℤ) ∣ 10 * r ^ 2 := by\n    obtain ⟨s, hs⟩ := h5r\n    exact ⟨10 * s ^ 2, by rw [hs]; ring⟩\n  have hbpos : 0 < 10 * r ^ 2 := by positivity\n  obtain ⟨w, hw⟩ := hquart\n  have hw' : (q ^ 2 + 25 * r ^ 2) ^ 2 - 5 * (10 * r ^ 2) ^ 2 = w ^ 5 := by\n    rw [← quartic_eq_sq_sub_five_sq]; exact hw\n  obtain ⟨c, d, -, hbd, hcd, hodd, heven, h5c, h5d, hc0, hd0⟩ :=\n    key_lemma_int hab haodd ⟨5 * r ^ 2, by ring⟩ h5a h25b hbpos hw'\n\n  obtain ⟨s, hs⟩ := hside\n  have key : (2 * 5 ^ 4 * d) * (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4) =\n      (s ^ 2) ^ 5 := by\n    linear_combination (50 * r + s ^ 5) * hs + (-250 : ℤ) * hbd\n  have hQodd : Odd (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4) := by\n    obtain ⟨m, hm⟩ := hodd\n    obtain ⟨n, hn⟩ := heven\n    exact ⟨8 * m ^ 4 + 16 * m ^ 3 + 12 * m ^ 2 + 4 * m + 80 * m ^ 2 * n ^ 2 +\n      80 * m * n ^ 2 + 20 * n ^ 2 + 40 * n ^ 4, by subst hm hn; ring⟩\n  have hUV : IsCoprime (2 * 5 ^ 4 * d) (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4) := by\n    have h2Q : IsCoprime (2:ℤ) (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4) := by\n      obtain ⟨t, ht⟩ := hQodd\n      exact ⟨-t, 1, by rw [ht]; ring⟩\n    have h5Q : IsCoprime (5:ℤ) (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4) := by\n      have hc5 : IsCoprime (5:ℤ) (c ^ 4) :=\n        (p5.coprime_iff_not_dvd).mpr fun h => h5c (p5.dvd_of_dvd_pow h)\n      have h := hc5.add_mul_left_right (2 * c ^ 2 * d ^ 2 + d ^ 4)\n      have he : c ^ 4 + 5 * (2 * c ^ 2 * d ^ 2 + d ^ 4) =\n          c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4 := by ring\n      rwa [he] at h\n    have hdQ : IsCoprime d (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4) := by\n      have h := (hcd.symm.pow_right (n := 4)).add_mul_left_right\n        (10 * c ^ 2 * d + 5 * d ^ 3)\n      have he : c ^ 4 + d * (10 * c ^ 2 * d + 5 * d ^ 3) =\n          c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4 := by ring\n      rwa [he] at h\n    exact (h2Q.mul_left (h5Q.pow_left (m := 4))).mul_left hdQ\n  obtain ⟨hP1, hP2⟩ := int_pow_pow_of_coprime_of_mul_eq_pow hUV key\n  exact ⟨⟨c, d, 4, hcd, hodd, heven, h5c, h5d, hc0, hd0, hP1, hP2⟩⟩",
+      "project": "Anthropic"
+     },
+     {
+      "name": "first_instance_odd",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1695-L1774",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1695,
+       1774
+      ],
+      "statement": "theorem first_instance_odd {q r : ℤ} (hcop : IsCoprime q r) (hq : Odd q)\n    (hr : Odd r) (h5q : ¬(5:ℤ) ∣ q) (h5r : (5:ℤ) ∣ r)\n    (hside : IsFifthPower (5 ^ 2 * r))\n    (hquart : ∃ w : ℤ, q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4 = 16 * w ^ 5) :\n    Nonempty Desc2 := by\n  have p5 : Prime (5 : ℤ) := by norm_num\n  obtain ⟨m, hm⟩ := hq\n  obtain ⟨n, hn⟩ := hr\n\n  obtain ⟨a, ha_def⟩ : ∃ a : ℤ, a = 2 * m ^ 2 + 2 * m + 50 * n ^ 2 + 50 * n + 13 :=\n    ⟨_, rfl⟩\n  have ha : 2 * a = q ^ 2 + 25 * r ^ 2 := by rw [ha_def, hm, hn]; ring\n  have haodd : Odd a := ⟨m ^ 2 + m + 25 * n ^ 2 + 25 * n + 6, by rw [ha_def]; ring⟩\n  have hbodd : Odd (5 * r ^ 2) := ⟨10 * n ^ 2 + 10 * n + 2, by rw [hn]; ring⟩\n\n  have h5a : ¬(5:ℤ) ∣ a := by\n    intro h\n    have hq2 : q ^ 2 = 2 * a - 25 * r ^ 2 := by linear_combination -ha\n    have h1 : (5:ℤ) ∣ q ^ 2 := by\n      rw [hq2]\n      exact dvd_sub (h.mul_left 2) ⟨5 * r ^ 2, by ring⟩\n    exact h5q (p5.dvd_of_dvd_pow h1)\n\n  have har : IsCoprime a r := by\n    obtain ⟨u, v, huv⟩ := hcop\n    exact ⟨2 * u ^ 2, 2 * u * v * q + v ^ 2 * r - 25 * u ^ 2 * r, by\n      linear_combination u ^ 2 * ha + (u * q + v * r + 1) * huv⟩\n  have hab : IsCoprime a (5 * r ^ 2) :=\n    ((p5.coprime_iff_not_dvd.mpr h5a).symm).mul_right har.pow_right\n  have h25b : (25:ℤ) ∣ 5 * r ^ 2 := by\n    obtain ⟨r', hr'⟩ := h5r\n    exact ⟨5 * r' ^ 2, by rw [hr']; ring⟩\n  have hr0 : r ≠ 0 := by rw [hn]; omega\n  have hbpos : 0 < 5 * r ^ 2 := by positivity\n\n  obtain ⟨w, hw⟩ := hquart\n  have h4w : 4 * (a ^ 2 - 5 * (5 * r ^ 2) ^ 2) = 4 * (4 * w ^ 5) := by\n    linear_combination (2 * a + q ^ 2 + 25 * r ^ 2) * ha + hw\n  have hw4 : a ^ 2 - 5 * (5 * r ^ 2) ^ 2 = 4 * w ^ 5 :=\n    mul_left_cancel₀ (by norm_num : (4:ℤ) ≠ 0) h4w\n\n  obtain ⟨c, d, -, h16b, hcd, hcodd, hdodd, h5c, h5d, -, hd0⟩ :=\n    key_lemma_half hab haodd hbodd h5a h25b hbpos hw4\n\n  have hmodcd : (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4) % 32 = 16 :=\n    quartic_mod_32 hcodd hdodd\n  obtain ⟨k, hk⟩ : ∃ k : ℤ, c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4 = 16 * k :=\n    ⟨(c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4) / 16, by omega⟩\n\n  have h80 : (80:ℤ) * (r ^ 2) = 80 * (d * k) := by\n    linear_combination h16b + 5 * d * hk\n  have hrk2 : r ^ 2 = d * k := mul_left_cancel₀ (by norm_num : (80:ℤ) ≠ 0) h80\n\n  obtain ⟨s, hs⟩ := hside\n  have key : 5 ^ 4 * d * k = (s ^ 2) ^ 5 := by\n    linear_combination (5 ^ 2 * r + s ^ 5) * hs - 625 * hrk2\n  have h5X : ¬(5:ℤ) ∣ (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4) := by\n    intro h\n    have h1 : (5:ℤ) ∣ c ^ 4 := by\n      have hrw : c ^ 4 =\n          (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4) -\n            5 * (2 * c ^ 2 * d ^ 2 + d ^ 4) := by ring\n      rw [hrw]\n      exact dvd_sub h ⟨2 * c ^ 2 * d ^ 2 + d ^ 4, rfl⟩\n    exact h5c (p5.dvd_of_dvd_pow h1)\n  have h5k : ¬(5:ℤ) ∣ k := fun h => h5X (by rw [hk]; exact h.mul_left 16)\n  have hdX : IsCoprime d (c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4) := by\n    have h1 : IsCoprime d (c ^ 4) := hcd.symm.pow_right\n    have h2 := h1.add_mul_left_right (10 * c ^ 2 * d + 5 * d ^ 3)\n    have hrw : c ^ 4 + 10 * c ^ 2 * d ^ 2 + 5 * d ^ 4 =\n        c ^ 4 + d * (10 * c ^ 2 * d + 5 * d ^ 3) := by ring\n    rw [hrw]; exact h2\n  have hdk : IsCoprime d k :=\n    hdX.of_isCoprime_of_dvd_right ⟨16, by linear_combination hk⟩\n  have hcop'' : IsCoprime (5 ^ 4 * d) k :=\n    ((p5.coprime_iff_not_dvd.mpr h5k).pow_left).mul_left hdk\n  obtain ⟨hside', hkfifth⟩ := int_pow_pow_of_coprime_of_mul_eq_pow hcop'' key\n  obtain ⟨w', hw'⟩ := hkfifth\n  exact ⟨⟨c, d, 4, hcd, hcodd, hdodd, h5c, h5d, hd0, hside',\n    ⟨w', by rw [hk, hw']⟩⟩⟩",
+      "project": "Anthropic"
+     }
+    ]
+   },
+   "step5": {
+    "ti": "Repeating the extraction",
+    "st": "<p>Given a pair <span class=\"m\">c,d</span> with <a class=\"r\" href=\"#p=start5\" data-n=\"start5\">the two fifth powers</a> at exponent <span class=\"nw\"><span class=\"m\">e</span>,</span> there is another such pair <span class=\"m\">c',d'</span> at exponent <span class=\"m\">2e+1</span> satisfying</p><div class=\"dm\">h d^2=5d'Q(c',d')/L.</div>",
+    "pf": [
+     {
+      "html": "<p>Use the other quartic, now with the identity</p><div class=\"dm\">Q(c,d)=(c^2+5d^2)^2-5(2d^2)^2.</div><p>Apply the <a class=\"r\" href=\"#p=norm5\" data-n=\"norm5\">extraction lemma</a> to <span class=\"m\">(c^2+5d^2,2d^2)</span> in (i) and <span class=\"m\">((c^2+5d^2)/2,d^2)</span> in (ii). The first entry is odd and prime to five. The second is positive and divisible by <span class=\"nw\"><span class=\"m\">25</span>,</span> and the entries are coprime. In (ii) <span class=\"nw\"><span class=\"m\">a^2-5b^2=Q(c,d)/4</span>,</span> four times the given fifth power.</p><p>The second coefficient gives the claimed equality. Consequently</p><div class=\"dm\">(h\\cdot5^e d)^2=(h\\cdot5^{2e+1}d')Q(c',d')/L.</div><p>As before, the factors on the right are coprime and hence fifth powers. The new exponent increases, which is why the descent uses <span class=\"nw\"><span class=\"m\">d</span>.</span></p>"
+     }
+    ],
+    "heading": "Proof",
+    "lean": [
+     {
+      "name": "desc1_step",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1469-L1541",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1469,
+       1541
+      ],
+      "statement": "theorem desc1_step (D : Desc1) : ∃ D' : Desc1, D'.d < D.d := by\n  obtain ⟨c, d, e, hcop, hodd, heven, h5c, h5d, hc0, hd0, hside, hquartic⟩ := D\n  have p5 : Prime (5:ℤ) := by norm_num\n\n  have hab : IsCoprime (c ^ 2 + 5 * d ^ 2) (2 * d ^ 2) :=\n    isCoprime_UV hcop hodd heven h5c\n  have haodd : Odd (c ^ 2 + 5 * d ^ 2) := by\n    obtain ⟨m, hm⟩ := hodd\n    obtain ⟨n, hn⟩ := heven\n    exact ⟨2 * m ^ 2 + 2 * m + 10 * n ^ 2, by subst hm hn; ring⟩\n  have h5U : ¬(5:ℤ) ∣ (c ^ 2 + 5 * d ^ 2) := by\n    intro h\n    have h1 : (5:ℤ) ∣ c ^ 2 := by\n      have h5d2 : (5:ℤ) ∣ 5 * d ^ 2 := ⟨d ^ 2, rfl⟩\n      have := dvd_sub h h5d2\n      simpa using this\n    exact h5c (p5.dvd_of_dvd_pow h1)\n  have h25V : (25:ℤ) ∣ 2 * d ^ 2 := by\n    obtain ⟨t, ht⟩ := h5d\n    exact ⟨2 * t ^ 2, by rw [ht]; ring⟩\n  have hVpos : 0 < 2 * d ^ 2 := by nlinarith [hd0]\n  obtain ⟨w, hw⟩ := hquartic\n  have hw' : (c ^ 2 + 5 * d ^ 2) ^ 2 - 5 * (2 * d ^ 2) ^ 2 = w ^ 5 := by\n    rw [← quartic_eq_sq_sub_five_sq']; exact hw\n  obtain ⟨c', d', -, hbd, hcd', hodd', heven', h5c', h5d', hc0', hd0'⟩ :=\n    key_lemma_int hab haodd ⟨d ^ 2, by ring⟩ h5U h25V hVpos hw'\n\n  obtain ⟨s, hs⟩ := hside\n  have key : (2 * 5 ^ (2 * e + 1) * d') *\n      (c' ^ 4 + 10 * c' ^ 2 * d' ^ 2 + 5 * d' ^ 4) = (s ^ 2) ^ 5 := by\n    linear_combination (2 * 5 ^ e * d + s ^ 5) * hs +\n      (-(2 * 5 ^ (2 * e) : ℤ)) * hbd\n  have hQodd : Odd (c' ^ 4 + 10 * c' ^ 2 * d' ^ 2 + 5 * d' ^ 4) := by\n    obtain ⟨m, hm⟩ := hodd'\n    obtain ⟨n, hn⟩ := heven'\n    exact ⟨8 * m ^ 4 + 16 * m ^ 3 + 12 * m ^ 2 + 4 * m + 80 * m ^ 2 * n ^ 2 +\n      80 * m * n ^ 2 + 20 * n ^ 2 + 40 * n ^ 4, by subst hm hn; ring⟩\n  have hUV : IsCoprime (2 * 5 ^ (2 * e + 1) * d')\n      (c' ^ 4 + 10 * c' ^ 2 * d' ^ 2 + 5 * d' ^ 4) := by\n    have h2Q : IsCoprime (2:ℤ) (c' ^ 4 + 10 * c' ^ 2 * d' ^ 2 + 5 * d' ^ 4) := by\n      obtain ⟨t, ht⟩ := hQodd\n      exact ⟨-t, 1, by rw [ht]; ring⟩\n    have h5Q : IsCoprime (5:ℤ) (c' ^ 4 + 10 * c' ^ 2 * d' ^ 2 + 5 * d' ^ 4) := by\n      have hc5 : IsCoprime (5:ℤ) (c' ^ 4) :=\n        (p5.coprime_iff_not_dvd).mpr fun h => h5c' (p5.dvd_of_dvd_pow h)\n      have h := hc5.add_mul_left_right (2 * c' ^ 2 * d' ^ 2 + d' ^ 4)\n      have he : c' ^ 4 + 5 * (2 * c' ^ 2 * d' ^ 2 + d' ^ 4) =\n          c' ^ 4 + 10 * c' ^ 2 * d' ^ 2 + 5 * d' ^ 4 := by ring\n      rwa [he] at h\n    have hdQ : IsCoprime d' (c' ^ 4 + 10 * c' ^ 2 * d' ^ 2 + 5 * d' ^ 4) := by\n      have h := (hcd'.symm.pow_right (n := 4)).add_mul_left_right\n        (10 * c' ^ 2 * d' + 5 * d' ^ 3)\n      have he : c' ^ 4 + d' * (10 * c' ^ 2 * d' + 5 * d' ^ 3) =\n          c' ^ 4 + 10 * c' ^ 2 * d' ^ 2 + 5 * d' ^ 4 := by ring\n      rwa [he] at h\n    exact (h2Q.mul_left (h5Q.pow_left (m := 2 * e + 1))).mul_left hdQ\n  obtain ⟨hP1, hP2⟩ := int_pow_pow_of_coprime_of_mul_eq_pow hUV key\n\n  have hd'lt : d' < d := by\n    have h1 : 1 ≤ c' ^ 2 := by rcases lt_or_gt_of_ne hc0' with h | h <;> nlinarith\n    have hQge : 5 * d' ^ 4 + 1 ≤ c' ^ 4 + 10 * c' ^ 2 * d' ^ 2 + 5 * d' ^ 4 := by\n      nlinarith [sq_nonneg (c' * d'), sq_nonneg (c' ^ 2)]\n    have h2 : 25 * d' ^ 5 + 5 * d' ≤ 2 * d ^ 2 := by\n      rw [hbd]\n      nlinarith [hd0', hQge]\n    by_contra hle\n    push Not at hle\n    have hd1 : (1:ℤ) ≤ d' := by omega\n    have h3 : d ^ 2 ≤ d' ^ 2 := pow_le_pow_left₀ (le_of_lt hd0) hle 2\n    have h4 : d' ^ 2 ≤ d' ^ 5 := pow_le_pow_right₀ hd1 (by norm_num)\n    linarith [sq_nonneg d']\n  exact ⟨⟨c', d', 2 * e + 1, hcd', hodd', heven', h5c', h5d', hc0', hd0',\n    hP1, hP2⟩, hd'lt⟩",
+      "project": "Anthropic"
+     },
+     {
+      "name": "desc2_step",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1786-L1879",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1786,
+       1879
+      ],
+      "statement": "theorem desc2_step (D : Desc2) : ∃ D' : Desc2, D'.d < D.d := by\n  obtain ⟨c, d, e, hcd, hcodd, hdodd, h5c, h5d, hd0, hside, hquartic⟩ := D\n  have h5 : Prime (5:ℤ) := by norm_num\n  obtain ⟨j, hj⟩ := id hcodd\n  obtain ⟨l, hl⟩ := id hdodd\n\n  obtain ⟨A, hAval⟩ : ∃ A : ℤ, A = 2*j^2 + 2*j + 10*l^2 + 10*l + 3 := ⟨_, rfl⟩\n  have hA : 2 * A = c ^ 2 + 5 * d ^ 2 := by rw [hAval, hj, hl]; ring\n  have hAodd : Odd A := ⟨j^2 + j + 5*l^2 + 5*l + 1, by rw [hAval]; ring⟩\n  have hBodd : Odd (d ^ 2) := hdodd.pow\n  have hcopAB : IsCoprime A (d ^ 2) := isCoprime_AB hcd hcodd hdodd h5c hA\n  have h5A : ¬(5:ℤ) ∣ A := by\n    intro h5a\n    obtain ⟨t, ht⟩ := h5a\n    have hc2 : (5:ℤ) ∣ c ^ 2 := ⟨2*t - d^2, by linarith [hA]⟩\n    exact h5c (h5.dvd_of_dvd_pow hc2)\n  have h25B : (25:ℤ) ∣ d ^ 2 := by\n    obtain ⟨s, hs⟩ := h5d\n    exact ⟨s ^ 2, by rw [hs]; ring⟩\n  have hB0 : 0 < d ^ 2 := pow_pos hd0 2\n  obtain ⟨w, hwq⟩ := hquartic\n  have h4 : 4 * (A ^ 2 - 5 * (d ^ 2) ^ 2) = 4 * (4 * w ^ 5) := by\n    linear_combination (2*A + c^2 + 5*d^2) * hA + hwq\n  have hw5 : A ^ 2 - 5 * (d ^ 2) ^ 2 = 4 * w ^ 5 := by linarith\n\n  obtain ⟨c', d', h16A, h16B, hcd', hcodd', hdodd', h5c', h5d', hc0', hd0'⟩ :=\n    key_lemma_half hcopAB hAodd hBodd h5A h25B hB0 hw5\n\n  obtain ⟨Q, hQdef⟩ : ∃ Q : ℤ, Q = c' ^ 4 + 10 * c' ^ 2 * d' ^ 2 + 5 * d' ^ 4 :=\n    ⟨_, rfl⟩\n  rw [← hQdef] at h16B\n  have hQ32 : Q % 32 = 16 := by rw [hQdef]; exact quartic_mod_32 hcodd' hdodd'\n  obtain ⟨k, hk⟩ : ∃ k : ℤ, Q = 32 * k + 16 := ⟨Q / 32, by omega⟩\n  obtain ⟨Q₁, hQ₁val⟩ : ∃ q : ℤ, q = 2 * k + 1 := ⟨_, rfl⟩\n  have hQ16 : Q = 16 * Q₁ := by rw [hQ₁val]; omega\n\n  have hd2 : d ^ 2 = 5 * d' * Q₁ :=\n    mul_left_cancel₀ (by norm_num : (16:ℤ) ≠ 0)\n      (by linear_combination h16B + 5 * d' * hQ16)\n\n  obtain ⟨m, hm⟩ := hside\n  have hprod : 5 ^ (2*e+1) * d' * Q₁ = (m ^ 2) ^ 5 := by\n    have h1 : (5 ^ e * d) ^ 2 = (m ^ 2) ^ 5 := by rw [hm]; ring\n    rw [← h1, mul_pow, hd2]; ring\n\n  have hdQ : IsCoprime d' Q₁ := by\n    have h1 : IsCoprime d' (c' ^ 4) := hcd'.symm.pow_right\n    have h2 : IsCoprime d' (16 * Q₁) := by\n      rw [← hQ16, hQdef,\n        show c' ^ 4 + 10 * c' ^ 2 * d' ^ 2 + 5 * d' ^ 4\n            = c' ^ 4 + d' * (10 * c' ^ 2 * d' + 5 * d' ^ 3) by ring]\n      exact h1.add_mul_left_right _\n    exact h2.of_mul_right_right\n  have h5Q : ¬(5:ℤ) ∣ Q₁ := by\n    intro hdvd\n    apply h5c'\n    obtain ⟨t, ht⟩ := hdvd\n    have hQeq : c' ^ 4 + 10 * c' ^ 2 * d' ^ 2 + 5 * d' ^ 4 = 16 * Q₁ := by\n      rw [← hQdef]; exact hQ16\n    have h5c4 : (5:ℤ) ∣ c' ^ 4 :=\n      ⟨16 * t - 2 * c' ^ 2 * d' ^ 2 - d' ^ 4, by linarith [hQeq]⟩\n    exact h5.dvd_of_dvd_pow h5c4\n  have hcop5 : IsCoprime ((5:ℤ) ^ (2*e+1) * d') Q₁ :=\n    ((h5.coprime_iff_not_dvd.mpr h5Q).pow_left).mul_left hdQ\n\n  have hside' : IsFifthPower (5 ^ (2*e+1) * d') :=\n    int_pow_of_coprime_of_mul_eq_pow hcop5 hprod\n  obtain ⟨w', hw'⟩ : IsFifthPower Q₁ :=\n    int_pow_of_coprime_of_mul_eq_pow hcop5.symm (by rw [mul_comm]; exact hprod)\n  refine ⟨⟨c', d', 2*e+1, hcd', hcodd', hdodd', h5c', h5d', hd0', hside',\n    ⟨w', by rw [← hQdef, hQ16, hw']⟩⟩, ?_⟩\n\n  show d' < d\n  by_contra hnot\n  have hle : d ≤ d' := not_lt.mp hnot\n  have hd1 : (1:ℤ) ≤ d := by omega\n  have hd'1 : (1:ℤ) ≤ d' := by omega\n  have hc'1 : (1:ℤ) ≤ c' ^ 2 := by nlinarith [Int.one_le_abs hc0', sq_abs c']\n  have hQlow : 5 * d' ^ 4 + 10 * d' ^ 2 + 1 ≤ Q := by\n    have h4' : (1:ℤ) ≤ c' ^ 4 := by nlinarith [hc'1]\n    have hmid : 10 * d' ^ 2 ≤ 10 * c' ^ 2 * d' ^ 2 := by\n      nlinarith [hc'1, sq_nonneg d']\n    rw [hQdef]\n    linarith [h4', hmid]\n  have hd35 : d ^ 5 ≤ d' ^ 5 := pow_le_pow_left₀ hd0.le hle 5\n  have hd'31 : (1:ℤ) ≤ d' ^ 3 := one_le_pow₀ hd'1\n  have h25 : d ^ 2 ≤ d ^ 5 := by\n    have hd31 : (1:ℤ) ≤ d ^ 3 := one_le_pow₀ hd1\n    nlinarith [hd31, pow_pos hd0 2]\n  have hmul : 5 * d' * (5 * d' ^ 4 + 10 * d' ^ 2 + 1) ≤ 5 * d' * Q :=\n    mul_le_mul_of_nonneg_left hQlow (by linarith)\n  have hbig : 25 * d' ^ 5 + 50 * d' ^ 3 + 5 * d' ≤ 16 * d ^ 2 := by\n    linarith [hmul, h16B]\n  linarith [hbig, hd35, h25, hd'31, hd'1, pow_pos hd0 2]",
+      "project": "Anthropic"
+     }
+    ]
+   },
+   "drop5": {
+    "ti": "Why the second coordinate decreases",
+    "st": "<p>Every admissible pair produces one with a strictly smaller positive second coordinate.</p>",
+    "pf": [
+     {
+      "html": "<p>The <a class=\"r\" href=\"#p=step5\" data-n=\"step5\">second extraction</a> gives <span class=\"nw\"><span class=\"m\">hLd^2=5d'Q(c',d')</span>,</span> where <span class=\"m\">hL</span> is <span class=\"m\">2</span> or <span class=\"nw\"><span class=\"m\">16</span>.</span> All terms of <span class=\"m\">Q(c',d')</span> are nonnegative, so</p><div class=\"dm\">25(d')^5\\le 5d'Q(c',d')=hLd^2\\le16d^2.</div><p>If <span class=\"nw\"><span class=\"m\">d'\\ge d\\ge1</span>,</span> the left side is at least <span class=\"nw\"><span class=\"m\">25d^2</span>,</span> which is impossible. Thus <span class=\"nw\"><span class=\"m\">0&lt;d'&lt;d</span>.</span> A pair with least positive <span class=\"m\">d</span> cannot exist.</p>"
+     }
+    ],
+    "heading": "Proof",
+    "lean": [
+     {
+      "name": "desc1_false",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1543-L1553",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1543,
+       1553
+      ],
+      "statement": "theorem desc1_false : ¬ Nonempty Desc1 := by\n  rintro ⟨D⟩\n  have key : ∀ n : ℕ, ∀ D : Desc1, D.d.toNat ≤ n → False := by\n    intro n\n    induction n with\n    | zero => intro D hD; have := D.hd0; omega\n    | succ n ih =>\n      intro D hD\n      obtain ⟨D', hlt⟩ := desc1_step D\n      exact ih D' (by have := D'.hd0; omega)\n  exact key D.d.toNat D le_rfl",
+      "project": "Anthropic"
+     },
+     {
+      "name": "desc2_false",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1881-L1891",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1881,
+       1891
+      ],
+      "statement": "theorem desc2_false : ¬ Nonempty Desc2 := by\n  rintro ⟨D₀⟩\n  have key : ∀ n : ℕ, ∀ D : Desc2, D.d.toNat = n → False := by\n    intro n\n    induction n using Nat.strong_induction_on with\n    | _ n ih =>\n      intro D hD\n      obtain ⟨D', hlt⟩ := desc2_step D\n      have h1 := D'.hd0\n      exact ih D'.d.toNat (by omega) D' rfl\n  exact key D₀.d.toNat D₀ rfl",
+      "project": "Anthropic"
+     },
+     {
+      "name": "case_two_even",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1555-L1561",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1555,
+       1561
+      ],
+      "statement": "theorem case_two_even {x y z : ℤ} (hz0 : z ≠ 0) (hx : Odd x) (hy : Odd y)\n    (hcop : IsCoprime x y) (h5 : (5:ℤ) ∣ z) :\n    x ^ 5 + y ^ 5 ≠ z ^ 5 := by\n  intro heq\n  obtain ⟨q, r, hc, hpar, h5q, h5r, hr0, hside, hquart⟩ :=\n    shape_extraction hz0 hx hy hcop h5 heq\n  exact desc1_false (first_instance hc hpar h5q h5r hr0 hside hquart)",
+      "project": "Anthropic"
+     },
+     {
+      "name": "case_two_odd",
+      "kind": "imported",
+      "own": true,
+      "gh": "https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_fermatLastTheoremFive.lean#L1893-L1899",
+      "file": "S_fermatLastTheoremFive.lean",
+      "lines": [
+       1893,
+       1899
+      ],
+      "statement": "theorem case_two_odd {x y z : ℤ} (hx0 : x ≠ 0) (_hxodd : Odd x) (hy : Odd y)\n    (hz : Even z) (hcopyz : IsCoprime y z) (h5x : (5:ℤ) ∣ x) :\n    x ^ 5 + y ^ 5 ≠ z ^ 5 := by\n  intro heq\n  obtain ⟨q, r, hcop, hq, hr, h5q, h5r, hside, hquart⟩ :=\n    shape_extraction_odd hx0 hy hz hcopyz h5x heq\n  exact desc2_false (first_instance_odd hcop hq hr h5q h5r hside hquart)",
+      "project": "Anthropic"
+     }
+    ]
    }
   },
   "macros": {
@@ -2706,9 +2893,8 @@ window.FLT_READING = {
      },
      {
       "id": "2",
-      "tex": "The four-full estimate bounds the bases at exponent five. The congruence argument finishes this case.",
+      "tex": "Use the independent descent in $\\mathbb Q(\\sqrt5)$ to exclude the exponent five.",
       "uses": [
-       25,
        2
       ]
      },
@@ -2797,23 +2983,34 @@ window.FLT_READING = {
     ]
    }
   ],
-  "fourfull": [
+  "five": [
    {
-    "name": "FermatGap.Direct.four_full",
-    "summary_tex": "Only the four-full part of the cyclic rational bounds is needed.",
+    "name": "FermatGap.Direct.five",
+    "summary_tex": "Descent proves the assertion for fifth powers without any bound on the bases.",
     "steps": [
      {
       "id": "1",
-      "tex": "Use the one-interval spectral inequality with the local estimate for cyclic covers.",
+      "tex": "The test modulo $25$ locates a multiple of five. Factor according to its parity.",
       "uses": [
-       18
+       24,
+       25
       ]
      },
      {
       "id": "2",
-      "tex": "Apply the resulting rational bound to the three primitive terms. Multiplicity at least four means divisibility by the fourth power of every prime factor.",
+      "tex": "Extract a fifth root in the quadratic ring to obtain $d>0$.",
       "uses": [
-       7
+       26,
+       27,
+       28
+      ]
+     },
+     {
+      "id": "3",
+      "tex": "The second extraction gives $0<d^\\prime<d$, contradicting minimality.",
+      "uses": [
+       29,
+       30
       ]
      }
     ]
