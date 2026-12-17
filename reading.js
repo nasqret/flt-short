@@ -93,7 +93,7 @@ window.FLT_READING = {
      8,
      6
     ],
-    "keywords": "FermatGap.Direct.large_exponents FermatGap.theorem2  For every integer  n\\ge7  there are no positive integers  x,y,z  with   x^n+y^n=z^n .  ",
+    "keywords": "FermatGap.Direct.large_exponents FermatGap.theorem2  For every integer  n\\ge7  there are no positive integers  x,y,z  with   x^n+y^n=z^n .   7 n ≥ 7 large exponents",
     "up": 0,
     "L": 1
    },
@@ -132,7 +132,7 @@ window.FLT_READING = {
      33,
      6
     ],
-    "keywords": "fermatLastTheoremThree FermatLastTheoremForThreeGen  For all positive integers  x,y,z  one has   x^3+y^3\\ne z^3 .  ",
+    "keywords": "fermatLastTheoremThree FermatLastTheoremForThreeGen  For all positive integers  x,y,z  one has   x^3+y^3\\ne z^3 .   3 6 sixth power",
     "up": 0,
     "L": 1
    },
@@ -188,7 +188,7 @@ window.FLT_READING = {
     "fd": 1,
     "p": 1,
     "u": [],
-    "keywords": "FermatGap.SevenFull FermatGap.Direct.Data PrimitiveSum  A positive integer  m  is   k -full  if  p^k\\mid m  for every prime   p\\mid m .  We call a sum  A+B=C   primitive  if  A,B,C  are pairwise coprime positive integers. ",
+    "keywords": "FermatGap.SevenFull FermatGap.Direct.Data PrimitiveSum  A positive integer  m  is   k -full  if  p^k\\mid m  for every prime   p\\mid m .  We call a sum  A+B=C   primitive  if  A,B,C  are pairwise coprime positive integers.  primitive k-full 7-full four-full",
     "up": 8,
     "L": 3
    },
@@ -227,7 +227,7 @@ window.FLT_READING = {
      12,
      10
     ],
-    "keywords": "FermatGap.Direct.logarithmic_bound FermatGap.Direct.charge FermatGap.Direct.height  Let  A+B=C  be primitive with  ABC   7 -full. With  q  as in  (4.2) , one has  q\\log(ABC)&lt;\\log C .  Here   X=\\log(AB) ,   Y=\\log C  and  q=J-k\\delta  with the  constants of §4 . ",
+    "keywords": "FermatGap.Direct.logarithmic_bound FermatGap.Direct.charge FermatGap.Direct.height  Let  A+B=C  be primitive with  ABC   7 -full. With  q  as in  (4.2) , one has  q\\log(ABC)&lt;\\log C .  Here   X=\\log(AB) ,   Y=\\log C  and  q=J-k\\delta  with the  constants of §4 .  spectral height stability coefficient q",
     "up": 8,
     "L": 3
    },
@@ -332,7 +332,7 @@ window.FLT_READING = {
     "n": 3,
     "k": "L",
     "d": "Lemma 4.3",
-    "t": "A uniform bound for all test vectors",
+    "t": "Uniform stability for all test vectors",
     "fd": 2,
     "p": 7,
     "u": [
@@ -356,7 +356,7 @@ window.FLT_READING = {
      20,
      14
     ],
-    "keywords": "FermatGap.Direct.frame FermatGap.Direct.frame_gram FermatGap.Direct.input FermatGap.Direct.adj_value FermatGap.Direct.fee_metric  Use  x=(A,C)  and the  three directions . Let   \\delta=\\tfrac14\\log(4/3) .   Let  D=C^2+1  and   N=C^2+2AB .  For the family of vectors  (A,C),\\quad (B,C),\\quad (1,1),\\quad \\underbrace{(1,0),\\ldots,(1,0)}_{N\\ \\text{copies}},\\quad (0,0),\\quad (0,0),  the conditions of Section  3.3  hold. For every embedding  \\sigma  and every finite place   v ,   M_\\sigma=D\\begin{pmatrix}2&amp;1\\\\1&amp;2\\end{pmatrix}, \\qquad h=\\tfrac12\\log(3D^2),\\qquad S_v=\\delta . ",
+    "keywords": "FermatGap.Direct.frame FermatGap.Direct.frame_gram FermatGap.Direct.input FermatGap.Direct.adj_value FermatGap.Direct.fee_metric  Use  x=(A,C)  and the  three directions . Let   \\delta=\\tfrac14\\log(4/3) .   Let  D=C^2+1  and   N=C^2+2AB .  For the family of vectors  (A,C),\\quad (B,C),\\quad (1,1),\\quad \\underbrace{(1,0),\\ldots,(1,0)}_{N\\ \\text{copies}},\\quad (0,0),\\quad (0,0),  the conditions of Section  3.3  hold. For every embedding  \\sigma  and every finite place   v ,   M_\\sigma=D\\begin{pmatrix}2&amp;1\\\\1&amp;2\\end{pmatrix}, \\qquad h=\\tfrac12\\log(3D^2),\\qquad S_v=\\delta .  inverse quadratic form equal cost matrix",
     "up": 9,
     "L": 4
    },
@@ -547,7 +547,7 @@ window.FLT_READING = {
     "fd": 4,
     "p": 10,
     "u": [],
-    "keywords": "FermatGap.Bounded.Fifth.last_pair  The pair  (7111,24504)  cannot occur among the bases of a solution in fifth powers. ",
+    "keywords": "FermatGap.Bounded.Fifth.last_pair  The pair  (7111,24504)  cannot occur among the bases of a solution in fifth powers.  7111 24504 mod 41",
     "up": 2,
     "L": 2
    },
@@ -648,7 +648,9 @@ window.FLT_READING = {
       "lines": [
        52,
        64
-      ]
+      ],
+      "statement": "def FermatLastTheoremWith (R : Type*) [Semiring R] (n : ℕ) : Prop :=\n  ∀ a b c : R, a ≠ 0 → b ≠ 0 → c ≠ 0 → a ^ n + b ^ n ≠ c ^ n\n\n/-- Statement of Fermat's Last Theorem over the naturals for a given exponent. -/\ndef FermatLastTheoremFor (n : ℕ) : Prop := FermatLastTheoremWith ℕ n\n\n/-- Statement of Fermat's Last Theorem: `a ^ n + b ^ n = c ^ n` has no nontrivial natural solution\nwhen `n ≥ 3`.\n\nThis is now a theorem of Wiles and Taylor--Wiles; see\nhttps://github.com/ImperialCollegeLondon/FLT for an ongoing Lean formalisation of\na proof. -/\ndef FermatLastTheorem : Prop := ∀ n ≥ 3, FermatLastTheoremFor n",
+      "project": "Mathlib"
      },
      {
       "name": "FermatGap.Direct.assemble",
@@ -721,7 +723,9 @@ window.FLT_READING = {
       "lines": [
        751,
        771
-      ]
+      ],
+      "statement": "public theorem fermatLastTheoremThree : FermatLastTheoremFor 3 := by\n  let K := CyclotomicField 3 ℚ\n  let hζ := IsCyclotomicExtension.zeta_spec 3 ℚ K\n  have : NumberField K := IsCyclotomicExtension.numberField {3} ℚ _\n  apply FermatLastTheoremForThree_of_FermatLastTheoremThreeGen hζ\n  intro a b c u hc ha hb hcdvd coprime H\n  let S' : FermatLastTheoremForThreeGen.Solution' hζ :=\n  { a := a\n    b := b\n    c := c\n    u := u\n    ha := ha\n    hb := hb\n    hc := hc\n    coprime := coprime\n    hcdvd := hcdvd\n    H := H }\n  obtain ⟨S, -⟩ := FermatLastTheoremForThreeGen.exists_Solution_of_Solution' S'\n  obtain ⟨Smin, hSmin⟩ := S.exists_minimal\n  obtain ⟨Sfin, hSfin⟩ := Smin.exists_Solution_multiplicity_lt\n  linarith [hSmin Sfin]",
+      "project": "Mathlib"
      },
      {
       "name": "FermatLastTheoremForThreeGen",
@@ -732,7 +736,9 @@ window.FLT_READING = {
       "lines": [
        161,
        178
-      ]
+      ],
+      "statement": "def FermatLastTheoremForThreeGen : Prop :=\n  ∀ a b c : 𝓞 K, ∀ u : (𝓞 K)ˣ, c ≠ 0 → ¬ λ ∣ a → ¬ λ ∣ b → λ ∣ c → IsCoprime a b →\n    a ^ 3 + b ^ 3 ≠ u * c ^ 3\n\n/-- To prove `FermatLastTheoremFor 3`, it is enough to prove `FermatLastTheoremForThreeGen`. -/\nlemma FermatLastTheoremForThree_of_FermatLastTheoremThreeGen\n    [NumberField K] [IsCyclotomicExtension {3} ℚ K] :\n    FermatLastTheoremForThreeGen hζ → FermatLastTheoremFor 3 := by\n  intro H\n  refine fermatLastTheoremThree_of_three_dvd_only_c (fun a b c hc ha hb ⟨x, hx⟩ hcoprime h ↦ ?_)\n  refine H a b c 1 (by simp [hc]) (fun hdvd ↦ ha ?_) (fun hdvd ↦ hb ?_) ?_ ?_ ?_\n  · rwa [← Ideal.norm_dvd_iff (hζ.prime_norm_toInteger_sub_one_of_prime_ne_two' (by decide)),\n      hζ.norm_toInteger_sub_one_of_prime_ne_two' (by decide)] at hdvd\n  · rwa [← Ideal.norm_dvd_iff (hζ.prime_norm_toInteger_sub_one_of_prime_ne_two' (by decide)),\n      hζ.norm_toInteger_sub_one_of_prime_ne_two' (by decide)] at hdvd\n  · exact dvd_trans hζ.toInteger_sub_one_dvd_prime' ⟨x, by simp [hx]⟩\n  · exact IsCoprime.intCast hcoprime\n  · simpa using mod_cast h",
+      "project": "Mathlib"
      }
     ]
    },
@@ -755,7 +761,9 @@ window.FLT_READING = {
       "lines": [
        257,
        261
-      ]
+      ],
+      "statement": "theorem not_fermat_42 {a b c : ℤ} (ha : a ≠ 0) (hb : b ≠ 0) : a ^ 4 + b ^ 4 ≠ c ^ 2 := by\n  intro h\n  obtain ⟨a0, b0, c0, ⟨hf, h2, hp⟩⟩ :=\n    Fermat42.exists_pos_odd_minimal (And.intro ha (And.intro hb h))\n  apply Fermat42.not_minimal hf h2 hp",
+      "project": "Mathlib"
      },
      {
       "name": "fermatLastTheoremFour",
@@ -766,7 +774,9 @@ window.FLT_READING = {
       "lines": [
        267,
        271
-      ]
+      ],
+      "statement": "theorem fermatLastTheoremFour : FermatLastTheoremFor 4 := by\n  rw [fermatLastTheoremFor_iff_int]\n  intro a b c ha hb _ heq\n  apply @not_fermat_42 _ _ (c ^ 2) ha hb\n  rw [heq]; ring",
+      "project": "Mathlib"
      },
      {
       "name": "not_minimal",
@@ -777,7 +787,9 @@ window.FLT_READING = {
       "lines": [
        154,
        253
-      ]
+      ],
+      "statement": "theorem not_minimal {a b c : ℤ} (h : Minimal a b c) (ha2 : a % 2 = 1) (hc : 0 < c) : False := by\n  -- Use the fact that a ^ 2, b ^ 2, c form a pythagorean triple to obtain m and n such that\n  -- a ^ 2 = m ^ 2 - n ^ 2, b ^ 2 = 2 * m * n and c = m ^ 2 + n ^ 2\n  -- first the formula:\n  have ht : PythagoreanTriple (a ^ 2) (b ^ 2) c := by\n    delta PythagoreanTriple\n    linear_combination h.1.2.2\n  -- coprime requirement:\n  have h2 : Int.gcd (a ^ 2) (b ^ 2) = 1 :=\n    Int.isCoprime_iff_gcd_eq_one.mp (coprime_of_minimal h).pow\n  -- in order to reduce the possibilities we get from the classification of pythagorean triples\n  -- it helps if we know the parity of a ^ 2 (and the sign of c):\n  have ha22 : a ^ 2 % 2 = 1 := by\n    rw [sq, Int.mul_emod, ha2]\n    decide\n  obtain ⟨m, n, ht1, ht2, ht3, ht4, ht5, ht6⟩ := ht.coprime_classification' h2 ha22 hc\n  -- Now a, n, m form a pythagorean triple and so we can obtain r and s such that\n  -- a = r ^ 2 - s ^ 2, n = 2 * r * s and m = r ^ 2 + s ^ 2\n  -- formula:\n  have htt : PythagoreanTriple a n m := by\n    delta PythagoreanTriple\n    linear_combination ht1\n  -- a and n are coprime, because a ^ 2 = m ^ 2 - n ^ 2 and m and n are coprime.\n  have h3 : Int.gcd a n = 1 := by\n    apply Int.isCoprime_iff_gcd_eq_one.mp\n    apply @IsCoprime.of_mul_left_left _ _ _ a\n    rw [← sq, ht1, (by ring : m ^ 2 - n ^ 2 = m ^ 2 + -n * n)]\n    exact (Int.isCoprime_iff_gcd_eq_one.mpr ht4).pow_left.add_mul_right_left (-n)\n  -- m is positive because b is non-zero and b ^ 2 = 2 * m * n and we already have 0 ≤ m.\n  have hb20 : b ^ 2 ≠ 0 := pow_ne_zero _ h.1.2.1\n  have h4 : 0 < m := by\n    apply lt_of_le_of_ne ht6\n    rintro rfl\n    lia\n  obtain ⟨r, s, _, htt2, htt3, htt4, htt5, htt6⟩ := htt.coprime_classification' h3 ha2 h4\n  -- Now use the fact that (b / 2) ^ 2 = m * r * s, and m, r and s are pairwise coprime to obtain\n  -- i, j and k such that m = i ^ 2, r = j ^ 2 and s = k ^ 2.\n  -- m and r * s are coprime because m = r ^ 2 + s ^ 2 and r and s are coprime.\n  have hcp : Int.gcd m (r * s) = 1 := by\n    rw [htt3]\n    exact Int.isCoprime_iff_gcd_eq_one.mp\n      (Int.isCoprime_of_sq_sum' (Int.isCoprime_iff_gcd_eq_one.mpr htt4))\n  -- b is even because b ^ 2 = 2 * m * n.\n  have hb2 : 2 ∣ b := by\n    apply @Int.Prime.dvd_pow' _ 2 _ Nat.prime_two\n    rw [ht2, mul_assoc]\n    exact dvd_mul_right 2 (m * n)\n  obtain ⟨b', hb2'⟩ := hb2\n  have hs : b' ^ 2 = m * (r * s) := by\n    apply (mul_right_inj' (by simp : (4 : ℤ) ≠ 0)).mp\n    linear_combination (-b - 2 * b') * hb2' + ht2 + 2 * m * htt2\n  have hrsz : r * s ≠ 0 := by grind\n  have h2b0 : b' ≠ 0 := by grind\n  obtain ⟨i, hi⟩ := Int.sq_of_gcd_eq_one hcp hs.symm\n  -- use m is positive to exclude m = - i ^ 2\n  have hi' : ¬m = -i ^ 2 := by\n    by_contra h1\n    have hit : -i ^ 2 ≤ 0 := neg_nonpos.mpr (sq_nonneg i)\n    rw [← h1] at hit\n    apply absurd h4 (not_lt.mpr hit)\n  replace hi : m = i ^ 2 := Or.resolve_right hi hi'\n  rw [mul_comm] at hs\n  rw [Int.gcd_comm] at hcp\n  -- obtain d such that r * s = d ^ 2\n  obtain ⟨d, hd⟩ := Int.sq_of_gcd_eq_one hcp hs.symm\n  -- (b / 2) ^ 2 and m are positive so r * s is positive\n  have hd' : ¬r * s = -d ^ 2 := by\n    by_contra h1\n    rw [h1] at hs\n    have h2 : b' ^ 2 ≤ 0 := by\n      rw [hs, (by ring : -d ^ 2 * m = -(d ^ 2 * m))]\n      exact neg_nonpos.mpr ((mul_nonneg_iff_of_pos_right h4).mpr (sq_nonneg d))\n    have h2' : 0 ≤ b' ^ 2 := by apply sq_nonneg b'\n    exact absurd (lt_of_le_of_ne h2' (Ne.symm (pow_ne_zero _ h2b0))) (not_lt.mpr h2)\n  replace hd : r * s = d ^ 2 := Or.resolve_right hd hd'\n  -- r = +/- j ^ 2\n  obtain ⟨j, hj⟩ := Int.sq_of_gcd_eq_one htt4 hd\n  have hj0 : j ≠ 0 := by grind\n  rw [mul_comm] at hd\n  rw [Int.gcd_comm] at htt4\n  -- s = +/- k ^ 2\n  obtain ⟨k, hk⟩ := Int.sq_of_gcd_eq_one htt4 hd\n  have hk0 : k ≠ 0 := by grind\n  have hj2 : r ^ 2 = j ^ 4 := by grind\n  have hk2 : s ^ 2 = k ^ 4 := by grind\n  -- from m = r ^ 2 + s ^ 2 we now get a new solution to a ^ 4 + b ^ 4 = c ^ 2:\n  have hh : i ^ 2 = j ^ 4 + k ^ 4 := by grind\n  have hn : n ≠ 0 := by grind\n  -- and it has a smaller c: from c = m ^ 2 + n ^ 2 we see that m is smaller than c, and i ^ 2 = m.\n  have hic : Int.natAbs i < Int.natAbs c := by\n    apply Int.ofNat_lt.mp\n    rw [← Int.eq_natAbs_of_nonneg (le_of_lt hc)]\n    apply lt_of_le_of_lt (Int.natAbs_le_self_sq i)\n    rw [← hi, ht3]\n    apply lt_of_le_of_lt (Int.le_self_sq m)\n    exact lt_add_of_pos_right (m ^ 2) (sq_pos_of_ne_zero hn)\n  have hic' : Int.natAbs c ≤ Int.natAbs i := by\n    apply h.2 j k i\n    exact ⟨hj0, hk0, hh.symm⟩\n  apply absurd (not_le_of_gt hic) (not_not.mpr hic')",
+      "project": "Mathlib"
      }
     ]
    },
@@ -869,7 +881,9 @@ window.FLT_READING = {
       "lines": [
        16,
        26
-      ]
+      ],
+      "statement": "structure PrimitiveSum (a b c : ℕ) : Prop where\n  a_pos : 0 < a\n  b_pos : 0 < b\n  c_pos : 0 < c\n  ab : a.Coprime b\n  bc : b.Coprime c\n  ac : a.Coprime c\n  eqn : a = b+c ∨ b = a+c ∨ c = a+b\n\ndef Full (k n : ℕ) : Prop :=\n  ∀ p : ℕ, p.Prime → p ∣ n → k ≤ n.factorization p",
+      "project": "OpenAI"
      }
     ]
    },
@@ -931,7 +945,7 @@ window.FLT_READING = {
    },
    "size": {
     "ti": "Constants for the interval <span class=\"m\">[1,2)</span>",
-    "st": "<p>For the rest of this section suppose that <span class=\"m\">A+B=C</span> is primitive and <span class=\"m\">ABC</span> is <span class=\"m\">7</span>-full. Every prime divides at most one of <span class=\"nw\"><span class=\"m\">A,B,C</span>.</span> In particular, each is <span class=\"m\">7</span>-full. Since <span class=\"m\">C\\ge2</span> has a prime divisor,</p><div class=\"dm\">C\\ge2^7=128,\\qquad \\log C&gt;4 .</div><p>Write <span class=\"m\">X=\\log(AB)</span> and <span class=\"nw\"><span class=\"m\">Y=\\log C</span>.</span> We use the interval <span class=\"nw\"><span class=\"m\">[1,2)</span>,</span> for which <span class=\"m\">W=1/2</span> and <span class=\"nw\"><span class=\"m\">R=2</span>.</span> Put <span class=\"nw\"><span class=\"m\">k=27/40</span>,</span> <span class=\"m\">r=6/7</span> and <span class=\"nw\"><span class=\"m\">\\delta=\\tfrac14\\log(4/3)</span>.</span> Define</p><div class=\"dm\">J=\\int_1^2\\min\\{ku,r,2-ku\\}\\,\\frac{\\dd u}{u^2},\\quad q=J-k\\delta .</div><p>The number <span class=\"m\">r</span> comes from Lemma <a class=\"r\" href=\"#p=jetloss\" data-n=\"jetloss\">3.2</a>. The integral measures the gain per unit of prime multiplicity in logarithmic units. The constant <span class=\"m\">\\delta</span> will be the common value of <span class=\"nw\"><span class=\"m\">S_v</span>.</span></p>",
+    "st": "<p>Suppose that <span class=\"m\">A+B=C</span> is primitive and <span class=\"m\">ABC</span> is <span class=\"m\">7</span>-full. Every prime divides at most one of <span class=\"nw\"><span class=\"m\">A,B,C</span>.</span> In particular, each is <span class=\"m\">7</span>-full. Since <span class=\"m\">C\\ge2</span> has a prime divisor,</p><div class=\"dm\">C\\ge2^7=128,\\qquad \\log C&gt;4 .</div><p>Write <span class=\"m\">X=\\log(AB)</span> and <span class=\"nw\"><span class=\"m\">Y=\\log C</span>.</span> We use the interval <span class=\"nw\"><span class=\"m\">[1,2)</span>,</span> for which <span class=\"m\">W=1/2</span> and <span class=\"nw\"><span class=\"m\">R=2</span>.</span> Put <span class=\"nw\"><span class=\"m\">k=27/40</span>,</span> <span class=\"m\">r=6/7</span> and <span class=\"nw\"><span class=\"m\">\\delta=\\tfrac14\\log(4/3)</span>.</span> Define</p><div class=\"dm\">J=\\int_1^2\\min\\{ku,r,2-ku\\}\\,\\frac{\\dd u}{u^2},\\quad q=J-k\\delta .</div><p>The number <span class=\"m\">r</span> comes from Lemma <a class=\"r\" href=\"#p=jetloss\" data-n=\"jetloss\">3.2</a>. The integral measures the gain per unit of prime multiplicity in logarithmic units. The constant <span class=\"m\">\\delta</span> will be the common value of <span class=\"nw\"><span class=\"m\">S_v</span>.</span></p>",
     "pf": [
      {
       "html": "<p>The slope attached to a prime of multiplicity <span class=\"m\">m</span> loses at most one power under a jet. For <span class=\"m\">m\\ge7</span> this leaves <span class=\"nw\"><span class=\"m\">m-1\\ge6m/7</span>.</span> That is the origin of <span class=\"nw\"><span class=\"m\">r</span>.</span> The choice of <span class=\"m\">k</span> leaves a small positive margin above <span class=\"nw\"><span class=\"m\">7/20</span>.</span></p>"
@@ -1102,7 +1116,7 @@ window.FLT_READING = {
     ]
    },
    "stable": {
-    "ti": "A uniform bound for all test vectors",
+    "ti": "Uniform stability for all test vectors",
     "st": "<p>Assume the <a class=\"r\" href=\"#p=size\" data-n=\"size\">hypotheses of §4</a> and <span class=\"nw\"><span class=\"m\">2X\\ge3Y</span>.</span> The <a class=\"r\" href=\"#p=vectors\" data-n=\"vectors\">local data</a> are stable for <span class=\"nw\"><span class=\"m\">[1,2)</span>.</span></p>",
     "pf": [
      {
@@ -1133,7 +1147,7 @@ window.FLT_READING = {
     "st": "<p>Use <span class=\"m\">x=(A,C)</span> and the <a class=\"r\" href=\"#p=vectors\" data-n=\"vectors\">three directions</a>. Let <span class=\"nw\"><span class=\"m\">\\delta=\\tfrac14\\log(4/3)</span>.</span></p><p>Let <span class=\"m\">D=C^2+1</span> and <span class=\"nw\"><span class=\"m\">N=C^2+2AB</span>.</span> For the family of vectors</p><div class=\"dm\">(A,C),\\quad (B,C),\\quad (1,1),\\quad \\underbrace{(1,0),\\ldots,(1,0)}_{N\\ \\text{copies}},\\quad (0,0),\\quad (0,0),</div><p>the conditions of Section <a class=\"r\" href=\"#p=metric\" data-n=\"metric\">3.3</a> hold. For every embedding <span class=\"m\">\\sigma</span> and every finite place <span class=\"nw\"><span class=\"m\">v</span>,</span></p><div class=\"dm\">M_\\sigma=D\\begin{pmatrix}2&amp;1\\\\1&amp;2\\end{pmatrix}, \\qquad h=\\tfrac12\\log(3D^2),\\qquad S_v=\\delta .</div>",
     "pf": [
      {
-      "html": "<p>It remains to arrange for <span class=\"m\">S_v</span> to be independent of the direction <span class=\"nw\"><span class=\"m\">\\alpha_v</span>.</span> We seek a single real matrix <span class=\"m\">M</span> common to all embeddings. Write its inverse quadratic form as <span class=\"nw\"><span class=\"m\">as^2+2bst+ct^2</span>.</span> Equality of its values at <span class=\"m\">(1,0)</span> and <span class=\"m\">(0,1)</span> forces <span class=\"nw\"><span class=\"m\">a=c</span>.</span> Equality at <span class=\"m\">(1,1)</span> then gives <span class=\"nw\"><span class=\"m\">2b=-a</span>.</span> Within this class, <span class=\"m\">M</span> is determined up to a positive scalar. The next step is to realize it by integral vectors among which <span class=\"m\">x</span> occurs.</p><p>Every automorphism fixes <span class=\"nw\"><span class=\"m\">x=(A,C)</span>,</span> so the first vector suffices for all conjugates. All embeddings give the same real matrix. Including the identity term gives</p><div class=\"dm\">M_\\sigma= \\begin{pmatrix} A^2+B^2+N+2 &amp; C(A+B)+1\\\\ C(A+B)+1 &amp; 2C^2+2 \\end{pmatrix}.</div><p>Since <span class=\"nw\"><span class=\"m\">A+B=C</span>,</span> the stated formula follows. Its determinant is <span class=\"m\">3D^2</span> and its inverse is</p><div class=\"dm\">\\frac1{3D}\\begin{pmatrix}2&amp;-1\\\\-1&amp;2\\end{pmatrix}.</div><p>For each of our three vectors <span class=\"m\">\\alpha_v</span> the inverse form therefore takes the value <span class=\"nw\"><span class=\"m\">2/(3D)</span>.</span> Hence</p><div class=\"dm\">S_v=\\tfrac14\\log(3D^2)+\\tfrac12\\log\\frac{2}{3D} =\\tfrac14\\log\\frac43 .</div>"
+      "html": "<p>We want <span class=\"m\">S_v</span> to be independent of the direction <span class=\"nw\"><span class=\"m\">\\alpha_v</span>.</span> We seek a single real matrix <span class=\"m\">M</span> common to all embeddings. Write its inverse quadratic form as <span class=\"nw\"><span class=\"m\">as^2+2bst+ct^2</span>.</span> Equality of its values at <span class=\"m\">(1,0)</span> and <span class=\"m\">(0,1)</span> forces <span class=\"nw\"><span class=\"m\">a=c</span>.</span> Equality at <span class=\"m\">(1,1)</span> then gives <span class=\"nw\"><span class=\"m\">2b=-a</span>.</span> Within this class, <span class=\"m\">M</span> is determined up to a positive scalar. The next step is to realize it by integral vectors among which <span class=\"m\">x</span> occurs.</p><p>Every automorphism fixes <span class=\"nw\"><span class=\"m\">x=(A,C)</span>,</span> so the first vector suffices for all conjugates. All embeddings give the same real matrix. Including the identity term gives</p><div class=\"dm\">M_\\sigma= \\begin{pmatrix} A^2+B^2+N+2 &amp; C(A+B)+1\\\\ C(A+B)+1 &amp; 2C^2+2 \\end{pmatrix}.</div><p>Since <span class=\"nw\"><span class=\"m\">A+B=C</span>,</span> the stated formula follows. Its determinant is <span class=\"m\">3D^2</span> and its inverse is</p><div class=\"dm\">\\frac1{3D}\\begin{pmatrix}2&amp;-1\\\\-1&amp;2\\end{pmatrix}.</div><p>For each of our three vectors <span class=\"m\">\\alpha_v</span> the inverse form therefore takes the value <span class=\"nw\"><span class=\"m\">2/(3D)</span>.</span> Hence</p><div class=\"dm\">S_v=\\tfrac14\\log(3D^2)+\\tfrac12\\log\\frac{2}{3D} =\\tfrac14\\log\\frac43 .</div>"
      }
     ],
     "heading": "Proof",
@@ -1184,7 +1198,9 @@ window.FLT_READING = {
       "lines": [
        121,
        124
-      ]
+      ],
+      "statement": "def Bound : Prop :=\n  ∑ᶠ v, v.place.weight *\n    ((s.flag v).psi s.band + 2 * s.band.width * s.δ v - (s.flag v).w * s.S v) ≤\n  s.band.width * (s.j + 2 * s.band.len + 4 * theta s.band)",
+      "project": "OpenAI"
      },
      {
       "name": "SpectralInequality",
@@ -1195,7 +1211,9 @@ window.FLT_READING = {
       "lines": [
        129,
        131
-      ]
+      ],
+      "statement": "def SpectralInequality : Prop :=\n  ∀ {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] [IsTotallyComplex K]\n    (s : Input K), s.Bound",
+      "project": "OpenAI"
      },
      {
       "name": "inequality",
@@ -1206,7 +1224,9 @@ window.FLT_READING = {
       "lines": [
        21,
        31
-      ]
+      ],
+      "statement": "public theorem inequality : SpectralInequality := by\n  intro K _ _ _ _ s\n  have := Cone.costs\n  have := bose\n  have := univBose\n  have := profiles\n  have := Degree.penaltyTheory\n  obtain ⟨P⟩ := WindowPrice.from_inputs Gauss.existence WindowPrice.sensorFormula K\n  have := Jets.jets K\n  have h := SpectralBound.source P s (NeutralSubstitution.rule PrimeEstimate.result P s)\n  exact SpectralBound.bound PrimeEstimate.result h (Calibration.calibrate s P)",
+      "project": "OpenAI"
      }
     ]
    },
@@ -1225,7 +1245,9 @@ window.FLT_READING = {
       "lines": [
        48,
        48
-      ]
+      ],
+      "statement": "def len : ℝ := Real.log (I.hi / I.lo)",
+      "project": "OpenAI"
      },
      {
       "name": "width",
@@ -1236,7 +1258,9 @@ window.FLT_READING = {
       "lines": [
        59,
        59
-      ]
+      ],
+      "statement": "def width : ℝ := 1 / I.lo - 1 / I.hi",
+      "project": "OpenAI"
      },
      {
       "name": "theta",
@@ -1247,7 +1271,9 @@ window.FLT_READING = {
       "lines": [
        81,
        84
-      ]
+      ],
+      "statement": "def theta (band : Band) : ℝ :=\n  let q := band.hi / band.lo\n  (1 - eulerMascheroniConstant + q / (q - 1) * log q - log (q - 1)) / 2 -\n    log (2 * π * exp 1) / 2",
+      "project": "OpenAI"
      }
     ]
    },
@@ -1266,7 +1292,9 @@ window.FLT_READING = {
       "lines": [
        88,
        100
-      ]
+      ],
+      "statement": "structure Input (K : Type) [Field K] [NumberField K] where\n  band : Band\n  x : Fin 2 → 𝓞 K\n  x_ne_zero : x ≠ 0\n  flag : FinPlace K → Flag\n  fits : ∀ v, (flag v).Fits v (fun i ↦ x i)\n  stable : Stable band flag\n  finite : {v | ¬ (flag v).Null}.Finite\n  m : ℕ\n  L : Matrix (Fin m ⊕ Fin 2) (Fin 2) (𝓞 K)\n  slot : Gal(K/ℚ) → Fin m ⊕ Fin 2\n  slot_eq : ∀ τ i, L (slot τ) i = τ (x i : K)\n  Ldummy : ∀ i j, L (.inr i) j = 0",
+      "project": "OpenAI"
      },
      {
       "name": "Xi",
@@ -1277,7 +1305,9 @@ window.FLT_READING = {
       "lines": [
        108,
        110
-      ]
+      ],
+      "statement": "def Xi (σ : K →+* ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  let T := s.L.map fun x ↦ σ x\n  1 + Tᴴ * T",
+      "project": "OpenAI"
      },
      {
       "name": "psi",
@@ -1288,7 +1318,9 @@ window.FLT_READING = {
       "lines": [
        59,
        61
-      ]
+      ],
+      "statement": "def psi (band : Band) : ℝ :=\n  ∫ u in band, min F.w (min (2 * F.c / u - F.w) (F.d / u))\n    ∂(volume.map exp)",
+      "project": "OpenAI"
      },
      {
       "name": "fee",
@@ -1299,7 +1331,9 @@ window.FLT_READING = {
       "lines": [
        64,
        66
-      ]
+      ],
+      "statement": "def fee (M : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  let a : Fin 2 → ℂ := fun i ↦ F.α i\n  log ‖M.det‖ / 4 + log ‖(a ᵥ* M⁻¹) ⬝ᵥ a‖ / 2",
+      "project": "OpenAI"
      }
     ]
    },
@@ -1318,7 +1352,9 @@ window.FLT_READING = {
       "lines": [
        23,
        31
-      ]
+      ],
+      "statement": "structure Flag where\n  mat : Matrix (Fin 2) (Fin 2) ℤ\n  det : mat.det = 1\n  w : ℝ\n  c : ℝ\n  d : ℝ\n  w_nonneg : 0 ≤ w\n  c_nonneg : 0 ≤ c\n  d_le : d ≤ c",
+      "project": "OpenAI"
      },
      {
       "name": "Fits",
@@ -1329,7 +1365,9 @@ window.FLT_READING = {
       "lines": [
        53,
        55
-      ]
+      ],
+      "statement": "def Fits (v : FinPlace K) (z : Fin 2 → K) : Prop :=\n  F.pivot z ≠ 0 ∧ JBound (v.embedding (F.slope z))\n    (F.c / log v.resPrime.val) (F.d / log v.resPrime.val)",
+      "project": "OpenAI"
      },
      {
       "name": "Stable",
@@ -1340,7 +1378,9 @@ window.FLT_READING = {
       "lines": [
        72,
        75
-      ]
+      ],
+      "statement": "def Stable (band : Band) (flag : FinPlace K → Flag) : Prop :=\n  ∃ ρ > band.width, ∀ z : Fin 2 → K, z ≠ 0 →\n    ρ ≤ ∑ᶠ v, v.place.weight *\n        (if (flag v).cross z = 0 then -(flag v).w/2 else (flag v).w/2)",
+      "project": "OpenAI"
      }
     ]
    },
@@ -1363,7 +1403,9 @@ window.FLT_READING = {
       "lines": [
        15,
        18
-      ]
+      ],
+      "statement": "structure Jet where\n  D : PadicAlgCl p → ℂ_[p]\n  add (x y : PadicAlgCl p) : ‖D (x + y) - D x - D y‖ ≤ max ‖x‖ ‖y‖\n  mul (x y : PadicAlgCl p) : ‖D (x * y) - x * D y - y * D x‖ ≤ ‖x‖ * ‖y‖",
+      "project": "OpenAI"
      },
      {
       "name": "JBound",
@@ -1374,7 +1416,9 @@ window.FLT_READING = {
       "lines": [
        29,
        31
-      ]
+      ],
+      "statement": "structure JBound (x : PadicAlgCl p) (c d : ℝ) : Prop where\n  val : VBound p x c\n  der (j : Jet p) : VBound p (j.D x) d",
+      "project": "OpenAI"
      }
     ]
    },
@@ -1397,7 +1441,9 @@ window.FLT_READING = {
       "lines": [
        29,
        38
-      ]
+      ],
+      "statement": "theorem JExact.natCast {n : ℕ} (hn : n ≠ 0) :\n    JExact (n : PadicAlgCl p) (padicValNat p n) (padicValNat p n - 1 : ℝ) := by\n  refine ⟨VExact.natCast hn, ?_⟩\n  generalize hm : padicValNat p n = m\n  obtain ⟨k,hk⟩ : p^m ∣ n := hm ▸ pow_padicValNat_dvd\n  rw [hk, Nat.cast_mul, Nat.cast_pow]\n  have h := (self (p:=p)).pow_loss m\n  have h' := h.bound.mul_loss ((JBound.natCast k).mono le_rfl (by norm_num))\n  rw [mul_one, add_zero] at h'\n  exact h'.der",
+      "project": "OpenAI"
      },
      {
       "name": "JBound.div_loss",
@@ -1408,7 +1454,9 @@ window.FLT_READING = {
       "lines": [
        231,
        233
-      ]
+      ],
+      "statement": "theorem JBound.div_loss (hx : JBound x a (a-d)) (hy : JExact y b (b-d)) :\n    JBound (x/y) (a-b) (a-b-d) :=\n  (hx.div hy).mono le_rfl (le_min (by linarith) (by linarith))",
+      "project": "OpenAI"
      },
      {
       "name": "FermatGap.Direct.two_layers",
@@ -1422,7 +1470,7 @@ window.FLT_READING = {
     "st": "<p>In any primitive solution <span class=\"m\">x^5+y^5=z^5</span> one has <span class=\"nw\"><span class=\"m\">x,y&lt;z\\le28526</span>.</span></p>",
     "pf": [
      {
-      "html": "<p>Each fifth power is four-full. Apply <a class=\"r\" href=\"#p=fourfull\" data-n=\"fourfull\">Theorem 5.1</a> to the three fifth powers.</p><p>The bound is on the three terms of the sum. To see the size of the resulting search, take a primitive solution <span class=\"nw\"><span class=\"m\">x^5+y^5=z^5</span>.</span> Then <span class=\"m\">z^5&lt;2^{74}</span> and</p><div class=\"dm\">x,y&lt;z\\le28526,\\qquad 28526^5&lt;2^{74}&lt;28527^5 .</div>"
+      "html": "<p>Each fifth power is four-full. By <a class=\"r\" href=\"#p=fourfull\" data-n=\"fourfull\">Theorem 5.1</a> we have <span class=\"nw\"><span class=\"m\">z^5&lt;2^{74}</span>.</span> Now <span class=\"nw\"><span class=\"m\">28526^5&lt;2^{74}&lt;28527^5</span>,</span> which proves the bound.</p>"
      }
     ],
     "heading": "Proof",
@@ -1464,7 +1512,9 @@ window.FLT_READING = {
       "lines": [
        14,
        17
-      ]
+      ],
+      "statement": "structure RationalBounds : Prop where\n  c4_lt {T U V : ℕ} :\n    PrimitiveSum T U V → Full 4 T → Full 4 U → Full 4 V →\n    max T (max U V) < 2^74",
+      "project": "OpenAI"
      },
      {
       "name": "rationalBounds",
@@ -1475,7 +1525,9 @@ window.FLT_READING = {
       "lines": [
        179,
        189
-      ]
+      ],
+      "statement": "public theorem rationalBounds (global : Global Shape.Local) : RationalBounds where\n  c4_lt h fT fU fV := by\n    rcases h.eqn with e|e|e\n    · have := Fiber.c4 global h fT fU fV e\n      omega\n    · have := Fiber.c4 global h.bac fU fT fV e\n      omega\n    · have := Fiber.c4 global h.cab fV fT fU e\n      omega\n  c6 := Fiber.c6 global\n  c3_lt := Fiber.c3 global",
+      "project": "OpenAI"
      },
      {
       "name": "global_of_spectral",
@@ -1486,7 +1538,9 @@ window.FLT_READING = {
       "lines": [
        35,
        65
-      ]
+      ],
+      "statement": "public theorem global_of_spectral (hsi : SpectralInequality) (hlb : LocalBridge) :\n    Global Shape.Local := by\n  intro s w R ι _ _ a b q A g cap hw hs hr hab hq hg hc hA hl hcap\n  choose z hz using fun i ↦ IsAlgClosed.exists_pow_nat_eq (a i / b i) s.n_pos\n  obtain ⟨K, _, _, _, f, hf⟩ := exists_field\n    ((((Set.finite_range a).union (Set.finite_range b)).union (Set.finite_range z)).insert w)\n  obtain ⟨w', rfl⟩ := hf (Set.mem_insert _ _)\n  choose a' ha using fun i ↦ hf (show a i ∈ _ from .inr (.inl (.inl ⟨i, rfl⟩)))\n  choose b' hb using fun i ↦ hf (show b i ∈ _ from .inr (.inl (.inr ⟨i, rfl⟩)))\n  choose z' he using fun i ↦ hf (show z i ∈ _ from .inr (.inr ⟨i, rfl⟩))\n  have hw' : s.Root w' := f.injective (by simpa [Shape.Root] using hw)\n  have := totally_complex hw'\n  have hz' (i) : z' i ^ s.n = a' i / b' i :=\n    f.injective (by rw [map_pow, he, hz, map_div₀, ha, hb])\n  have hm (i) : f (a' i / b' i) ∈ R := by rw [map_div₀, ha, hb]; exact hab i\n  obtain ⟨L, hL, hf'⟩ := cyclic_framed s f R w' hw' hs hr\n  have hframe (i) := hf' (z' i) (by rw [hz']; exact hm i)\n  refine (field_bound hsi hlb hq a' b' z' hw' hz' ?_ hframe hg hc ?_ ?_ hcap).trans ?_\n  · intro i\n    obtain ⟨h₀, h₁, h₂⟩ := hr _ (hm i)\n    exact ⟨fun h ↦ h₀ (by rw [h, map_zero]), fun h ↦ h₁ (by rw [h, map_one]),\n      fun h ↦ h₂ (by rw [h, map_neg, map_one])⟩\n  · intro i σ\n    obtain ⟨τ, rfl⟩ := Emb.exists_comp_eq f σ\n    simpa only [RingHom.comp_apply, ha, hb] using hA i τ\n  · intro p σ\n    obtain ⟨τ, rfl⟩ := Emb.exists_comp_eq f σ\n    simpa only [RingHom.comp_apply, ha, hb] using hl p τ\n  · obtain ⟨i⟩ : Nonempty ι := inferInstance\n    have hp := (hframe i).1\n    gcongr",
+      "project": "OpenAI"
      },
      {
       "name": "localBridge",
@@ -1497,7 +1551,9 @@ window.FLT_READING = {
       "lines": [
        88,
        104
-      ]
+      ],
+      "statement": "theorem localBridge : LocalBridge := by\n  intro s p q hq w z t g hw he _ h₁ h₂ h\n  subst t\n  change s.Witness hq w z g\n  have hn (b : Bool) : z ^ s.n ≠ ε b := by cases b <;> assumption\n  cases h with\n  | inactive hz _ hg => exact witness_inactive hq hw h₁ hz hg\n  | active b c d hz ht hc hd hd₀ hdc hg =>\n    obtain ⟨hcorr, hcl, F, hσ, hp, hne, hs⟩ := active_slope hw hz ht (hn b)\n    rw [← hσ] at hg\n    exact Witness.mark hq hcorr (s.vf_le p.val b) F hp hne\n      (hσ.ge.trans' (s.weightLog_nonneg b)) hd₀ hdc (hs.mono hc hd) hg b hcl\n  | light b hz ht hg =>\n    obtain ⟨hcorr, _, F, _, hp, _, hs⟩ := active_slope hw hz ht (hn b)\n    rw [← sub_le_iff_le_add', le_min_iff] at hg\n    exact Witness.zero hq hcorr (s.vf_le p.val b) F hp hg.1\n      (hs.mono (s.depth_pos p.val b ht).le hg.2)",
+      "project": "OpenAI"
      },
      {
       "name": "c4",
@@ -1508,7 +1564,9 @@ window.FLT_READING = {
       "lines": [
        127,
        147
-      ]
+      ],
+      "statement": "private lemma c4 (global : Global Shape.Local)\n    (h : PrimitiveSum T U V) (fT : Full 4 T) (fU : Full 4 U) (fV : Full 4 V)\n    (eq : T = U + V) :\n    T < 2^74 := by\n  by_contra! ge\n  have low : 74 * log 2 ≤ log T := by exact_mod_cast bitlog ge\n  have g : four.Valid (4 : ℕ) 0.54638 := by exact_mod_cast valid_four\n  have tp := h.a_pos\n  have up := h.b_pos\n  have big : 9 ≤ (log 2 + log T)/2 := by linarith only [low,log_two_gt_d9]\n  have top : log ((U : ℝ) ^ (2/four.d) + (V : ℝ) ^ (2/four.d))\n      ≤ (log 2 + log T)/2 := by\n    rw [show 2/four.d = 1/2 by norm_num [d_four], ← sqrt_eq_rpow,\n      ← sqrt_eq_rpow, ← log_mul (by norm_num) (by positivity),\n      ← log_sqrt (by positivity), eq, Nat.cast_add]\n    refine log_le_log (by positivity) (le_sqrt_of_sq_le ?_)\n    linarith only [sq_nonneg (√(U:ℝ) - √(V:ℝ)),\n      sq_sqrt (Nat.cast_nonneg U), sq_sqrt (Nat.cast_nonneg V)]\n  have b := on_PrimSum global h fT fU fV g le_rfl\n    (by norm_num [d_four]) (by norm_num [d_four]) big top\n  linarith only [b, expense_four, low, log_two_gt_d9]",
+      "project": "OpenAI"
      },
      {
       "name": "on_PrimSum",
@@ -1519,7 +1577,9 @@ window.FLT_READING = {
       "lines": [
        67,
        99
-      ]
+      ],
+      "statement": "private lemma on_PrimSum (global : Global Shape.Local)\n    (h : PrimitiveSum T U V) (fT : Full m T) (fU : Full u U) (fV : Full v V)\n    (good : F.Valid m j) (nn : 0 ≤ r)\n    (rateU : 1 ≤ r*u + u / F.d) (rateV : F.d ≤ v)\n    {A : ℝ} (big : 9 ≤ A)\n    (top : log ((U : ℝ) ^ (2 / F.d) + (V : ℝ) ^ (2 / F.d)) ≤ A) :\n    j * log T - r * log U ≤ A + F.expense 1 := by\n  have m3 : 3 ≤ m := by exact_mod_cast good.min_three\n  obtain ⟨X,Y,absX,absY,diff,opp⟩ := signed h fT (by omega)\n  have fam : F.Family (fun _ : Unit => (X : Qbar)) (fun _ => (Y : Qbar)) := by\n    have x : (X : Qbar) ≠ 0 := by exact_mod_cast show X ≠ 0 from by have := h.b_pos; omega\n    have y : (Y : Qbar) ≠ 0 := by exact_mod_cast show Y ≠ 0 from by have := h.c_pos; omega\n    have xy : (X : Qbar) ≠ Y := by exact_mod_cast show X ≠ Y from by have := h.a_pos; omega\n    exact ⟨fun _ => x, fun _ => y, fun _ => xy, fun _ _ => by exact_mod_cast opp, by simp⟩\n  rw [← Fintype.card_unit]\n  refine bound global good fam\n    (((HasPrimeSum.factorization T).const_mul j).sub\n      ((HasPrimeSum.factorization U).const_mul r)) big ?_ ?_\n  · intro σ i\n    have norm (z : ℤ) : ‖σ z‖ = z.natAbs := by simp\n    rw [arch, norm, norm, absX, absY]\n    exact top\n  · intro p σ\n    rw [map_intCast, map_intCast]\n    have inp : F.Input m j (X : PadicAlgCl p.val) Y (j * ν p T - r * ν p U) := by\n      have tax := mul_nonneg nn (ν_nonneg p U)\n      refine .mk (pays_int p h.b_pos absX fU nn rateU) ?_ (ν_min p h) ?_\n        (ν_order p fT) tax le_rfl\n      · exact (pays_int p h.c_pos absY fV (le_refl 0)\n          (by simpa using (one_le_div F.d_pos).mpr rateV)).mono (by simpa using tax)\n      · rw [← Int.cast_sub, diff, Int.cast_natCast, ν, Nat.factorization_def _ p.property]\n        exact .natCast h.a_pos.ne'\n    exact ⟨fun _ => _, fun _ => inp, by simp [ν]⟩",
+      "project": "OpenAI"
      },
      {
       "name": "expense_four",
@@ -1530,7 +1590,9 @@ window.FLT_READING = {
       "lines": [
        20,
        22
-      ]
+      ],
+      "statement": "lemma expense_four : four.expense 1 ≤ 2.020 := by\n  simp [expense, s, delta, e, d, k, n, budget, q, totalLoss]\n  beal_num",
+      "project": "OpenAI"
      },
      {
       "name": "valid_four",
@@ -1541,7 +1603,9 @@ window.FLT_READING = {
       "lines": [
        28,
        29
-      ]
+      ],
+      "statement": "lemma valid_four : four.Valid 4 0.54638 := by\n  constructor <;> simp [unitGain, q, minM, s, score, weightLog, same, cap] <;> beal_num",
+      "project": "OpenAI"
      }
     ]
    },
@@ -1674,7 +1738,9 @@ window.FLT_READING = {
       "lines": [
        279,
        290
-      ]
+      ],
+      "statement": "lemma lambda_sq_dvd_c : λ ^ 2 ∣ S'.c := by\n  have hm := S'.multiplicity_lambda_c_finite\n  have := lambda_pow_four_dvd_c_cube S'\n  rw [pow_dvd_iff_le_emultiplicity, emultiplicity_pow hζ.zeta_sub_one_prime',\n    hm.emultiplicity_eq_multiplicity] at this\n  norm_cast at this\n  exact (FiniteMultiplicity.pow_dvd_iff_le_multiplicity hm).mpr (by lia)\n\n/-- Given `S' : Solution'`, we have that `2 ≤ S'.multiplicity`. -/\nlemma Solution'.two_le_multiplicity : 2 ≤ S'.multiplicity := by\n  simpa [Solution'.multiplicity] using\n    S'.multiplicity_lambda_c_finite.le_multiplicity_of_pow_dvd (lambda_sq_dvd_c S')",
+      "project": "Mathlib"
      },
      {
       "name": "exists_Solution_of_Solution'",
@@ -1685,7 +1751,9 @@ window.FLT_READING = {
       "lines": [
        360,
        373
-      ]
+      ],
+      "statement": "lemma exists_Solution_of_Solution' : ∃ (S₁ : Solution hζ), S₁.multiplicity = S'.multiplicity := by\n  obtain ⟨a, b, H, coprime, ha, hb, hab⟩ := ex_cube_add_cube_eq_and_isCoprime_and_not_dvd_and_dvd S'\n  exact ⟨\n  { a := a\n    b := b\n    c := S'.c\n    u := S'.u\n    ha := ha\n    hb := hb\n    hc := S'.hc\n    coprime := coprime\n    hcdvd := S'.hcdvd\n    H := H\n    hab := hab }, rfl⟩",
+      "project": "Mathlib"
      }
     ]
    },
@@ -1708,7 +1776,9 @@ window.FLT_READING = {
       "lines": [
        496,
        497
-      ]
+      ],
+      "statement": "lemma x_spec : S.a + S.b = λ ^ (3 * S.multiplicity - 2) * S.x :=\n  (lambda_pow_dvd_a_add_b S).choose_spec",
+      "project": "Mathlib"
      },
      {
       "name": "exists_cube_associated",
@@ -1719,7 +1789,9 @@ window.FLT_READING = {
       "lines": [
        567,
        579
-      ]
+      ],
+      "statement": "lemma exists_cube_associated :\n    (∃ X, Associated (X ^ 3) S.x) ∧ (∃ Y, Associated (Y ^ 3) S.y) ∧\n      ∃ Z, Associated (Z ^ 3) S.z := by\n  have h₁ := S.isCoprime_x_z.mul_left S.isCoprime_y_z\n  have h₂ : Associated (S.w ^ 3) (S.x * S.y * S.z) :=\n    ⟨S.u, by rw [x_mul_y_mul_z_eq_u_mul_w_cube S, mul_comm]⟩\n  obtain ⟨T, h₃⟩ := exists_associated_pow_of_associated_pow_mul h₁ h₂\n  exact ⟨exists_associated_pow_of_associated_pow_mul S.isCoprime_x_y h₃,\n    exists_associated_pow_of_associated_pow_mul S.isCoprime_x_y.symm (mul_comm _ S.x ▸ h₃),\n    exists_associated_pow_of_associated_pow_mul h₁.symm (mul_comm _ S.z ▸ h₂)⟩\n\n/-- Given `S : Solution`, we let `S.u₁` and `S.X` be any elements such that\n`S.X ^ 3 * S.u₁ = S.x` -/",
+      "project": "Mathlib"
      }
     ]
    },
@@ -1742,7 +1814,9 @@ window.FLT_READING = {
       "lines": [
        637,
        654
-      ]
+      ],
+      "statement": "lemma formula2 :\n    S.Y ^ 3 + S.u₄ * S.Z ^ 3 = S.u₅ * (λ ^ (S.multiplicity - 1) * S.X) ^ 3 := by\n  rw [u₅_def, neg_mul, neg_mul, Units.val_neg, neg_mul, eq_neg_iff_add_eq_zero, add_assoc,\n    add_comm (S.u₄ * S.Z ^ 3), ← add_assoc, add_comm (S.Y ^ 3)]\n  apply mul_right_cancel₀ <| mul_ne_zero\n    (mul_ne_zero hζ.zeta_sub_one_prime'.ne_zero S.u₂.isUnit.ne_zero) (Units.isUnit η).ne_zero\n  simp only [zero_mul, add_mul]\n  rw [← formula1 S]\n  congrm ?_ + ?_ + ?_\n  · have : (S.multiplicity-1)*3+1 = 3*S.multiplicity-2 := by have := S.two_le_multiplicity; lia\n    calc _ = S.X^3 *(S.u₂*S.u₂⁻¹)*(η^3*S.u₁)*(λ^((S.multiplicity-1)*3)*λ) := by push_cast; ring\n    _ = S.X^3*S.u₁*λ^(3*S.multiplicity-2) := by simp [hζ.toInteger_cube_eq_one, ← pow_succ, this]\n  · ring\n  · simp only [u₄_def, inv_eq_one_div, mul_div_assoc', mul_one, val_div_eq_divp, Units.val_mul,\n      IsUnit.unit_spec, divp_mul_eq_mul_divp, divp_eq_iff_mul_eq]\n    ring\n\n-- This is just a computation and the formulas are too long.",
+      "project": "Mathlib"
      },
      {
       "name": "u₄_eq_one_or_neg_one",
@@ -1753,7 +1827,9 @@ window.FLT_READING = {
       "lines": [
        663,
        687
-      ]
+      ],
+      "statement": "lemma u₄_eq_one_or_neg_one : S.u₄ = 1 ∨ S.u₄ = -1 := by\n  have : λ ^ 2 ∣ λ ^ 4 := ⟨λ ^ 2, by ring⟩\n  have h := S.lambda_sq_div_u₅_mul\n  apply IsCyclotomicExtension.Rat.Three.eq_one_or_neg_one_of_unit_of_congruent hζ\n  rcases h with ⟨X, hX⟩\n  rcases lambda_pow_four_dvd_cube_sub_one_or_add_one_of_lambda_not_dvd hζ S.lambda_not_dvd_Y with\n    HY | HY <;> rcases lambda_pow_four_dvd_cube_sub_one_or_add_one_of_lambda_not_dvd\n      hζ S.lambda_not_dvd_Z with HZ | HZ <;> replace HY := this.trans HY <;> replace HZ :=\n      this.trans HZ <;> rcases HY with ⟨Y, hY⟩ <;> rcases HZ with ⟨Z, hZ⟩\n  · refine ⟨-1, X - Y - S.u₄ * Z, ?_⟩\n    rw [show λ ^ 2 * (X - Y - S.u₄ * Z) = λ ^ 2 * X - λ ^ 2 * Y - S.u₄ * (λ ^ 2 * Z) by ring,\n      ← hX, ← hY, ← hZ, ← formula2]\n    ring\n  · refine ⟨1, -X + Y + S.u₄ * Z, ?_⟩\n    rw [show λ ^ 2 * (-X + Y + S.u₄ * Z) = -(λ ^ 2 * X - λ ^ 2 * Y - S.u₄ * (λ ^ 2 * Z)) by ring,\n      ← hX, ← hY, ← hZ, ← formula2]\n    ring\n  · refine ⟨1, X - Y - S.u₄ * Z, ?_⟩\n    rw [show λ ^ 2 * (X - Y - S.u₄ * Z) = λ ^ 2 * X - λ ^ 2 * Y - S.u₄ * (λ ^ 2 * Z) by ring,\n      ← hX, ← hY, ← hZ, ← formula2]\n    ring\n  · refine ⟨-1, -X + Y + S.u₄ * Z, ?_⟩\n    rw [show λ ^ 2 * (-X + Y + S.u₄ * Z) = -(λ ^ 2 * X - λ ^ 2 * Y - S.u₄ * (λ ^ 2 * Z)) by ring,\n      ← hX, ← hY, ← hZ, ← formula2]\n    ring",
+      "project": "Mathlib"
      },
      {
       "name": "exists_Solution_multiplicity_lt",
@@ -1764,7 +1840,9 @@ window.FLT_READING = {
       "lines": [
        735,
        738
-      ]
+      ],
+      "statement": "theorem exists_Solution_multiplicity_lt :\n    ∃ S₁ : Solution hζ, S₁.multiplicity < S.multiplicity := by\n  obtain ⟨S', hS'⟩ := exists_Solution_of_Solution' (Solution'_descent S)\n  exact ⟨S', hS' ▸ Solution'_descent_multiplicity_lt S⟩",
+      "project": "Mathlib"
      }
     ]
    },
@@ -1787,7 +1865,9 @@ window.FLT_READING = {
       "lines": [
        154,
        253
-      ]
+      ],
+      "statement": "theorem not_minimal {a b c : ℤ} (h : Minimal a b c) (ha2 : a % 2 = 1) (hc : 0 < c) : False := by\n  -- Use the fact that a ^ 2, b ^ 2, c form a pythagorean triple to obtain m and n such that\n  -- a ^ 2 = m ^ 2 - n ^ 2, b ^ 2 = 2 * m * n and c = m ^ 2 + n ^ 2\n  -- first the formula:\n  have ht : PythagoreanTriple (a ^ 2) (b ^ 2) c := by\n    delta PythagoreanTriple\n    linear_combination h.1.2.2\n  -- coprime requirement:\n  have h2 : Int.gcd (a ^ 2) (b ^ 2) = 1 :=\n    Int.isCoprime_iff_gcd_eq_one.mp (coprime_of_minimal h).pow\n  -- in order to reduce the possibilities we get from the classification of pythagorean triples\n  -- it helps if we know the parity of a ^ 2 (and the sign of c):\n  have ha22 : a ^ 2 % 2 = 1 := by\n    rw [sq, Int.mul_emod, ha2]\n    decide\n  obtain ⟨m, n, ht1, ht2, ht3, ht4, ht5, ht6⟩ := ht.coprime_classification' h2 ha22 hc\n  -- Now a, n, m form a pythagorean triple and so we can obtain r and s such that\n  -- a = r ^ 2 - s ^ 2, n = 2 * r * s and m = r ^ 2 + s ^ 2\n  -- formula:\n  have htt : PythagoreanTriple a n m := by\n    delta PythagoreanTriple\n    linear_combination ht1\n  -- a and n are coprime, because a ^ 2 = m ^ 2 - n ^ 2 and m and n are coprime.\n  have h3 : Int.gcd a n = 1 := by\n    apply Int.isCoprime_iff_gcd_eq_one.mp\n    apply @IsCoprime.of_mul_left_left _ _ _ a\n    rw [← sq, ht1, (by ring : m ^ 2 - n ^ 2 = m ^ 2 + -n * n)]\n    exact (Int.isCoprime_iff_gcd_eq_one.mpr ht4).pow_left.add_mul_right_left (-n)\n  -- m is positive because b is non-zero and b ^ 2 = 2 * m * n and we already have 0 ≤ m.\n  have hb20 : b ^ 2 ≠ 0 := pow_ne_zero _ h.1.2.1\n  have h4 : 0 < m := by\n    apply lt_of_le_of_ne ht6\n    rintro rfl\n    lia\n  obtain ⟨r, s, _, htt2, htt3, htt4, htt5, htt6⟩ := htt.coprime_classification' h3 ha2 h4\n  -- Now use the fact that (b / 2) ^ 2 = m * r * s, and m, r and s are pairwise coprime to obtain\n  -- i, j and k such that m = i ^ 2, r = j ^ 2 and s = k ^ 2.\n  -- m and r * s are coprime because m = r ^ 2 + s ^ 2 and r and s are coprime.\n  have hcp : Int.gcd m (r * s) = 1 := by\n    rw [htt3]\n    exact Int.isCoprime_iff_gcd_eq_one.mp\n      (Int.isCoprime_of_sq_sum' (Int.isCoprime_iff_gcd_eq_one.mpr htt4))\n  -- b is even because b ^ 2 = 2 * m * n.\n  have hb2 : 2 ∣ b := by\n    apply @Int.Prime.dvd_pow' _ 2 _ Nat.prime_two\n    rw [ht2, mul_assoc]\n    exact dvd_mul_right 2 (m * n)\n  obtain ⟨b', hb2'⟩ := hb2\n  have hs : b' ^ 2 = m * (r * s) := by\n    apply (mul_right_inj' (by simp : (4 : ℤ) ≠ 0)).mp\n    linear_combination (-b - 2 * b') * hb2' + ht2 + 2 * m * htt2\n  have hrsz : r * s ≠ 0 := by grind\n  have h2b0 : b' ≠ 0 := by grind\n  obtain ⟨i, hi⟩ := Int.sq_of_gcd_eq_one hcp hs.symm\n  -- use m is positive to exclude m = - i ^ 2\n  have hi' : ¬m = -i ^ 2 := by\n    by_contra h1\n    have hit : -i ^ 2 ≤ 0 := neg_nonpos.mpr (sq_nonneg i)\n    rw [← h1] at hit\n    apply absurd h4 (not_lt.mpr hit)\n  replace hi : m = i ^ 2 := Or.resolve_right hi hi'\n  rw [mul_comm] at hs\n  rw [Int.gcd_comm] at hcp\n  -- obtain d such that r * s = d ^ 2\n  obtain ⟨d, hd⟩ := Int.sq_of_gcd_eq_one hcp hs.symm\n  -- (b / 2) ^ 2 and m are positive so r * s is positive\n  have hd' : ¬r * s = -d ^ 2 := by\n    by_contra h1\n    rw [h1] at hs\n    have h2 : b' ^ 2 ≤ 0 := by\n      rw [hs, (by ring : -d ^ 2 * m = -(d ^ 2 * m))]\n      exact neg_nonpos.mpr ((mul_nonneg_iff_of_pos_right h4).mpr (sq_nonneg d))\n    have h2' : 0 ≤ b' ^ 2 := by apply sq_nonneg b'\n    exact absurd (lt_of_le_of_ne h2' (Ne.symm (pow_ne_zero _ h2b0))) (not_lt.mpr h2)\n  replace hd : r * s = d ^ 2 := Or.resolve_right hd hd'\n  -- r = +/- j ^ 2\n  obtain ⟨j, hj⟩ := Int.sq_of_gcd_eq_one htt4 hd\n  have hj0 : j ≠ 0 := by grind\n  rw [mul_comm] at hd\n  rw [Int.gcd_comm] at htt4\n  -- s = +/- k ^ 2\n  obtain ⟨k, hk⟩ := Int.sq_of_gcd_eq_one htt4 hd\n  have hk0 : k ≠ 0 := by grind\n  have hj2 : r ^ 2 = j ^ 4 := by grind\n  have hk2 : s ^ 2 = k ^ 4 := by grind\n  -- from m = r ^ 2 + s ^ 2 we now get a new solution to a ^ 4 + b ^ 4 = c ^ 2:\n  have hh : i ^ 2 = j ^ 4 + k ^ 4 := by grind\n  have hn : n ≠ 0 := by grind\n  -- and it has a smaller c: from c = m ^ 2 + n ^ 2 we see that m is smaller than c, and i ^ 2 = m.\n  have hic : Int.natAbs i < Int.natAbs c := by\n    apply Int.ofNat_lt.mp\n    rw [← Int.eq_natAbs_of_nonneg (le_of_lt hc)]\n    apply lt_of_le_of_lt (Int.natAbs_le_self_sq i)\n    rw [← hi, ht3]\n    apply lt_of_le_of_lt (Int.le_self_sq m)\n    exact lt_add_of_pos_right (m ^ 2) (sq_pos_of_ne_zero hn)\n  have hic' : Int.natAbs c ≤ Int.natAbs i := by\n    apply h.2 j k i\n    exact ⟨hj0, hk0, hh.symm⟩\n  apply absurd (not_le_of_gt hic) (not_not.mpr hic')",
+      "project": "Mathlib"
      }
     ]
    }

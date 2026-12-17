@@ -363,3 +363,13 @@ details.more > summary:hover { color: var(--accent); }
 @media(max-width:450px){.bar{column-gap:.38rem}.tools{gap:.15rem}.tb{padding:.32rem .42rem}.pbody .dm{font-size:.9em}.intro{padding:.73rem .78rem}}
 @media(max-width:360px){#progress,#notecount{display:none}.bar{padding:.35rem .4rem}}
 @media print{.ghostpane,.spacer{display:none}#stage,#panes,.pane,.pbody{display:block;width:auto;position:static;overflow:visible;height:auto}body{display:block}}
+
+.acts .ghost { color:#405c76 }
+.acts .openlean { color:var(--accent-deep); border:1px solid #d5dfe9; padding:.29rem .6rem; border-radius:999px }
+.pbody .leanrefs {scroll-margin-top:1rem}
+.lean pre.source {white-space:normal; padding:.52rem .55rem .52rem .15rem; overflow:auto; max-height:23rem; font-size:.75rem}
+.lean .code-line {display:grid;grid-template-columns:2.9rem minmax(0,1fr);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.lean .code-line:hover {background:#e7eff8}
+.lean .line-no {padding-right:.75rem;text-align:right;font-size:.7rem;user-select:none;color:#627181;line-height:1.64}
+.lean .links {margin-bottom:1.1rem}
+.leanrefs summary:focus-visible {outline:2px solid var(--accent)}

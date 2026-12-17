@@ -158,7 +158,7 @@
       const r = h('div', 'lrow');
       r.dataset.l = L;
       r.style.setProperty('--tone', tone(L));
-      r.title = 'Layer ' + L + ': ' + (c - libBy[L]) + ' readings' + (libBy[L] ? ', ' + libBy[L] + ' of the library' : '') + (L === G.deepest ? ' (the deepest)' : '') + '. Click for the map.';
+      r.title = 'Layer ' + L + ': ' + (c - libBy[L]) + (c===1 ? ' reading' : ' readings') + (libBy[L] ? ', ' + libBy[L] + ' of the library' : '') + (L === G.deepest ? ' (the deepest)' : '') + '. Click for the map.';
       r.innerHTML = '<span class="ln">' + L + '</span><span class="lb"><i style="width:' + Math.max(8, Math.round(100 * Math.log(1 + c) / Math.log(1 + max))) + '%"></i><b></b></span>';
       r.addEventListener('click', () => openMap(L));
       g.appendChild(r);
@@ -381,6 +381,7 @@
       + (canDig ? '<button class="deeper" type="button" title="Open the next result this proof quotes that you have not opened yet, preferring those that lead further down (G)">Go deeper'
         + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '')
       + (!isLib(n) && n.p ? '<a class="ghost" href="' + readHref(slugOf(n), labelOf(n)) + '" target="_blank" rel="noopener">Paper · p. ' + n.p + '</a>' : '')
+      + '<button class="ghost openlean" type="button" aria-label="Open Lean references" title="Go to the Lean declarations for this reading">Lean ↓</button>'
       + (p.k > 0 ? '<button class="ghost cls" type="button" title="Close this pane and those after it">Close</button>' : '') + '</div></header>';
   }
   function quotes(n, i) {
@@ -419,6 +420,16 @@
   }
   function bindPane(p, slug) {
     const n = N(p.i);
+    const lean = p.body.querySelector('.leanrefs');
+    const goLean = p.body.querySelector('.openlean');
+    if (goLean && lean) {
+      goLean.addEventListener('click', () => {
+        lean.open = true;
+        const top = lean.querySelector('summary');
+        top.focus({preventScroll:true});
+        p.body.scrollTop += top.getBoundingClientRect().top - p.body.getBoundingClientRect().top - 16;
+      });
+    } else if (goLean) { goLean.remove(); }
     const dig = p.body.querySelector('.dig');
     if (dig) { dig.addEventListener('click', () => toggleDug(p.i)); }
     const dp = p.body.querySelector('.deeper');
@@ -467,13 +478,13 @@
       html += '<section class="proof"><h3>Proof</h3><p class="note-lead">The note states this without a proof of its own in this place; what its formal proof uses is listed below.</p></section>';
     }
     if (p.i === G.root) {
-      html += '<p class="provenance"><b>Two results from the height theory.</b> Theorem 3.4 gives the spectral comparison. Theorem 5.1 bounds four-full sums. Both statements appear in full in the reading. The corresponding panes link to the public Lean development.</p>';
+      html += '<p class="provenance"><b>Two results from the height theory.</b> Theorem 3.4 gives the spectral comparison. Theorem 5.1 bounds four-full sums. Both statements appear in full in the reading. Select <b>Lean ↓</b> in either pane to read the cited declarations.</p>';
     }
     html += quotes(n, p.i);
     const nsp = (it.lean || []).filter((l) => l.walk).length;
     if (nsp) { html += '<details class="more sp"><summary>Steps in the deduction</summary><div class="spbox"><p class="note-lead">Loading…</p></div></details>'; }
     if (it.lean && it.lean.length) {
-      html += '<details class="more"><summary>Lean references <span class="n">· ' + it.lean.length + (it.lean.length === 1 ? ' declaration' : ' declarations') + '</span></summary>' + '<p class="note-lead">Links open the cited versions of the public Lean sources. Names without a link identify steps in the accompanying formalization.</p>' + it.lean.map(leanBlock).join('') + '</details>';
+      html += '<details class="more leanrefs"><summary>Lean references <span class="n">· ' + it.lean.length + (it.lean.length === 1 ? ' declaration' : ' declarations') + '</span></summary>' + '<p class="note-lead">The numbered passages quote the public sources. Unlinked names identify declarations in the project proof.</p>' + it.lean.map(leanBlock).join('') + '</details>';
     }
     if (sh.summary) {
       html += '<details class="more"><summary>About the note <span class="n">· ' + esc(noteOf(n).title) + '</span></summary>' + sh.summary
@@ -488,10 +499,13 @@
   }
   function leanBlock(l) {
     const lines = l.lines ? ':' + l.lines[0] + (l.lines[1] !== l.lines[0] ? '–' + l.lines[1] : '') : '';
+    const block = !l.statement ? '' : !l.lines ? '<pre>' + esc(l.statement) + '</pre>' :
+      '<pre class="source" tabindex="0" aria-label="Lean source from ' + esc(l.file) + '">' + l.statement.split('\n').map((line, n) =>
+        '<span class="code-line"><span class="line-no" aria-hidden="true">' + (n+l.lines[0]) + '</span><span>' + esc(line) + '</span></span>').join('\n') + '</pre>';
     return '<div class="lean"><div class="lh"><code>' + esc(l.name) + '</code><span>' + esc(l.kind || '') + '</span><span>' + esc(l.file || '') + lines
-      + '</span>' + (l.own ? '' : '<span>(quoted here; proved elsewhere)</span>') + '</div>' + (l.statement ? '<pre>' + esc(l.statement) + '</pre>' : '')
-      + '<div class="links">' + (l.gh ? '<a href="' + esc(l.gh) + '" target="_blank" rel="noopener">GitHub, pinned commit ↗</a>' : '')
-      + '</div></div>';
+      + '</span>' + (l.own ? '' : '<span>(quoted here; proved elsewhere)</span>') + '</div>' + block
+      + '<div class="links">' + (l.gh ? '<a href="' + esc(l.gh) + '" target="_blank" rel="noopener">' + esc(l.project) + ' · view on GitHub ↗</a>' : '')
+      + (l.project ? '<a href="assets/Source-credits.txt" target="_blank" rel="noopener">Credits</a>' : '') + '</div></div>';
   }
   async function structured(d, n, slug) {
     const box = d.querySelector('.spbox');
@@ -512,29 +526,7 @@
       }).join('');
     typeset(box, {});
   }
-  async function fillLib(p) {
-    const n = N(p.i), e = (await libEntry(n)) || {};
-    let html = head(n, p, '<h2><code>' + esc(n.d) + '</code></h2>');
-    html += '<div class="stmt k-B">' + (e.says ? '<p>' + texOr(e, 'says', e.says) + '</p>' : '<p class="note-lead">The catalogue of quoted results has no summary of this declaration; its Lean text is linked below.</p>') + '</div>';
-    html += '<p class="note-lead">A declaration of the background library, a unit outside the chapters: the notes quote it by reference and do not read its proof. The descent ends here.</p>';
-    if (e.reference || e.known) {
-      html += '<section><h3>Literature</h3>' + (e.known ? '<p>' + texOr(e, 'known', e.known) + '</p>' : '') + (e.reference ? '<p>' + texOr(e, 'reference', e.reference)
-        + (e.place ? ' <span class="note-lead">(' + esc(e.place) + ')</span>' : '') + '<br>' + findLinks(e.reference) + '</p>' : '')
-        + (e.relation ? '<p class="note-lead">How the library’s statement relates to it: ' + texOr(e, 'relation', e.relation) + '</p>' : '')
-        + (e.remark ? '<p class="note-lead">' + texOr(e, 'remark', e.remark) + '</p>' : '') + '</section>';
-    }
-    html += '<section><h3>In the Lean text</h3><div class="lean"><div class="lh"><code>' + esc(e.name || n.d) + '</code><span>' + esc(e.kind || '') + '</span><span>' + esc(e.file || '')
-      + (e.lines ? ':' + e.lines[0] + '–' + e.lines[1] : '') + '</span></div><div class="links">' + (e.gh ? '<a href="' + esc(e.gh) + '" target="_blank" rel="noopener">GitHub, pinned commit ↗</a>' : '')
-      + (e.src ? '<a href="../' + esc(e.src) + '" target="_blank" rel="noopener">source in the reading site</a>' : '') + '</div></div></section>';
-    const up = usedBy[p.i] || [];
-    if (up.length) { html += '<details class="more usedby" open><summary>Used by <span class="n">· ' + up.length + '</span></summary>' + rows(up) + '</details>'; }
-    html += mine(n);
-    p.body.innerHTML = html;
-    marks(p.body);
-    typesetAll(p.body, null, {});
-    bindPane(p, null);
-  }
-
+  async function fillLib(p) { await fillItem(p); }
   // ------------------------------------------------------------------ clicks in the panes
   stage.addEventListener('click', (ev) => {
     const paneEl = ev.target.closest('.pane');
@@ -975,7 +967,12 @@
       if (!f) { return; }
       f.text().then((t) => {
         const d = JSON.parse(t);
-        ['seen', 'dug', 'notes'].forEach((k) => Object.assign(store[k], d[k] || {}));
+        if (d.schema !== 'flt-short/notes/1') { throw new Error('schema'); }
+        ['seen','dug','notes'].forEach((k) => {
+          for (const [id,val] of Object.entries(d[k] || {})) {
+            if (byId.has(id) && typeof val === (k === 'notes' ? 'string' : 'number')) { store[k][id] = val; }
+          }
+        });
         save();
         openNotes();
       }).catch(() => { body.insertAdjacentHTML('afterbegin', '<p class="empty">That file is not an export of these notes.</p>'); });

@@ -28,3 +28,9 @@ A previously recorded Lean 4.33.1 kernel replay checked the final declaration an
 Download this repository and open `index.html`. The reader, proof data, mathematical typesetting and fonts run locally. The PDF is also readable with JavaScript disabled.
 
 The reader adapts [The proof in layers](https://github.com/nasqret/riemann-rev/tree/d04396f9bc17287c98ad32c654f6460414583bc8/writeup/browse/layers) by Bartosz Naskręcki under the [BSD Zero Clause license](assets/Reader-LICENSE.txt). Mathematical rendering uses [KaTeX](assets/KaTeX-LICENSE.txt) with its WOFF2 fonts embedded in the style sheet. Text uses [New Computer Modern](assets/fonts/GUST-FONT-LICENSE.txt) by Antonis Tsolomitis and [JetBrains Mono](assets/fonts/OFL-JetBrainsMono.txt).
+
+## Lean excerpts
+
+Choose **Lean ↓** at the top of a reading to open its references. The 39 numbered passages come from 15 public files. Each link identifies the original commit and line range. Each file and displayed passage was checked against its recorded SHA-256 digest. The panels also identify local declarations by name. These notes explain the mathematical steps and do not claim a line-by-line formal verification of the prose.
+
+See the [source credits](assets/Source-credits.txt) and the Apache 2.0 licenses for [Mathlib](assets/Mathlib-LICENSE.txt) and [openai/math](assets/OpenAI-LICENSE.txt).

@@ -1,0 +1,18 @@
+The reader quotes unchanged Lean lines from openai/math and leanprover-community/mathlib4.
+Each passage links to its source file, revision and line range. See the Apache 2.0 licenses in this directory.
+
+Mathlib/NumberTheory/FLT/Basic.lean
+Copyright (c) 2023 Kevin Buzzard. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Kevin Buzzard, Yaël Dillies, Jineon Baek
+
+Mathlib/NumberTheory/FLT/Four.lean
+Copyright (c) 2020 Paul van Wamelen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Paul van Wamelen
+
+Mathlib/NumberTheory/FLT/Three.lean
+Copyright (c) 2024 Riccardo Brasca. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Riccardo Brasca, Sanyam Gupta, Omar Haddad, David Lowry-Duda,
+  Lorenzo Luccioli, Pietro Monticone, Alexis Saurin, Florent Schaffhauser
