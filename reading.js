@@ -4,7 +4,7 @@ window.FLT_READING = {
   "artifact": {
    "repository": "nasqret/flt-short",
    "edition": "Lean 4.33.1",
-   "commit": "c80ca68a87fe04768a0b6db56d73b5b49018d8dda34c7b4420335a8338dd0d78"
+   "commit": "f34ef7eb23e20f21e57a306c19dd4ec2c19fc12b13ab1d55590069c52e37dfac"
   },
   "root": 0,
   "notes": [
@@ -157,8 +157,8 @@ window.FLT_READING = {
     "origin": {
      "group": "descent",
      "label": "Classical descent · FLT Short",
-     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The standalone proof works in one integral basis for both parities and imports only Mathlib.",
-     "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L412-L432",
+     "description": "GoldenFive.lean proves the integer and natural number statements by a single descent for both parities. The file imports only Mathlib.",
+     "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L412-L435",
      "citeName": "integer_five"
     },
     "guide": {
@@ -3243,7 +3243,7 @@ window.FLT_READING = {
     "steps": [
      {
       "id": "1",
-      "tex": "Choose signs so that $5\\mid z$. Write $x+y=5r$ and factor the sum as $25r$ times a quadratic norm.",
+      "tex": "Reduce to a primitive solution and choose signs so that $5\\mid z$. Write $x+y=5r$ and factor $x^5+y^5$ as $25r$ times a quadratic norm.",
       "uses": [
        24,
        25,
@@ -3252,7 +3252,7 @@ window.FLT_READING = {
      },
      {
       "id": "2",
-      "tex": "The norm is a fifth power. For the second coefficient $b=5r^2$, so is $5^3b$. These are the two powers that must survive the descent.",
+      "tex": "Both the norm and $5^3b$ are fifth powers, where $b=5r^2$ is the second coefficient. Among all admissible elements choose one with the least positive $b$.",
       "uses": [
        28
       ]
@@ -3269,7 +3269,7 @@ window.FLT_READING = {
      },
      {
       "id": "4",
-      "tex": "For the root $u+v\\varphi$, the old coefficient is $5v$ times a new norm. Its element is admissible and has second coefficient $0<v^2<b$.",
+      "tex": "Write the fifth root as $u+v\\varphi$. The next admissible element has second coefficient $v^2$. The inequality $0<v^2<b$ contradicts the choice of the least positive $b$.",
       "uses": [
        38,
        29,

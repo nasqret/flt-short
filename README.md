@@ -44,7 +44,7 @@ Place [GoldenFive.lean](GoldenFive.lean) in the root of a Lean 4.33.1 project wi
 lake env lean GoldenFive.lean
 ~~~
 
-The two final theorems are `FermatGap.Golden.integer_five` and `FermatGap.Golden.fifth_power`. The latter proves `FermatLastTheoremFor 5`. An [intermediate reading](https://github.com/nasqret/flt-short/blob/80f2382282faedaa3e6382854244dfb87964a72c/fermat.pdf) used Anthropic’s formalization of the classical case. The current file works directly over Mathlib.
+The two final theorems are `FermatGap.Golden.integer_five` and `FermatGap.Golden.fifth_power`. The latter proves `FermatLastTheoremFor 5`. The file imports only Mathlib.
 
 ## Offline reading and credits
 
