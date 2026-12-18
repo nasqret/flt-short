@@ -32,3 +32,11 @@
 #library h3{font-size:.92rem;margin:1rem 0 .25rem}
 .pbody .expanded-text .call{display:inline-block;padding:.45em .7em;background:#1a6358;color:white;border-radius:6px;text-decoration:none;font:600 .85rem var(--sans)}
 @media(max-width:520px){.pbody .pair{margin:.5rem -.18rem;padding:.5rem}.stepbar b{font-size:.7rem}#library{padding:12px}.rbactions{gap:.35rem}.rbactions a{margin:0}}
+
+.expanded-text p,.stmt p{overflow-wrap:anywhere}
+.expanded-text .dm,.stmt .dm{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.15em 0}
+.expanded-text .katex-display,.stmt .katex-display{margin:.5em 0}
+.expanded-text pre{overflow:auto;font-size:.81em;padding:1em;background:#eef4f7}
+a.pdfref{color:#14587c;text-decoration:underline;text-underline-offset:.14em;text-decoration-color:#adc7d7}
+.expanded-text li{margin:.6em 0}
+.lean pre.source{tab-size:2}

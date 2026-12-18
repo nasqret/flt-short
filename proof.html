@@ -1,43 +1,8 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fermat’s Last Theorem · Proof and Lean</title>
-<meta name="description" content="Read the proof beside the Lean source. Inspect the spectral estimates, the elementary descents and every dependency of the formal theorem.">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/katex.min.css">
-<link rel="stylesheet" href="readback.css?v=e2a6771454">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fermat’s Last Theorem · Seminar edition</title><link rel="canonical" href="https://nasqret.github.io/flt-short/seminar.html">
 <script>
-function legacy(){if(!location.hash||location.hash.startsWith('#p='))location.replace('seminar.html'+location.search+(location.hash||'#p=fermat'))}
-legacy();addEventListener('hashchange',legacy);
-</script>
-<script defer src="readback-data.js?v=e2a6771454"></script>
-<script defer src="readback.js?v=a338332307a8"></script>
-</head>
-<body>
-<a href="#article" class="skip">Skip to text</a>
-<header><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="31" height="31">FLT <i>Short</i></a>
-<button id="menu" aria-expanded="false" aria-controls="rail">Contents</button>
-<nav aria-label="Proof tools">
-<a class="old" href="seminar.html#p=fermat">Seminar edition</a>
-<button id="explore" title="Search the main proof by Lean name">Explore Lean</button>
-<a class="how" href="#r=verify">Verify</a>
-<a class="download" href="fermat-lean.zip" download>Lean <span>sources </span>↓</a>
-</nav></header>
-<div id="layout">
-<aside id="rail"><nav aria-label="Chapters" id="toc"></nav><div class="foot"><a href="fermat.pdf">Seminar paper ↗</a><a href="sources.html">Earlier proof and sources ↗</a><a href="index.html#credits">Project credits ↗</a></div></aside>
-<main><article id="article" tabindex="-1"><h1>Fermat’s Last Theorem</h1><p>For positive integers x, y, z and every integer n ≥ 3, xⁿ + yⁿ ≠ zⁿ.</p><p>Loading the paired proof…</p><noscript>Enable JavaScript for the interactive chapters, or read the <a href="fermat.pdf">seminar paper</a> and download the <a href="fermat-lean.zip">Lean proof</a>.</noscript></article></main>
-<aside id="lean" aria-label="Lean source">
-<div class="line"><strong>Lean 4</strong><span id="counter"></span><button id="widen" title="Expand the Lean panel">Expand</button></div>
-<div class="pick"><button id="prev" title="Previous declaration" aria-label="Previous declaration">‹</button><select id="chooser" aria-label="Choose Lean declaration"></select><button id="next" title="Next declaration" aria-label="Next declaration">›</button></div>
-<div id="panel"></div>
-</aside>
-</div>
-<dialog id="library" aria-labelledby="libtitle">
-<div class="line"><strong id="libtitle">Proof dependencies</strong><button id="libback">← Back</button><button id="close">Close ×</button></div>
-<p class="hint">Main proof · Compact. Search by Lean name, or follow a declaration to its direct dependencies.</p>
-<input id="search" type="search" aria-label="Search Lean names" placeholder="Search 116,649 declarations" autocomplete="off">
-<div id="results"></div><div id="view"></div>
-</dialog>
-</body></html>
+const oldRoutes={"fermat":"fermat","gap":"fermat,large,gap","slopes":"fermat,compact,margin,slopes","metric":"fermat,large,bound,height,form","margin":"fermat,compact,margin","compare":"fermat,compact,compare","local":"fermat,compact,compare,exchange","prices":"fermat,compact,compare,arrays,shorter,finite,prices","height":"fermat,compact,compare,arrays,shorter,finite","five":"fermat,five","small":"fermat,cube","laws":"fermat,compact,compare,arrays,shorter,finite,wire-laws","approximation":"fermat,compact,compare,arrays,shorter,finite,wire-laws,wire-blocks,wire-polygon,wire-selection,wire-approximation","multiplier":"fermat,compact,compare,arrays,shorter,finite,wire-laws,wire-blocks,wire-polygon,wire-selection,wire-obstruction,wire-multiplier","obstruction":"fermat,compact,compare,arrays,shorter,finite,wire-laws,wire-blocks,wire-polygon,wire-selection,wire-obstruction","translation":"fermat,compact,compare,arrays,shorter,finite,wire-laws,wire-blocks,wire-polygon,wire-selection,wire-translation","selection":"fermat,compact,compare,arrays,shorter,finite,wire-laws,wire-blocks,wire-polygon,wire-selection","mask":"fermat,compact,compare,arrays,shorter,finite,wire-laws,wire-blocks,wire-polygon,wire-mask","polygon":"fermat,compact,compare,arrays,shorter,finite,wire-laws,wire-blocks,wire-polygon","blocks":"fermat,compact,compare,arrays,shorter,finite,wire-laws,wire-blocks","split":"fermat,compact,compare,arrays,shorter,finite,plane-split","tests":"fermat,compact,compare,arrays,shorter,finite,plane-split,plane-grid,plane-transfer,plane-tests","signs":"fermat,compact,compare,arrays,shorter,finite,plane-split,plane-grid,plane-transfer,plane-signs","transfer":"fermat,compact,compare,arrays,shorter,finite,plane-split,plane-grid,plane-transfer","square":"fermat,compact,compare,arrays,shorter,finite,plane-split,plane-grid,plane-square","grid":"fermat,compact,compare,arrays,shorter,finite,plane-split,plane-grid","order":"fermat,compact,compare,arrays,shorter,finite,plane-split,plane-grid,plane-transfer,plane-tests,plane-order","exact":"fermat,large,bound,height,spectral","verify":"fermat,replay"};
+const h=location.hash;
+const route=h.startsWith('#p=')?h:'#p='+(oldRoutes[h.replace(/^#r=/,'').split(',')[0]]||'fermat');
+location.replace('seminar.html'+location.search+route);
+</script></head><body><p><a href="seminar.html#p=fermat">Open the seminar edition with Lean</a></p></body></html>

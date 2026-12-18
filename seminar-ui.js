@@ -278,9 +278,9 @@
     if (panes[0].i !== G.root) { return; }
     const g = h('aside', 'ghostpane', '<div class="guide"><div class="linecap">Layer 1 · Choose a case</div><h2>Four routes through the proof</h2>'
       + '<div class="paths"></div><div class="guidenote">Use <strong>Map</strong> to see all ' + G.nodes.length + ' readings, or press <kbd>G</kbd> to follow the next result. Your notes stay in this browser.</div></div>');
-    [['compact','n ≥ 7','Two bounds at tolerance 1/16','The gap between powers leaves more room than the spectral bound permits.'],['five','n = 5','Descent for fifth powers','Take a fifth root and decrease the second coefficient.'],['cube','n = 3, 6','Descent for cubes','Lower the multiplicity at the ramified prime.'],['four','n = 4','Descent for fourth powers','Construct a smaller solution using two right triangles.']].forEach(([id,tag,title,caption]) => {
-      const source = {compact:'Uses OpenAI · Spectral estimate', five:'Classical · FLT Short', cube:'Classical · Mathlib', four:'Classical · Mathlib'}[id];
-      const btn = h('button','pathpick','<span>'+tag+' <em class="byline by-'+ (id==='compact' ? 'oai' : id==='five' ? 'descent' : 'mathlib') +'">'+source+'</em></span><b>'+title+'</b><small>'+caption+'</small>');
+    [['large','n ≥ 7','Two incompatible bounds','The gap between powers leaves more room than the spectral bound permits.'],['five','n = 5','Descent for fifth powers','Take a fifth root and decrease the second coefficient.'],['cube','n = 3, 6','Descent for cubes','Lower the multiplicity at the ramified prime.'],['four','n = 4','Descent for fourth powers','Construct a smaller solution using two right triangles.']].forEach(([id,tag,title,caption]) => {
+      const source = {large:'Uses OpenAI · Spectral estimate', five:'Classical · FLT Short', cube:'Classical · Mathlib', four:'Classical · Mathlib'}[id];
+      const btn = h('button','pathpick','<span>'+tag+' <em class="byline by-'+ (id==='large' ? 'oai' : id==='five' ? 'descent' : 'mathlib') +'">'+source+'</em></span><b>'+title+'</b><small>'+caption+'</small>');
       btn.type = 'button';
       btn.addEventListener('click', () => openAt(1,byId.get(id)));
       g.querySelector('.paths').appendChild(btn);
@@ -366,7 +366,7 @@
     return '<span class="find">find it: <a href="https://zbmath.org/?q=' + q + '" target="_blank" rel="noopener">zbMATH Open ↗</a> · '
       + '<a href="https://scholar.google.com/scholar?q=' + q + '" target="_blank" rel="noopener">Google Scholar ↗</a></span>';
   }
-  function readHref(slug, label) { return 'fermat.pdf?v=67159f4a4cbe#page=' + N(byId.get(label)).p; }
+  function readHref(slug, label) { return 'fermat.pdf?v=88f706b64a8d#page=' + N(byId.get(label)).p; }
   // The colored subject dot says what an argument is about. The text label says where the step comes from.
   function origin(n) {
     const src = n.origin;
@@ -381,8 +381,8 @@
   }
   function paired(it) {
     if (!it.paired) return '';
-    return '<details class="more leanrefs pair"><summary>Proof with Lean <span class="n">· '+it.paired.length+(it.paired.length===1?' declaration':' declarations')+'</span></summary>'
-      +'<div class="selectbar"><button type="button" class="earlier" aria-label="Previous declaration">‹</button><select aria-label="Lean declaration">'+it.paired.map((s,i)=>'<option value="'+i+'">'+esc(s.name.replace(/^_private\..*?\.0\./,'').replace(/^(FermatGap\.|OAI\.NumberTheory\.(Beal\.|ExtendedRiemannHypothesis\.|Transcendence\.)?)/,''))+'</option>').join('')
+    return '<details class="more leanrefs pair"><summary>Lean passages <span class="n">· '+it.paired.length+(it.paired.length===1?' declaration':' declarations')+'</span></summary>'
+      +'<div class="selectbar"><button type="button" class="earlier" aria-label="Previous declaration">‹</button><select aria-label="Lean declaration">'+it.paired.map((s,i)=>'<option value="'+i+'">'+(s.download?'Earlier · ':s.origin.endsWith(' · Slim')?'Slim · ':'')+esc(s.name.replace(/^_private\..*?\.0\./,'').replace(/^(FermatGap\.|OAI\.NumberTheory\.(Beal\.|ExtendedRiemannHypothesis\.|Transcendence\.)?)/,''))+'</option>').join('')
       +'</select><button type="button" class="later" aria-label="Next declaration">›</button></div><div class="passage"></div></details>';
   }
   function bindReading(p,it) {
@@ -403,7 +403,7 @@
         +(r?'<p class="rbtext">'+esc(r.text)+'</p>':'')
         +'<pre class="source" tabindex="0" aria-label="Lean source from '+esc(s.file)+'">'+code+'</pre></div>'
         +(r?'<div class="rbbox"><div class="stepbar"><button class="backstep" '+(step?'':'disabled')+' aria-label="Previous proof step">←</button><b>Readback · '+(step+1)+' of '+r.steps.length+' · '+(t.lines[0]===t.lines[1]?'line '+t.lines[0]:'lines '+t.lines.join('–'))+'</b><button class="forwardstep" '+(step+1===r.steps.length?'disabled':'')+' aria-label="Next proof step">→</button></div><p class="rbclaim">'+esc(t.claim)+'</p></div><details class="terms"><summary>Notation</summary><p>'+esc(window.FLT_READING.notation)+'</p></details>':'')
-        +'<div class="rbactions">'+(s.index!==undefined?'<button class="jump" type="button">Direct dependencies</button>':'')+'<button type="button" class="clip">Copy Lean</button><a href="fermat-lean.zip" download>All sources ↓</a></div>';
+        +'<div class="rbactions">'+(s.index!==undefined?'<button class="jump" type="button">Direct dependencies</button>':'')+'<button type="button" class="clip">Copy Lean</button><a href="'+(s.download||'fermat-spectral-cut-lean.zip')+'" download>'+(s.download?'Earlier sources':'Lean sources')+' ↓</a></div>';
       if(r){
         $('.backstep',out).onclick=()=>pick(i,step-1);
         $('.forwardstep',out).onclick=()=>pick(i,step+1);
@@ -423,10 +423,10 @@
     pick(0);
   }
   function intro() {
-    return '<section class="intro opening" aria-label="The complete proof with Lean"><strong>Complete proof · verified in Lean 4</strong>'
-      + '<p>OpenAI’s spectral estimates settle the difficult comparison. FLT Short adapts them to Fermat’s equation. Both Lean proofs are complete. We are working to shorten the argument.</p>'
-      + '<div class="inputs"><a class="r" href="#p=fermat,compact" data-n="compact">Start the proof</a><a href="#p=fermat,compact,compare" data-trail="compare">Spectral argument</a><a class="r" href="#p=fermat,shorter" data-n="shorter">Shorter route</a><a class="r" href="#p=fermat,replay" data-n="replay">Verify</a></div>'
-      + '<p class="claim"><a href="fermat-lean.zip" download>Download Lean ↓</a> &nbsp;·&nbsp; <button class="kernelbtn" type="button" onclick="window.readKernel()">Explore Lean</button> &nbsp;·&nbsp; <a href="fermat.pdf?v=67159f4a4cbe" target="_blank" rel="noopener">Seminar PDF</a></p></section>';
+    return '<section class="intro opening" aria-label="The seminar proof with Lean"><strong>Revised paper · 40 pages · Lean 4.33.1</strong>' 
+      + '<p>The article quotes Theorem 3.4. The Lean proof includes its derivation from OpenAI’s spectral work. Follow the article or inspect the shorter contradiction used in Lean.</p>' 
+      + '<div class="inputs"><a class="r" href="#p=fermat,large" data-n="large">Start the paper</a><a class="r" href="#p=fermat,compact" data-n="compact">Lean argument</a><a href="#p=fermat,large,bound,height,spectral" data-trail="spectral">Spectral inequality</a><a class="r" href="#p=fermat,replay" data-n="replay">Verify</a></div>' 
+      + '<p class="claim"><a href="fermat-spectral-cut-lean.zip" download>Download Lean ↓</a> &nbsp;·&nbsp; <button class="kernelbtn" type="button" onclick="window.readKernel()">Explore Lean</button> &nbsp;·&nbsp; <a href="fermat.pdf?v=88f706b64a8d" target="_blank" rel="noopener">Seminar PDF</a></p></section>';
   }
   function head(n, p, extra) {
     const nt = noteOf(n);
@@ -446,7 +446,7 @@
   function routeLinks(n, previous) {
     const keys = previous ? n.guide.usedBy : Object.keys(n.guide.uses);
     if (!keys.length) return '';
-    return '<section class="quotes related"><h3>' + (previous ? 'Where this step is used' : 'What this step uses') + '</h3>' +
+    return '<section class="quotes related"><h3>' + (previous ? 'Back to the argument' : 'Continue the argument') + '</h3>' +
       keys.map(id => {
         const node = N(byId.get(id));
         const why = previous ? node.guide.uses[n.id] : n.guide.uses[id];
@@ -518,7 +518,7 @@
     try {
       if (isLib(n)) { await fillLib(p); } else { await fillItem(p); }
     } catch (err) {
-      p.body.innerHTML = '<p class="note-lead">Unable to open the result (' + esc(err.message) + '). <a href="fermat.pdf?v=67159f4a4cbe">Open the paper</a>.</p>';
+      p.body.innerHTML = '<p class="note-lead">Unable to open the result (' + esc(err.message) + '). <a href="fermat.pdf?v=88f706b64a8d">Open the paper</a>.</p>';
     }
     p.el.classList.remove('loading');
   }
@@ -527,7 +527,7 @@
     let html = p.k === 0 && p.i === G.root ? intro() : '';
     html += head(n, p, '<h2><span class="lbl">' + esc(n.d) + '</span>' + (it.ti ? ' <span class="ttl">(' + it.ti + ')</span>' : '') + '</h2>');
     html += purpose(n);
-    html += '<div class="stmt k-' + n.k + '">' + (it.st || '') + '</div>';
+    html += it.st ? '<div class="stmt k-' + n.k + '">' + it.st + '</div>' : '';
     html += attribution(n);
     html += paired(it);
     if (n.k === 'I') {
@@ -542,7 +542,7 @@
       html += '<section class="proof"><h3>Proof</h3><p class="note-lead">The note states this without a proof of its own in this place; what its formal proof uses is listed below.</p></section>';
     }
     if (p.i === G.root) {
-      html += '<p class="provenance"><b>What Lean checked.</b> In the main proof, <code>fermat_of_local</code> reduces the theorem to a single estimate. The lemma <code>local_input</code> proves it. The smaller exponents use no spectral argument. <a class="r" data-n="replay" href="#p=fermat,replay">Verify both proofs</a>.</p>';
+      html += '<p class="provenance"><b>Two formal proofs.</b> Tuned and Slim both prove <code>FermatLastTheorem</code>. The dependency browser follows Tuned. <a class="r" data-n="replay" href="#p=fermat,replay">Check both proofs</a>.</p>';
     }
     html += quotes(n, p.i);
     const nsp = (it.lean || []).filter((l) => l.walk).length;
@@ -600,7 +600,7 @@
     const t = ev.target.closest('a.r[data-n], .q[data-i], .uses a[data-i], [data-dk], a.eq, a.ci, a.nl');
     if (!t) { return; }
     if (t.matches('a.eq, a.ci')) { ev.preventDefault(); showCard(t, true); return; }
-    if (t.matches('a.nl')) { window.open('fermat.pdf?v=67159f4a4cbe', '_blank', 'noopener'); return; }
+    if (t.matches('a.nl')) { window.open('fermat.pdf?v=88f706b64a8d', '_blank', 'noopener'); return; }
     if (t.dataset.dk != null) {
       ev.preventDefault();
       defNode(t, paneEl).then((i) => { if (i != null) { hideCards(); openAt(k + 1, i); } });
@@ -809,7 +809,7 @@
       const sh = await noteShard(slug), it = sh.items[labelOf(n)] || {};
       html += '<div class="ct">' + esc(n.d) + (it.ti ? ' <span class="ttl">(' + it.ti + ')</span>' : '') + '</div>';
       if (via.k === 'I' && via !== n) { html += '<p class="note-lead">' + esc(via.d) + ' of ' + esc(noteOf(via).title) + ', proved here:</p>'; }
-      html += '<div class="stmt k-' + n.k + '">' + (it.st || '') + '</div>';
+      html += it.st ? '<div class="stmt k-' + n.k + '">' + it.st + '</div>' : '';
     }
     html += '<div class="preview-source">' + origin(n) + '</div>';
     html += '<div class="cf"><span>' + (store.dug[n.id] ? 'digested' : store.seen[n.id] ? 'opened before' : n.L == null ? 'not on the way down from the theorem' : 'layer ' + n.L) + '</span>'
@@ -981,7 +981,7 @@
     }
     html += '<div class="mstates"><span><i class="dot2 demo"></i>not opened yet</span><span><i class="dot2 demo seen"></i>opened</span>'
       + '<span><i class="dot2 demo dug"></i>digested</span><span><i class="dot2 demo seen path"></i>open now</span>'
-      + '<span>A diamond marks OpenAI’s spectral comparison. Colors indicate the topic. '
+      + '<span>Diamonds mark steps from OpenAI’s spectral work. Colors indicate the topic. '
       + 'Hover over a point for its statement, or select it to read the proof.</span></div></div>';
     byLayer.forEach((list, Lk) => {
       list.sort((a, b) => {
@@ -1049,7 +1049,7 @@
     });
   }
   function exportMd(list) {
-    const lines = ['# My notes on the proof in layers', '', (G.title || '') + ' · ' + (G.artifact.repository || '') + ' · paper ' + String(G.artifact.commit || '').slice(0, 12), ''];
+    const lines = ['# My notes on the proof in layers', '', (G.title || '') + ' · ' + (G.artifact.repository || '') + ' · PDF SHA-256 ' + String(G.artifact.commit || '').slice(0, 12), ''];
     list.forEach((i) => {
       const n = N(i), nt = noteOf(n);
       lines.push('## ' + n.d + (n.t && !isLib(n) ? ' (' + n.t + ')' : '') + (store.dug[n.id] ? ' ✓' : ''), '');
@@ -1070,13 +1070,13 @@
     const body = overlay('help', 'How to read the proof in layers');
     body.innerHTML = '<p><a href="sources.html" target="_blank" rel="noopener">Where OpenAI’s work enters the proof</a> explains the source labels and the Lean verification.</p><p>Choose an exponent or a reference to open the next reading. Select the narrow vertical title of an earlier pane to return to it. <b>Go deeper</b> follows a result you have yet to open.</p>'
       + '<p>Hover over a reference for its statement. Use <b>Pin</b> to keep the preview. <b>Link</b> copies the current sequence of panes. Your marks and notes stay in this browser unless you export them.</p>'
-      + '<p>The layer number counts the shortest chain of references from the final theorem. The map follows the mathematical exposition. A single reading can cover several Lean declarations. Section and theorem numbers correspond to the <a href="fermat.pdf?v=67159f4a4cbe" target="_blank" rel="noopener">paper</a>.</p>'
+      + '<p>The layer number counts the shortest chain of references from the final theorem. The map follows the mathematical exposition. A single reading can cover several Lean declarations. Section and theorem numbers correspond to the <a href="fermat.pdf?v=88f706b64a8d" target="_blank" rel="noopener">paper</a>.</p>'
       + '<dl><dt><kbd>/</kbd></dt><dd>find a result by name, number or title</dd><dt><kbd>M</kbd></dt><dd>the map of all layers</dd>'
       + '<dt><kbd>G</kbd></dt><dd>go deeper from the last pane</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>the previous or next pane</dd>'
       + '<dt><kbd>Alt</kbd> <kbd>←</kbd> <kbd>→</kbd></dt><dd>back and forward along your path</dd><dt><kbd>Home</kbd></dt><dd>back to the theorem</dd>'
       + '<dt><kbd>P</kbd></dt><dd>previews on hover on or off</dd><dt><kbd>D</kbd></dt><dd>mark the last pane digested</dd>'
       + '<dt><kbd>Esc</kbd></dt><dd>close a card or a sheet</dd></dl>'
-      + '<p><b>Formal proof.</b> The reading presents the argument in mathematical language. Open <b>Lean</b> for the code behind a step. The two complete proofs end in <code>FermatGap.Compact.fermat</code> and <code>FermatGap.Stream.fermat</code>. <b>Explore Lean</b> traces the main proof. The paper gives both the original product bound and the comparison over the rationals at accuracy 1/16. See page 2 for the reading guide. See the <a href="https://github.com/nasqret/flt-short#complete-proofs-and-verification" target="_blank" rel="noopener">scope of verification</a>.</p>';
+      + '<p><b>Formal proof.</b> The reader pairs passages with Lean declarations. The graph in <b>Explore Lean</b> follows <code>FermatGap.Tuned.fermat</code>. The archive also contains <code>FermatGap.Slim.fermat</code>. Open Appendix C for differences in proof order, hypotheses and estimates or read the <a href="sources.html#verify">replay instructions</a>.</p>';
   }
 
   // ------------------------------------------------------------------ keys, history, start
@@ -1102,7 +1102,7 @@
     openPath(list, 'replace');
   }
   function stamp() {
-    $('#stamp').innerHTML = '<a href="sources.html" target="_blank" rel="noopener">Sources</a> · <a href="fermat.pdf?v=67159f4a4cbe" target="_blank" rel="noopener">PDF</a> · <a href="fermat-lean.zip" download>Lean ↓</a> · <a href="https://github.com/nasqret/flt-short" target="_blank" rel="noopener">GitHub</a>';
+    $('#stamp').innerHTML = '<a href="sources.html" target="_blank" rel="noopener">Sources</a> · <a href="fermat.pdf?v=88f706b64a8d" target="_blank" rel="noopener">PDF</a> · <a href="fermat-spectral-cut-lean.zip" download>Lean ↓</a> · <a href="https://github.com/nasqret/flt-short" target="_blank" rel="noopener">GitHub</a>';
   }
   window.__layers = {                // for tests and for recordings
     card: (sel) => showCard(doc.querySelector(sel), true), open: (id) => goTo(byId.get(id)),
@@ -1139,7 +1139,7 @@
     stamp();
     if (window.katex) { route(); } else { window.addEventListener('load', route, { once: true }); }
   }).catch((err) => {
-    stage.innerHTML = '<p style="padding:2rem;font-family:var(--sans)">The data of this page could not be loaded (' + esc(err.message) + '). <a href="fermat.pdf?v=67159f4a4cbe">Read the paper</a>.</p>';
+    stage.innerHTML = '<p style="padding:2rem;font-family:var(--sans)">The data of this page could not be loaded (' + esc(err.message) + '). <a href="fermat.pdf?v=88f706b64a8d">Read the paper</a>.</p>';
   });
 })();
 
@@ -1160,7 +1160,7 @@ function source(s,mark){
 async function getGraph(){
  if(archive)return archive;
  if(!window.FLTARCHIVE)await new Promise((ok,no)=>{
-  const tag=document.createElement('script');tag.src='readback-library.js?v=e2a6771454';tag.onload=ok;tag.onerror=no;document.head.appendChild(tag)
+  const tag=document.createElement('script');tag.src='tuned-library.js?v=f535779f6517';tag.onload=ok;tag.onerror=no;document.head.appendChild(tag)
  });
  const packed=atob(window.FLTARCHIVE);
  const bytes=new Uint8Array(packed.length);
@@ -1193,8 +1193,8 @@ async function browse(j){
  try{
   loading=loading||getGraph();const a=await loading;
   trail=[];$('search').disabled=false;
-  inspect(j===undefined?a.root:a.lookup[j]);$('search').focus();
- }catch(e){loading=null;$('view').innerHTML='<p>Could not open the graph. Use a current browser with gzip support, or <a href="fermat-lean.zip">download the sources</a> and generate the graph locally.</p>';console.error(e)}
+  inspect(j===undefined?a.root:j);$('search').focus();
+ }catch(e){loading=null;$('view').innerHTML='<p>Could not open the graph. Use a current browser with gzip support, or <a href="fermat-spectral-cut-lean.zip">download the sources</a> and generate the graph locally.</p>';console.error(e)}
 }
 $('search').oninput=()=>{
  let term=$('search').value.toLowerCase().trim(),found=[];
