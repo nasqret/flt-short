@@ -366,7 +366,7 @@
     return '<span class="find">find it: <a href="https://zbmath.org/?q=' + q + '" target="_blank" rel="noopener">zbMATH Open ↗</a> · '
       + '<a href="https://scholar.google.com/scholar?q=' + q + '" target="_blank" rel="noopener">Google Scholar ↗</a></span>';
   }
-  function readHref(slug, label) { return 'fermat.pdf?v=9f5830714ace#page=' + N(byId.get(label)).p; }
+  function readHref(slug, label) { return 'fermat.pdf?v=67159f4a4cbe#page=' + N(byId.get(label)).p; }
   // The colored subject dot says what an argument is about. The text label says where the step comes from.
   function origin(n) {
     const src = n.origin;
@@ -426,7 +426,7 @@
     return '<section class="intro opening" aria-label="The complete proof with Lean"><strong>Complete proof · verified in Lean 4</strong>'
       + '<p>OpenAI’s spectral estimates settle the difficult comparison. FLT Short adapts them to Fermat’s equation. Both Lean proofs are complete. We are working to shorten the argument.</p>'
       + '<div class="inputs"><a class="r" href="#p=fermat,compact" data-n="compact">Start the proof</a><a href="#p=fermat,compact,compare" data-trail="compare">Spectral argument</a><a class="r" href="#p=fermat,shorter" data-n="shorter">Shorter route</a><a class="r" href="#p=fermat,replay" data-n="replay">Verify</a></div>'
-      + '<p class="claim"><a href="fermat-lean.zip" download>Download Lean ↓</a> &nbsp;·&nbsp; <button class="kernelbtn" type="button" onclick="window.readKernel()">Explore Lean</button> &nbsp;·&nbsp; <a href="fermat.pdf?v=9f5830714ace" target="_blank" rel="noopener">Seminar PDF</a></p></section>';
+      + '<p class="claim"><a href="fermat-lean.zip" download>Download Lean ↓</a> &nbsp;·&nbsp; <button class="kernelbtn" type="button" onclick="window.readKernel()">Explore Lean</button> &nbsp;·&nbsp; <a href="fermat.pdf?v=67159f4a4cbe" target="_blank" rel="noopener">Seminar PDF</a></p></section>';
   }
   function head(n, p, extra) {
     const nt = noteOf(n);
@@ -518,7 +518,7 @@
     try {
       if (isLib(n)) { await fillLib(p); } else { await fillItem(p); }
     } catch (err) {
-      p.body.innerHTML = '<p class="note-lead">Unable to open the result (' + esc(err.message) + '). <a href="fermat.pdf?v=9f5830714ace">Open the paper</a>.</p>';
+      p.body.innerHTML = '<p class="note-lead">Unable to open the result (' + esc(err.message) + '). <a href="fermat.pdf?v=67159f4a4cbe">Open the paper</a>.</p>';
     }
     p.el.classList.remove('loading');
   }
@@ -600,7 +600,7 @@
     const t = ev.target.closest('a.r[data-n], .q[data-i], .uses a[data-i], [data-dk], a.eq, a.ci, a.nl');
     if (!t) { return; }
     if (t.matches('a.eq, a.ci')) { ev.preventDefault(); showCard(t, true); return; }
-    if (t.matches('a.nl')) { window.open('fermat.pdf?v=9f5830714ace', '_blank', 'noopener'); return; }
+    if (t.matches('a.nl')) { window.open('fermat.pdf?v=67159f4a4cbe', '_blank', 'noopener'); return; }
     if (t.dataset.dk != null) {
       ev.preventDefault();
       defNode(t, paneEl).then((i) => { if (i != null) { hideCards(); openAt(k + 1, i); } });
@@ -1070,7 +1070,7 @@
     const body = overlay('help', 'How to read the proof in layers');
     body.innerHTML = '<p><a href="sources.html" target="_blank" rel="noopener">Where OpenAI’s work enters the proof</a> explains the source labels and the Lean verification.</p><p>Choose an exponent or a reference to open the next reading. Select the narrow vertical title of an earlier pane to return to it. <b>Go deeper</b> follows a result you have yet to open.</p>'
       + '<p>Hover over a reference for its statement. Use <b>Pin</b> to keep the preview. <b>Link</b> copies the current sequence of panes. Your marks and notes stay in this browser unless you export them.</p>'
-      + '<p>The layer number counts the shortest chain of references from the final theorem. The map follows the mathematical exposition. A single reading can cover several Lean declarations. Section and theorem numbers correspond to the <a href="fermat.pdf?v=9f5830714ace" target="_blank" rel="noopener">paper</a>.</p>'
+      + '<p>The layer number counts the shortest chain of references from the final theorem. The map follows the mathematical exposition. A single reading can cover several Lean declarations. Section and theorem numbers correspond to the <a href="fermat.pdf?v=67159f4a4cbe" target="_blank" rel="noopener">paper</a>.</p>'
       + '<dl><dt><kbd>/</kbd></dt><dd>find a result by name, number or title</dd><dt><kbd>M</kbd></dt><dd>the map of all layers</dd>'
       + '<dt><kbd>G</kbd></dt><dd>go deeper from the last pane</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>the previous or next pane</dd>'
       + '<dt><kbd>Alt</kbd> <kbd>←</kbd> <kbd>→</kbd></dt><dd>back and forward along your path</dd><dt><kbd>Home</kbd></dt><dd>back to the theorem</dd>'
@@ -1102,7 +1102,7 @@
     openPath(list, 'replace');
   }
   function stamp() {
-    $('#stamp').innerHTML = '<a href="sources.html" target="_blank" rel="noopener">Sources</a> · <a href="fermat.pdf?v=9f5830714ace" target="_blank" rel="noopener">PDF</a> · <a href="fermat-lean.zip" download>Lean ↓</a> · <a href="https://github.com/nasqret/flt-short" target="_blank" rel="noopener">GitHub</a>';
+    $('#stamp').innerHTML = '<a href="sources.html" target="_blank" rel="noopener">Sources</a> · <a href="fermat.pdf?v=67159f4a4cbe" target="_blank" rel="noopener">PDF</a> · <a href="fermat-lean.zip" download>Lean ↓</a> · <a href="https://github.com/nasqret/flt-short" target="_blank" rel="noopener">GitHub</a>';
   }
   window.__layers = {                // for tests and for recordings
     card: (sel) => showCard(doc.querySelector(sel), true), open: (id) => goTo(byId.get(id)),
@@ -1139,7 +1139,7 @@
     stamp();
     if (window.katex) { route(); } else { window.addEventListener('load', route, { once: true }); }
   }).catch((err) => {
-    stage.innerHTML = '<p style="padding:2rem;font-family:var(--sans)">The data of this page could not be loaded (' + esc(err.message) + '). <a href="fermat.pdf?v=9f5830714ace">Read the paper</a>.</p>';
+    stage.innerHTML = '<p style="padding:2rem;font-family:var(--sans)">The data of this page could not be loaded (' + esc(err.message) + '). <a href="fermat.pdf?v=67159f4a4cbe">Read the paper</a>.</p>';
   });
 })();
 
