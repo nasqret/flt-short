@@ -5,17 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fermat’s Last Theorem · Seminar edition · The proof in layers</title>
-<meta name="description" content="Follow Fermat’s Last Theorem from two OpenAI height results to the classical descents. Inspect the sources and see what Lean checked.">
+<meta name="description" content="Read the complete proof of Fermat’s Last Theorem in layers. Follow the spectral argument and classical descents, inspect the Lean dependencies and run both proofs.">
 <link rel="stylesheet" href="assets/katex.min.css">
 <link rel="stylesheet" href="layers.css?v=749463ff02">
+<link rel="stylesheet" href="seminar.css?v=20543174b45d">
 <script defer src="assets/katex.min.js"></script>
-<script defer src="reading.js?v=c25958e01e"></script>
-<script defer src="layers.js?v=86741c6f42"></script>
+<script defer src="seminar-reading.js?v=01c2e5982461"></script>
+<script defer src="seminar-ui.js?v=8a52352a44ff"></script>
 <link rel="canonical" href="https://nasqret.github.io/flt-short/seminar.html">
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="proof.html#p=fermat" title="Open the new proof with Lean"><b>Fermat’s Last Theorem</b><span id="sub"></span></a>
+  <a class="brand" href="index.html" title="About FLT Short"><b>Fermat’s Last Theorem</b><span id="sub"></span></a>
   <nav class="nav" aria-label="Your path through the proof">
     <button class="ib" id="backbtn" type="button" title="Back along your path (Alt+←)" aria-label="Back" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 3.5L5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="ib" id="fwdbtn" type="button" title="Forward along your path (Alt+→)" aria-label="Forward" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5L11 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -39,5 +40,11 @@
   <div id="panes" role="region" aria-label="The open results" tabindex="-1"></div>
 </main>
 <noscript><style>#stage,.bar{display:none}</style><p style="padding:2rem;font-family:sans-serif"><a href="fermat.pdf">Read the complete seminar paper as a PDF</a>. <a href="sources.html">Read the guide to OpenAI’s results and Lean verification</a>. Enable JavaScript for the interactive proof.</p></noscript>
+<dialog id="library" aria-labelledby="libtitle">
+<div class="line"><strong id="libtitle">Proof dependencies</strong><button id="libback">← Back</button><button id="close">Close ×</button></div>
+<p class="hint">Main proof · Compact. Search by Lean name, or follow a declaration to its direct dependencies.</p>
+<input id="search" type="search" aria-label="Search Lean names" placeholder="Search 116,649 declarations" autocomplete="off">
+<div id="results"></div><div id="view"></div>
+</dialog>
 </body>
 </html>

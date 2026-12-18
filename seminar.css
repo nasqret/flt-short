@@ -1,0 +1,34 @@
+/* Additional passages in the original seminar reader. */
+.opening .inputs a.r{color:#005947;border-bottom:1px solid #b1d5ca;background:#fff}
+.kernelbtn{padding:0;background:transparent;color:var(--accent);border:none;cursor:pointer;font:550 .8rem var(--sans)}
+.expanded-text{min-width:0;line-height:1.55}.expanded-text h3{font:650 1.13rem/1.35 var(--serif);letter-spacing:normal;color:var(--ink);text-transform:none;margin:1.2em 0 .45em}
+.expanded-text h4{font:650 1rem/1.35 var(--serif);margin:1em 0 .3em}.expanded-text .quote,.expanded-text .head{color:var(--accent-deep)}
+.expanded-text .katex-display,.paired-lead .katex-display{overflow-y:hidden;overflow-x:auto;margin:.5em 0;padding:.3em 0}
+.pbody .katex-display>.katex{width:max-content;min-width:100%;text-align:center}
+.pbody .display,.pbody .table,.expanded-text .formula{max-width:100%;overflow-x:auto}
+.expanded-text table{width:100%;font:.82rem/1.45 var(--sans);border-collapse:collapse}.expanded-text th,.expanded-text td{padding:.44rem .3rem;border-bottom:1px solid var(--hair);text-align:left}
+.expanded-text code,.expanded-text pre{overflow-wrap:anywhere;white-space:pre-wrap;font:.8rem/1.55 var(--mono)}
+.expanded-text pre{padding:.75rem;background:#eef3f8;border-radius:6px}
+.calculation>summary,.terms summary{color:var(--accent-deep);font:600 .85rem/1.5 var(--sans);cursor:pointer}
+.pbody .pair{margin:.85rem 0;border:1px solid #d5e0ec;padding:.55rem .7rem;border-radius:8px;background:#fafcfe}
+.pbody .pair>summary{font:600 .87rem var(--sans);color:var(--accent-deep);cursor:pointer}
+.pbody .pair .lean{margin:.7rem 0}.pair .lean pre.source{position:relative;background:#f1f5fa;max-height:22rem}
+.pair .lean .lh{overflow-wrap:anywhere}.pair .marked{background:#d7e9f8;box-shadow:inset 3px 0 #3577ad}
+.selectbar,.stepbar,.rbactions,#library .line{display:flex;align-items:center;gap:.45rem;margin-top:.75rem;font:.8rem/1.45 var(--sans)}
+.selectbar select,.pair button,#library button,#library input{border:1px solid #c8d6e4;border-radius:6px;padding:.35rem .58rem;background:#fff;color:#154e7e;font:500 .8rem/1.4 var(--sans);cursor:pointer}
+.selectbar select{min-width:0;flex:1;font-family:var(--mono);text-overflow:ellipsis}.selectbar button{font-size:1.08rem;padding:.19rem .55rem}
+.pair button:hover,#library button:hover{background:#e8f1fb}.pair button:disabled,#library button:disabled{opacity:.42;cursor:default}
+.rbbox{border-left:3px solid #5685b1;padding:.12rem .75rem .4rem;background:#f0f5fa;margin:.7rem 0}
+.stepbar{justify-content:space-between;margin-top:.3rem;color:#305475}
+.pbody .rbclaim,.pbody .rbtext,.terms p{font:.86rem/1.55 var(--sans);margin:.55rem 0;overflow-wrap:anywhere}
+.rbactions{flex-wrap:wrap}.rbactions a{margin-left:auto}
+#library{color:#193446;background:#fff;border:0;border-radius:12px;padding:20px;max-height:91dvh;width:min(94vw,940px);overflow:auto;box-shadow:0 12px 64px #0e2d4040;font:14px/1.5 var(--sans)}
+#library::backdrop{background:#152e43aa}#library .line{margin:0}#library .line strong{font-size:1rem;margin-right:auto}
+#library #search{width:100%;padding:.55rem;cursor:text}#library #results{max-height:25dvh;overflow:auto}#library .edge{display:block;width:100%;font:.8rem/1.5 var(--mono);text-align:left;border:none;border-bottom:1px solid #e6edf2;overflow-wrap:anywhere}
+#library .srcname{font:.82rem/1.5 var(--mono);overflow-wrap:anywhere}#library .badge{color:#91601c;margin:.35rem 0}
+#library pre.source{border:1px solid #d6e3ed;border-radius:6px;background:#f3f6fa;font:.8rem/1.6 var(--mono);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:.6rem;max-height:38dvh}
+#library pre.source span{display:block;padding-left:4em;text-indent:-4em}#library pre.source b{display:inline-block;width:3em;text-indent:0;text-align:right;font-weight:400;color:#647485;margin-right:1em}
+#library pre.source i,#library pre.source em{color:#1b6098;font-style:normal}
+#library h3{font-size:.92rem;margin:1rem 0 .25rem}
+.pbody .expanded-text .call{display:inline-block;padding:.45em .7em;background:#1a6358;color:white;border-radius:6px;text-decoration:none;font:600 .85rem var(--sans)}
+@media(max-width:520px){.pbody .pair{margin:.5rem -.18rem;padding:.5rem}.stepbar b{font-size:.7rem}#library{padding:12px}.rbactions{gap:.35rem}.rbactions a{margin:0}}

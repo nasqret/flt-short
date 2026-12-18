@@ -1,12 +1,12 @@
 # Fermat’s Last Theorem from spectral height inequalities
 
-[Project home](https://nasqret.github.io/flt-short/) · [Timeline](https://nasqret.github.io/flt-short/#history) · [Read the proof](https://nasqret.github.io/flt-short/proof.html) · [Sources and Lean verification](https://nasqret.github.io/flt-short/sources.html) · [Seminar paper](https://nasqret.github.io/flt-short/fermat.pdf)
+[Project home](https://nasqret.github.io/flt-short/) · [Timeline](https://nasqret.github.io/flt-short/#history) · [Read the proof](https://nasqret.github.io/flt-short/seminar.html#p=fermat) · [Sources and Lean verification](https://nasqret.github.io/flt-short/sources.html) · [Seminar paper](https://nasqret.github.io/flt-short/fermat.pdf)
 
 Start with the gap between consecutive powers. A spectral height inequality gives a strict upper bound for a product which the gap forces to be too large. For the smaller exponents we use classical descent, including a proof of the case n = 5 in the ring of integers of the real quadratic field of discriminant five.
 
 ## Complete proofs and verification
 
-[Read beside Lean](https://nasqret.github.io/flt-short/proof.html#p=fermat) · [Download both runnable proofs](fermat-lean.zip) · [Check the record](verification.json) · [What changed](https://nasqret.github.io/flt-short/proof.html#r=exact)
+[Read beside Lean](https://nasqret.github.io/flt-short/seminar.html#p=fermat) · [Download both runnable proofs](fermat-lean.zip) · [Check the record](verification.json) · [What changed](https://nasqret.github.io/flt-short/seminar.html#p=fermat,shorter)
 
 Both current proofs establish Mathlib’s FermatLastTheorem, without a conjectural premise. We are simplifying the proof. The main route (FermatGap.Compact.fermat) reaches 116,649 declarations. The shorter one (FermatGap.Stream.fermat) reaches 116,638. Both kernel replays report exactly propext, Classical.choice and Quot.sound. OpenAI supplied the spectral estimates. FLT Short specialized the comparison, adapted interpolation and descent, and developed the four-vector application, gap estimate and proof at five.
 
@@ -24,9 +24,9 @@ lake env python3 verify.py --root Stream
 
 Each full build checks the statement against Mathlib, writes the complete dependency graph as a TSV and checks the reachable terms in an empty Lean kernel environment. Expect “Kernel replay passed”. See README.txt and ORIGINS.json in the archive for the procedure and per-file acknowledgments. The first Python command only checks source integrity.
 
-The [reader](https://nasqret.github.io/flt-short/proof.html#p=fermat) pairs 29 sections with Lean. Its Readback examination covers nine closing declarations and 57 steps. Use Explore Lean to follow all main-proof dependencies. Specialized results stated in the exposition can be traced to their formal proofs. The English interpretation is open to review.
+The [reader](https://nasqret.github.io/flt-short/seminar.html#p=fermat) keeps the original seminar paths and integrates 29 sections with 153 Lean declarations. Use **Lean** in a panel to follow the corresponding code, or open the [side-by-side view](https://nasqret.github.io/flt-short/proof.html#r=fermat). Its Readback examination covers nine closing declarations and 57 steps. Use Explore Lean to follow all main-proof dependencies. Specialized results stated in the exposition can be traced to their formal proofs. The English interpretation is open to review.
 
-The seminar edition’s formal target is `FermatGap.Direct.fermat : FermatLastTheorem`. The paper presents a mathematical reading of the Lean proof. The paper states the spectral comparison for exponents at least seven, proved in [openai/math](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean).
+The original seminar PDF follows `FermatGap.Direct.fermat : FermatLastTheorem`. The paper presents a mathematical reading of the Lean proof. The paper states the spectral comparison for exponents at least seven, proved in [openai/math](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean).
 
 ## Project credits
 
@@ -36,17 +36,21 @@ The frontispiece is an AI-generated illustration inspired by the three direction
 
 ## Seminar edition reading paths
 
-- [Exponents at least seven](https://nasqret.github.io/flt-short/proof.html#p=fermat,large) · [The elementary gap](https://nasqret.github.io/flt-short/proof.html#p=fermat,large,gap) · [The strict product estimate](https://nasqret.github.io/flt-short/proof.html#p=fermat,large,bound)
-- [The choice of quadratic form](https://nasqret.github.io/flt-short/proof.html#p=fermat,large,bound,height,form) · [Spectral comparison](https://nasqret.github.io/flt-short/proof.html#p=fermat,large,bound,height,spectral)
-- [Fifth powers](https://nasqret.github.io/flt-short/proof.html#p=fermat,five) · [Cubes and sixth powers](https://nasqret.github.io/flt-short/proof.html#p=fermat,cube) · [Fourth powers](https://nasqret.github.io/flt-short/proof.html#p=fermat,four)
+- [Main proof](https://nasqret.github.io/flt-short/seminar.html#p=fermat,compact) · [The finite comparison](https://nasqret.github.io/flt-short/seminar.html#p=fermat,compact,compare) · [Shorter proof](https://nasqret.github.io/flt-short/seminar.html#p=fermat,shorter) · [Replay](https://nasqret.github.io/flt-short/seminar.html#p=fermat,replay)
 
-Select a reference to open its proof beside the current one. Press **G** to go deeper, **M** for the map and **/** for search. The **Link** button copies the open path. Notes and reading progress stay in the browser. The seven layers measure distance from the theorem in this exposition. They group many formal declarations into 39 readings.
+### Paths in the original paper
 
-The [jet example](https://nasqret.github.io/flt-short/sources.html#jets) follows the slope 128/37 into the spectral integral. The [dependency index](https://nasqret.github.io/flt-short/fermat.pdf#page=19) links the 39 readings in both directions. The [reading graph](proof-graph.json) explains all 83 connections, separately from the Lean kernel dependencies.
+- [Exponents at least seven](https://nasqret.github.io/flt-short/seminar.html#p=fermat,large) · [The elementary gap](https://nasqret.github.io/flt-short/seminar.html#p=fermat,large,gap) · [The strict product estimate](https://nasqret.github.io/flt-short/seminar.html#p=fermat,large,bound)
+- [The choice of quadratic form](https://nasqret.github.io/flt-short/seminar.html#p=fermat,large,bound,height,form) · [Spectral comparison](https://nasqret.github.io/flt-short/seminar.html#p=fermat,large,bound,height,spectral)
+- [Fifth powers](https://nasqret.github.io/flt-short/seminar.html#p=fermat,five) · [Cubes and sixth powers](https://nasqret.github.io/flt-short/seminar.html#p=fermat,cube) · [Fourth powers](https://nasqret.github.io/flt-short/seminar.html#p=fermat,four)
+
+Select a reference to open its proof beside the current one. Press **G** to go deeper, **M** for the map and **/** for search. The **Link** button copies the open path. Notes and reading progress stay in the browser. The ten layers measure distance from the theorem in this exposition. They group many formal declarations into 66 readings.
+
+The [jet example](https://nasqret.github.io/flt-short/sources.html#jets) follows the slope 128/37 into the spectral integral. The [dependency index](https://nasqret.github.io/flt-short/fermat.pdf#page=19) links the original 39 readings in both directions. The [reading graph](proof-graph.json) explains all 124 connections, separately from the Lean kernel dependencies.
 
 ## Formal proof
 
-The following record describes the earlier seminar edition. For the two current proofs see [the verification record](verification.json).
+The following record describes the original seminar PDF. For the two current proofs see [the verification record](verification.json).
 
 The closing argument applies the product estimate and a separate proof for fifth powers. The formal theorem uses the [Mathlib definition](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Basic.lean#L52-L64) with nonzero natural bases and every natural exponent at least three. In particular it includes composite exponents.
 
@@ -58,7 +62,7 @@ The Lean 4.33.1 kernel replay checked 120,462 declarations, including the final 
 
 ### Read the descent
 
-The [twelve steps in §5](https://nasqret.github.io/flt-short/proof.html#p=fermat,five) cover all 31 source declarations in ordinary mathematical language. Start with the [norm](https://nasqret.github.io/flt-short/proof.html#p=fermat,five,shape5,ring5), try the [division example](https://nasqret.github.io/flt-short/proof.html#p=fermat,five,drop5,step5,norm5,factor5,divide5), then follow the [fifth root](https://nasqret.github.io/flt-short/proof.html#p=fermat,five,drop5,step5,norm5) to the [strict decrease](https://nasqret.github.io/flt-short/proof.html#p=fermat,five,drop5). The division example illustrates the lemma. The standalone file proves the general result.
+The [twelve steps in §5](https://nasqret.github.io/flt-short/seminar.html#p=fermat,five) cover all 31 source declarations in ordinary mathematical language. Start with the [norm](https://nasqret.github.io/flt-short/seminar.html#p=fermat,five,shape5,ring5), try the [division example](https://nasqret.github.io/flt-short/seminar.html#p=fermat,five,drop5,step5,norm5,factor5,divide5), then follow the [fifth root](https://nasqret.github.io/flt-short/seminar.html#p=fermat,five,drop5,step5,norm5) to the [strict decrease](https://nasqret.github.io/flt-short/seminar.html#p=fermat,five,drop5). The division example illustrates the lemma. The standalone file proves the general result.
 
 ### Check exponent five
 

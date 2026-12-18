@@ -9,11 +9,11 @@
 <link rel="stylesheet" href="assets/katex.min.css">
 <link rel="stylesheet" href="readback.css?v=e2a6771454">
 <script>
-function legacy(){if(location.hash.startsWith('#p=') && location.hash!=='#p=fermat')location.replace('seminar.html'+location.search+location.hash)}
+function legacy(){if(!location.hash||location.hash.startsWith('#p='))location.replace('seminar.html'+location.search+(location.hash||'#p=fermat'))}
 legacy();addEventListener('hashchange',legacy);
 </script>
 <script defer src="readback-data.js?v=e2a6771454"></script>
-<script defer src="readback.js?v=e2a6771454"></script>
+<script defer src="readback.js?v=a338332307a8"></script>
 </head>
 <body>
 <a href="#article" class="skip">Skip to text</a>

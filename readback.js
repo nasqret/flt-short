@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const {pages,report,notation}=window.FLTPROOF;
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const href=d=>d.key==='fermat'?'#p=fermat':'#r='+d.key;
+const href=d=>'#r='+d.key;
 const link=(p,title)=>'<a href="'+href(p)+'">'+safe(title||p.short)+'</a>';
 const smallName=n=>n.replace(/^_private\..*?\.0\./,'').replace(/^(FermatGap\.|OAI\.NumberTheory\.(Beal\.|ExtendedRiemannHypothesis\.|Transcendence\.)?)/,'');
 const listing=pages.map((p,j)=>((!j||pages[j-1].section!==p.section)?'<h2>'+safe(p.section)+'</h2>':'')+'<a id="toc-'+p.key+'" href="'+href(p)+'"><span>'+String(j+1).padStart(2,'0')+'</span>'+safe(p.short)+'</a>').join('');
