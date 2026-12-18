@@ -1,0 +1,92 @@
+{
+  "archive": "fermat-lean.zip",
+  "compiler": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "counts": {
+    "added": 38,
+    "exact": {
+      "declarations": 116638,
+      "hash": "ed5b924637c8c5977ec1591f65bf2090323f544b135efda0a11a7712ac996977",
+      "lines": {
+        "Adapted": 1507,
+        "Lean": 22204,
+        "Library": 496,
+        "Mathlib": 257378,
+        "OpenAI": 91816,
+        "Project": 1492
+      },
+      "modules": 3556,
+      "origins": {
+        "Adapted": 167,
+        "Lean": 8276,
+        "Library": 213,
+        "Mathlib": 86958,
+        "OpenAI": 20763,
+        "Project": 261
+      },
+      "specialized": 94815,
+      "theorem": "FermatGap.Stream.fermat"
+    },
+    "line_saving": 113,
+    "net": 11,
+    "previous": {
+      "declarations": 116649,
+      "hash": "ef739e46f6f74ceac95649304cb6ee6d7207c20341c95f660b0ac3d31e4c8bbc",
+      "lines": {
+        "Adapted": 1511,
+        "Lean": 22204,
+        "Library": 496,
+        "Mathlib": 257381,
+        "OpenAI": 91742,
+        "Project": 1675
+      },
+      "modules": 3557,
+      "origins": {
+        "Adapted": 168,
+        "Lean": 8276,
+        "Library": 213,
+        "Mathlib": 86959,
+        "OpenAI": 20751,
+        "Project": 282
+      },
+      "specialized": 94928,
+      "theorem": "FermatGap.Compact.fermat"
+    },
+    "removed": 49
+  },
+  "credits": {
+    "FLT Short": 16,
+    "FLT Short adapting OpenAI": 10,
+    "OpenAI": 577,
+    "OpenAI adapted by FLT Short": 10,
+    "OpenAI with compatibility edits": 184
+  },
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": 797,
+  "openai": "d8a83e95f2784780115951f4e26343f0de305676",
+  "sha256": "60fc005bfcaca836e9e4ecba9403a2e8eb79f2f65ad74b94a4bfc5cce1cbbf6d",
+  "verification": {
+    "Compact": {
+      "imports": 793,
+      "lines": 153499,
+      "report": [
+        "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "roots #[FermatGap.Compact.fermat]",
+        "declarations 116649",
+        "axioms [propext, Classical.choice, Quot.sound]",
+        "Kernel replay passed"
+      ]
+    },
+    "Stream": {
+      "imports": 789,
+      "lines": 153106,
+      "report": [
+        "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "roots #[FermatGap.Stream.fermat]",
+        "declarations 116638",
+        "axioms [propext, Classical.choice, Quot.sound]",
+        "Kernel replay passed"
+      ]
+    }
+  }
+}

@@ -4,7 +4,29 @@
 
 Start with the gap between consecutive powers. A spectral height inequality gives a strict upper bound for a product which the gap forces to be too large. For the smaller exponents we use classical descent, including a proof of the case n = 5 in the ring of integers of the real quadratic field of discriminant five.
 
-The formal target is `FermatGap.Direct.fermat : FermatLastTheorem`. The paper presents a mathematical reading of the Lean proof. The paper states the spectral comparison for exponents at least seven, proved in [openai/math](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean).
+## Complete proofs and verification
+
+[Read beside Lean](https://nasqret.github.io/flt-short/proof.html#p=fermat) · [Download both runnable proofs](fermat-lean.zip) · [Check the record](verification.json) · [What changed](https://nasqret.github.io/flt-short/proof.html#r=exact)
+
+Both current proofs establish Mathlib’s FermatLastTheorem, without a conjectural premise. We are simplifying the proof. The main route (FermatGap.Compact.fermat) reaches 116,649 declarations. The shorter one (FermatGap.Stream.fermat) reaches 116,638. Both kernel replays report exactly propext, Classical.choice and Quot.sound. OpenAI supplied the spectral estimates. FLT Short specialized the comparison, adapted interpolation and descent, and developed the four-vector application, gap estimate and proof at five.
+
+Use Git, Python 3.9+ and [elan](https://github.com/leanprover/elan) on macOS or Linux. Use a fresh directory. The full builds fetch the pinned Mathlib dependency and can take several hours.
+
+~~~sh
+unzip fermat-lean.zip
+cd fermat-lean
+python3 verify.py --sources
+lake update
+lake exe cache get
+lake env python3 verify.py --root Compact
+lake env python3 verify.py --root Stream
+~~~
+
+Each full build checks the statement against Mathlib, writes the complete dependency graph as a TSV and checks the reachable terms in an empty Lean kernel environment. Expect “Kernel replay passed”. See README.txt and ORIGINS.json in the archive for the procedure and per-file acknowledgments. The first Python command only checks source integrity.
+
+The [reader](https://nasqret.github.io/flt-short/proof.html#p=fermat) pairs 29 sections with Lean. Its Readback examination covers nine closing declarations and 57 steps. Use Explore Lean to follow all main-proof dependencies. Specialized results stated in the exposition can be traced to their formal proofs. The English interpretation is open to review.
+
+The seminar edition’s formal target is `FermatGap.Direct.fermat : FermatLastTheorem`. The paper presents a mathematical reading of the Lean proof. The paper states the spectral comparison for exponents at least seven, proved in [openai/math](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean).
 
 ## Project credits
 
@@ -12,7 +34,7 @@ Bartosz Naskręcki (BN) coordinated this project, reviewed the original argument
 
 The frontispiece is an AI-generated illustration inspired by the three directions in the proof. It is an artistic interpretation.
 
-## Reading paths
+## Seminar edition reading paths
 
 - [Exponents at least seven](https://nasqret.github.io/flt-short/proof.html#p=fermat,large) · [The elementary gap](https://nasqret.github.io/flt-short/proof.html#p=fermat,large,gap) · [The strict product estimate](https://nasqret.github.io/flt-short/proof.html#p=fermat,large,bound)
 - [The choice of quadratic form](https://nasqret.github.io/flt-short/proof.html#p=fermat,large,bound,height,form) · [Spectral comparison](https://nasqret.github.io/flt-short/proof.html#p=fermat,large,bound,height,spectral)
@@ -24,13 +46,15 @@ The [jet example](https://nasqret.github.io/flt-short/sources.html#jets) follows
 
 ## Formal proof
 
+The following record describes the earlier seminar edition. For the two current proofs see [the verification record](verification.json).
+
 The closing argument applies the product estimate and a separate proof for fifth powers. The formal theorem uses the [Mathlib definition](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Basic.lean#L52-L64) with nonzero natural bases and every natural exponent at least three. In particular it includes composite exponents.
 
 - Theorem 3.4 applies [spectral comparison on a single interval](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/SpectralBound/Inequality.lean#L21-L31).
 - Proposition 5.1 uses [GoldenFive.lean](GoldenFive.lean), a single descent for both parities. Its [integer and natural statements](https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L412-L435) import only Mathlib. The [earlier edition](https://github.com/nasqret/flt-short/blob/84042b9d7bab4ec0a152448ad3f7d990d03bc847/fermat.pdf) gives an alternative based on a height bound and congruences.
 - For exponents [three](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Three.lean#L751-L771) and [four](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Four.lean#L267-L271), the formal proof uses Mathlib. The reading gives the descents in ordinary mathematical language.
 
-The Lean 4.33.1 kernel replay checked 120,462 declarations, including the final theorem and its dependencies. The application at five uses 9,599 declarations, including the 9,598 in an isolated replay of the standalone theorem. None comes from OpenAI. The full proof and the product estimate reach exactly the same set of OpenAI declarations. The recorded axiom set was `propext`, `Classical.choice`, and `Quot.sound`. That run used a compatibility port of the cited OpenAI development, with edits to 190 of 809 modules. The links here point to the original public versions. This repository publishes the exposition, GoldenFive.lean and public source references. The remaining project files and the full replay archive are private. The case of exponent five can be checked separately. The prose and its correspondence to Lean remain open to review.
+The Lean 4.33.1 kernel replay checked 120,462 declarations, including the final theorem and its dependencies. The application at five uses 9,599 declarations, including the 9,598 in an isolated replay of the standalone theorem. None comes from OpenAI. The full proof and the product estimate reach exactly the same set of OpenAI declarations. The recorded axiom set was `propext`, `Classical.choice`, and `Quot.sound`. That run used a compatibility port of the cited OpenAI development, with edits to 190 of 809 modules. The links here point to the original public versions. The project now publishes the two complete derivations described above. The prose and its correspondence to Lean remain open to review.
 
 ### Read the descent
 
