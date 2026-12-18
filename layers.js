@@ -384,7 +384,7 @@
       + '<p>For n ≥ 7, OpenAI’s spectral comparison gives the key upper bound. The smaller exponents use classical descent, including a separate Lean proof for n = 5.</p>'
       + '<div class="inputs"><a href="' + G.sources.spectral + '" data-trail="spectral">Theorem 3.4 · Spectral comparison</a>'
       + '<a href="' + G.sources.case5 + '" data-trail="case5">Proposition 5.1 · Fifth-power descent</a><a href="sources.html#jets" target="_blank" rel="noopener">Worked example · Jets</a></div>'
-      + '<p class="claim"><a href="sources.html" target="_blank" rel="noopener">Sources and Lean verification</a> &nbsp;·&nbsp; <a href="fermat.pdf" target="_blank" rel="noopener">Seminar paper · 16 pages</a></p></section>';
+      + '<p class="claim"><a href="sources.html" target="_blank" rel="noopener">Sources and Lean verification</a> &nbsp;·&nbsp; <a href="fermat.pdf" target="_blank" rel="noopener">Seminar paper · 19 pages</a></p></section>';
   }
   function head(n, p, extra) {
     const nt = noteOf(n);
@@ -420,8 +420,8 @@
   function purpose(n) {
     const g = n.guide;
     const jetFocus = ['spectral','directions','jetloss','jet','integral','local','metric','size'].includes(n.id);
-    return '<div class="role"><a class="step-index" href="fermat.pdf#page=16" target="_blank" rel="noopener">Step ' +
-        g.number + ' of 35</a> ' + esc(g.role)
+    return '<div class="role"><a class="step-index" href="fermat.pdf#page=19" target="_blank" rel="noopener">Step ' +
+        g.number + ' of ' + G.nodes.length + '</a> ' + esc(g.role)
         + (jetFocus ? ' <a href="sources.html#jets" class="jet-link" target="_blank" rel="noopener">Follow a jet through the proof ↗</a>' : '') + '</div>';
   }
 

@@ -357,10 +357,10 @@
       "title": "Fifth powers",
       "role": "A fifth-power solution would give a least positive coefficient in a quadratic ring and a way to decrease it.",
       "uses": {
-        "mod25": "Among the three bases, exactly one is divisible by five. Choose it as the right hand side.",
-        "shape5": "The fifth-power sum is a product of two coprime integers, one a quadratic norm.",
-        "start5": "The norm and the second coefficient satisfy the conditions needed for descent.",
-        "drop5": "The construction produces a smaller positive second coefficient, contradicting minimality."
+        "mod25": "A congruence fixes the signs so that the base on the right is a multiple of five.",
+        "shape5": "The sum factors as a rational integer times a quadratic norm.",
+        "start5": "The factorization produces the first admissible element.",
+        "drop5": "The smaller coefficient contradicts the least possible choice."
       },
       "passages": [
         "five"
@@ -385,19 +385,38 @@
         "shape5"
       ]
     },
+    "ring5": {
+      "title": "Coordinates and norm",
+      "role": "The identity for four times the norm rules out zero divisors. Norms also detect units and measure the size of remainders.",
+      "uses": {},
+      "passages": [
+        "ring5"
+      ],
+      "number": 24,
+      "usedBy": [
+        "shape5",
+        "divide5",
+        "unit5",
+        "coeff5",
+        "norm5"
+      ]
+    },
     "shape5": {
       "title": "A norm from the sum",
       "role": "The integral basis gives one factorization for both parities of the sum.",
       "uses": {
-        "mod25": "The right side has base divisible by five, so x + y = 5r with r nonzero."
+        "mod25": "The right side has base divisible by five, so x + y = 5r with r nonzero.",
+        "ring5": "The norm formula identifies the quartic factor of the sum."
       },
       "passages": [
         "shape5"
       ],
-      "number": 24,
+      "number": 25,
       "usedBy": [
         "five",
-        "start5"
+        "start5",
+        "step5",
+        "drop5"
       ]
     },
     "start5": {
@@ -409,51 +428,102 @@
       "passages": [
         "start5"
       ],
-      "number": 25,
+      "number": 26,
       "usedBy": [
         "five",
+        "norm5",
+        "step5",
+        "drop5"
+      ]
+    },
+    "divide5": {
+      "title": "Euclidean division",
+      "role": "Rounding the two coefficients produces a remainder of strictly smaller absolute norm.",
+      "uses": {
+        "ring5": "A nonzero divisor has nonzero norm. Conjugation converts division into two rational approximations."
+      },
+      "passages": [
+        "divide5"
+      ],
+      "number": 27,
+      "usedBy": [
+        "factor5"
+      ]
+    },
+    "factor5": {
+      "title": "Coprime products",
+      "role": "A nonzero element of least absolute norm generates its ideal. Unique factorization then splits a coprime product that is a fifth power, up to units.",
+      "uses": {
+        "divide5": "The remainder on division by an element of least nonzero absolute norm in an ideal vanishes. This proves that the ideal is principal."
+      },
+      "passages": [
+        "factor5"
+      ],
+      "number": 28,
+      "usedBy": [
+        "norm5"
+      ]
+    },
+    "unit5": {
+      "title": "Fifth roots of units",
+      "role": "Two possible multiplications by fifth powers reduce the problem to a unit with smaller second coefficient in absolute value.",
+      "uses": {
+        "ring5": "The norm of a unit is 1 or −1. This bounds the product of the two possible coefficients."
+      },
+      "passages": [
+        "unit5"
+      ],
+      "number": 29,
+      "usedBy": [
+        "norm5"
+      ]
+    },
+    "coeff5": {
+      "title": "The quartic as a norm",
+      "role": "The second coefficient of a fifth power is five times the second coefficient of its root times a new norm.",
+      "uses": {
+        "ring5": "The quadratic relation gives the coefficients of powers of the basis element and the formula for the new norm."
+      },
+      "passages": [
+        "coeff5"
+      ],
+      "number": 30,
+      "usedBy": [
         "norm5",
         "step5"
       ]
     },
-    "ring5": {
-      "title": "Division and units",
-      "role": "The norm gives unique factorization. Multiplication by a fifth power of a unit reduces its second coefficient in absolute value.",
-      "uses": {},
-      "passages": [
-        "ring5"
-      ],
-      "number": 26,
-      "usedBy": [
-        "norm5"
-      ]
-    },
     "norm5": {
       "title": "Extracting a fifth root",
-      "role": "Coprimality separates the two conjugates. Reduction modulo five removes the remaining unit.",
+      "role": "Coprimality separates the two conjugates. Cancellation modulo five removes the remaining unit.",
       "uses": {
-        "start5": "The definition of admissibility supplies coprimality, the fifth-power norm and divisibility by 25.",
-        "ring5": "Unique factorization supplies a root up to a unit. The unit calculation absorbs that factor."
+        "start5": "Admissibility supplies coprimality, the fifth-power norm and divisibility by five.",
+        "ring5": "The conjugation formula gives the square of the difference and the calculation modulo five.",
+        "factor5": "The conjugates are coprime, so factorization gives a root up to a unit.",
+        "coeff5": "Every fifth power has second coefficient divisible by five.",
+        "unit5": "The unit has second coefficient divisible by five, so it too is a fifth power."
       },
       "passages": [
         "norm5"
       ],
-      "number": 27,
+      "number": 31,
       "usedBy": [
         "step5"
       ]
     },
     "step5": {
       "title": "The next element",
-      "role": "The quartic in the coefficient of a fifth power is the norm of the next element.",
+      "role": "The quartic becomes the norm of the next element. Squaring the other factor gives its second fifth power.",
       "uses": {
-        "start5": "The next element must satisfy the same conditions with a possibly larger exponent.",
-        "norm5": "Write the original element as a fifth power to obtain two new integer coordinates."
+        "start5": "The next element must satisfy all five conditions of admissibility.",
+        "norm5": "Take a fifth root to obtain two new integer coordinates.",
+        "coeff5": "The formulas for the quartic give the factorization of the old coefficient and the coprimality of the new factors.",
+        "shape5": "The argument by prime exponents again splits a signed integer fifth power into coprime fifth powers."
       },
       "passages": [
         "step5"
       ],
-      "number": 28,
+      "number": 32,
       "usedBy": [
         "drop5"
       ]
@@ -462,18 +532,20 @@
       "title": "The strict decrease",
       "role": "A lower bound on the quartic shows that the new second coefficient is strictly smaller.",
       "uses": {
-        "step5": "The new element is admissible and its second coefficient is the square of the root’s second coefficient."
+        "shape5": "The factorization of the original equation gives the starting norm.",
+        "start5": "The set of admissible elements is nonempty, and its positive second coefficients have a minimum.",
+        "step5": "The next element is admissible and its second coefficient is the square of the root’s second coefficient."
       },
       "passages": [
         "drop5"
       ],
-      "number": 29,
+      "number": 33,
       "usedBy": [
         "five"
       ]
     },
     "cube": {
-      "number": 30,
+      "number": 34,
       "title": "Cubes and sixth powers",
       "role": "Descent at the prime above three rules out cubes. The same result applies to squares of the original bases at exponent six.",
       "uses": {
@@ -490,7 +562,7 @@
       ]
     },
     "ramified": {
-      "number": 31,
+      "number": 35,
       "title": "Orders above three",
       "role": "The distinguished factor has order three times the multiplicity minus two. The other two factors each have order one.",
       "uses": {},
@@ -504,7 +576,7 @@
       ]
     },
     "factor": {
-      "number": 32,
+      "number": 36,
       "title": "Extracting cubes",
       "role": "After removing the ramified prime, unique factorization produces three coprime cubes up to units.",
       "uses": {
@@ -519,7 +591,7 @@
       ]
     },
     "decrease": {
-      "number": 33,
+      "number": 37,
       "title": "Strict cubic descent",
       "role": "The remaining unit is a sign, yielding a new solution with smaller positive multiplicity.",
       "uses": {
@@ -534,7 +606,7 @@
       ]
     },
     "four": {
-      "number": 34,
+      "number": 38,
       "title": "Fourth powers",
       "role": "The stronger equation with a square on the right leads to a smaller positive solution.",
       "uses": {
@@ -549,7 +621,7 @@
       ]
     },
     "triangle": {
-      "number": 35,
+      "number": 39,
       "title": "Primitive right triangles",
       "role": "Factoring the square of half the even leg gives coprime parameters of opposite parity.",
       "uses": {},

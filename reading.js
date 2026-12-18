@@ -4,7 +4,7 @@ window.FLT_READING = {
   "artifact": {
    "repository": "nasqret/flt-short",
    "edition": "Lean 4.33.1",
-   "commit": "046998c1e5dd9bbaf553244215a174f11a03faa683ef50beb216d79d2a7d8c4e"
+   "commit": "c80ca68a87fe04768a0b6db56d73b5b49018d8dda34c7b4420335a8338dd0d78"
   },
   "root": 0,
   "notes": [
@@ -36,7 +36,7 @@ window.FLT_READING = {
    {
     "slug": "section6",
     "title": "§6 · Cubes, fourth powers and the conclusion",
-    "href": "fermat.pdf#page=13"
+    "href": "fermat.pdf#page=16"
    }
   ],
   "fields": [
@@ -153,22 +153,22 @@ window.FLT_READING = {
      28,
      30
     ],
-    "keywords": "FermatGap.Direct.five fifth_power integer_five  For nonzero integers  x,y,z  one has  x^5+y^5\\ne z^5. ",
+    "keywords": "FermatGap.Direct.five integer_five fifth_power  For nonzero integers  x,y,z  one has   x^5+y^5\\ne z^5 .  ",
     "origin": {
      "group": "descent",
      "label": "Classical descent · FLT Short",
-     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The project’s standalone Lean proof uses one integral basis for both parities. It imports only Mathlib.",
-     "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L434-L435",
-     "citeName": "fifth_power"
+     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The standalone proof works in one integral basis for both parities and imports only Mathlib.",
+     "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L412-L432",
+     "citeName": "integer_five"
     },
     "guide": {
      "title": "Fifth powers",
      "role": "A fifth-power solution would give a least positive coefficient in a quadratic ring and a way to decrease it.",
      "uses": {
-      "mod25": "Among the three bases, exactly one is divisible by five. Choose it as the right hand side.",
-      "shape5": "The fifth-power sum is a product of two coprime integers, one a quadratic norm.",
-      "start5": "The norm and the second coefficient satisfy the conditions needed for descent.",
-      "drop5": "The construction produces a smaller positive second coefficient, contradicting minimality."
+      "mod25": "A congruence fixes the signs so that the base on the right is a multiple of five.",
+      "shape5": "The sum factors as a rational integer times a quadratic norm.",
+      "start5": "The factorization produces the first admissible element.",
+      "drop5": "The smaller coefficient contradicts the least possible choice."
      },
      "passages": [
       "five"
@@ -184,7 +184,7 @@ window.FLT_READING = {
    {
     "id": "cube",
     "guide": {
-     "number": 30,
+     "number": 34,
      "title": "Cubes and sixth powers",
      "role": "Descent at the prime above three rules out cubes. The same result applies to squares of the original bases at exponent six.",
      "uses": {
@@ -205,7 +205,7 @@ window.FLT_READING = {
     "d": "Proposition 6.1",
     "t": "Descent in the Eisenstein integers",
     "fd": 5,
-    "p": 13,
+    "p": 16,
     "u": [
      31,
      32,
@@ -226,7 +226,7 @@ window.FLT_READING = {
    {
     "id": "four",
     "guide": {
-     "number": 34,
+     "number": 38,
      "title": "Fourth powers",
      "role": "The stronger equation with a square on the right leads to a smaller positive solution.",
      "uses": {
@@ -245,7 +245,7 @@ window.FLT_READING = {
     "d": "Proposition 6.2",
     "t": "Two right triangles and a smaller square",
     "fd": 5,
-    "p": 14,
+    "p": 17,
     "u": [
      34
     ],
@@ -997,17 +997,17 @@ window.FLT_READING = {
     "n": 4,
     "k": "L",
     "d": "Reduction · §5",
-    "t": "Signs and residues modulo 25",
+    "t": "Choosing the signs",
     "fd": 4,
     "p": 11,
     "u": [
      6
     ],
-    "keywords": "prime5 residue one_multiple primitive_case  If there is a nonzero solution, there is one with pairwise coprime signed bases and   5\\mid z .  ",
+    "keywords": "prime5 residue one_multiple primitive_case  Suppose  x^5+y^5=z^5  with   xyz\\ne0 .  We can arrange that  x,y,z  are pairwise coprime and  5\\mid z  if we allow signed bases. ",
     "origin": {
      "group": "descent",
      "label": "Classical descent · FLT Short",
-     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The project’s standalone Lean proof uses one integral basis for both parities. It imports only Mathlib.",
+     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The standalone proof works in one integral basis for both parities and imports only Mathlib.",
      "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L38-L38",
      "citeName": "prime5"
     },
@@ -1036,31 +1036,35 @@ window.FLT_READING = {
     "d": "Factorization · §5",
     "t": "A norm from the sum",
     "fd": 4,
-    "p": 11,
+    "p": 12,
     "u": [
-     24
+     24,
+     26
     ],
-    "keywords": "Gold start start_norm start_coprime  Let  x,y,z  be pairwise coprime nonzero signed bases with  x^5+y^5=z^5  and   5\\mid z .  In the quadratic ring  R=\\mathbb Z[\\varphi]  with   \\varphi=(1+\\sqrt5)/2 ,  conjugation sends  \\varphi  to   1-\\varphi .  Thus  N(a+b\\varphi)=(a+b\\varphi)(a+b(1-\\varphi))=a^2+ab-b^2.  There is a nonzero integer  r  divisible by  5  with  z^5=25r N(\\alpha),\\qquad \\alpha=10r^2-xy+5r^2\\varphi.  Both factors are fifth powers in   \\mathbb Z .  ",
+    "keywords": "start start_norm start_coprime  With the  signs chosen above ,   5\\mid z .  Since  t^5\\equiv t\\pmod5  for every integer   t ,  we have  x+y=5r  for some integer   r .  Here   r\\ne0 ,  for otherwise   z=0 .  We claim that  z^5=25r N(\\alpha),\\qquad \\alpha=10r^2-xy+5r^2\\varphi,  and that the two factors on the right are relatively prime. ",
     "origin": {
      "group": "descent",
      "label": "Classical descent · FLT Short",
-     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The project’s standalone Lean proof uses one integral basis for both parities. It imports only Mathlib.",
-     "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L36-L36",
-     "citeName": "Gold"
+     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The standalone proof works in one integral basis for both parities and imports only Mathlib.",
+     "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L323-L323",
+     "citeName": "start"
     },
     "guide": {
      "title": "A norm from the sum",
      "role": "The integral basis gives one factorization for both parities of the sum.",
      "uses": {
-      "mod25": "The right side has base divisible by five, so x + y = 5r with r nonzero."
+      "mod25": "The right side has base divisible by five, so x + y = 5r with r nonzero.",
+      "ring5": "The norm formula identifies the quartic factor of the sum."
      },
      "passages": [
       "shape5"
      ],
-     "number": 24,
+     "number": 25,
      "usedBy": [
       "five",
-      "start5"
+      "start5",
+      "step5",
+      "drop5"
      ]
     },
     "up": 2,
@@ -1071,64 +1075,74 @@ window.FLT_READING = {
     "n": 4,
     "k": "L",
     "d": "Quadratic arithmetic · §5",
-    "t": "Division and units",
+    "t": "The ring and its norm",
     "fd": 4,
     "p": 12,
     "u": [],
-    "keywords": "nonsquare norm_faithful goldDomain nearest box euclid goldenPID unit_reduce unit_root  Let  \\varphi=(1+\\sqrt5)/2  and   R=\\mathbb Z[\\varphi] .  The absolute value of the norm  N(u+v\\varphi)=u^2+uv-v^2  gives Euclidean division in   R .  Every unit  \\eta=u+v\\varphi  with  5\\mid v  is a fifth power in   R .  ",
+    "keywords": "Gold nonsquare norm_faithful goldDomain  Set   \\varphi=(1+\\sqrt5)/2 .  The elements of  R=\\Z[\\varphi]  have the form  a+b\\varphi  with   a,b\\in\\Z ,  since   \\varphi^2=1+\\varphi .  Multiplication and conjugation are given by  \\begin{aligned} (a+b\\varphi)(c+d\\varphi)&amp;=(ac+bd)+(ad+bc+bd)\\varphi,\\\\ \\overline{a+b\\varphi}&amp;=(a+b)-b\\varphi . \\end{aligned}  The norm  N(\\alpha)=\\alpha\\bar\\alpha  is multiplicative, with   N(a+b\\varphi)=a^2+ab-b^2 .  ",
     "origin": {
      "group": "descent",
      "label": "Classical descent · FLT Short",
-     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The project’s standalone Lean proof uses one integral basis for both parities. It imports only Mathlib.",
-     "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L40-L53",
-     "citeName": "nonsquare"
+     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The standalone proof works in one integral basis for both parities and imports only Mathlib.",
+     "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L36-L36",
+     "citeName": "Gold"
     },
     "guide": {
-     "title": "Division and units",
-     "role": "The norm gives unique factorization. Multiplication by a fifth power of a unit reduces its second coefficient in absolute value.",
+     "title": "Coordinates and norm",
+     "role": "The identity for four times the norm rules out zero divisors. Norms also detect units and measure the size of remainders.",
      "uses": {},
      "passages": [
       "ring5"
      ],
-     "number": 26,
+     "number": 24,
      "usedBy": [
+      "shape5",
+      "divide5",
+      "unit5",
+      "coeff5",
       "norm5"
      ]
     },
-    "up": 27,
-    "L": 5
+    "up": 25,
+    "L": 3
    },
    {
     "id": "norm5",
     "n": 4,
     "k": "L",
-    "d": "Lemma 5.2",
+    "d": "Lemma 5.5",
     "t": "Extracting a fifth root",
     "fd": 4,
-    "p": 12,
+    "p": 14,
     "u": [
      28,
-     26
+     26,
+     36,
+     38,
+     37
     ],
-    "keywords": "conjugates extract  Every  admissible element   \\alpha=a+b\\varphi  of   R=\\mathbb Z[\\varphi] ,  where   \\varphi=(1+\\sqrt5)/2 ,  is a fifth power in   R .  ",
+    "keywords": "conjugates extract  Let  \\alpha=a+b\\varphi\\in R  satisfy   \\gcd(5b,N(\\alpha))=1 ,   5\\mid b  and  N(\\alpha)=s^5  for some   s\\in\\Z .  Then  \\alpha  is a fifth power in   R .  In particular this holds for every admissible element. ",
     "origin": {
      "group": "descent",
      "label": "Classical descent · FLT Short",
-     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The project’s standalone Lean proof uses one integral basis for both parities. It imports only Mathlib.",
+     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The standalone proof works in one integral basis for both parities and imports only Mathlib.",
      "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L212-L221",
      "citeName": "conjugates"
     },
     "guide": {
      "title": "Extracting a fifth root",
-     "role": "Coprimality separates the two conjugates. Reduction modulo five removes the remaining unit.",
+     "role": "Coprimality separates the two conjugates. Cancellation modulo five removes the remaining unit.",
      "uses": {
-      "start5": "The definition of admissibility supplies coprimality, the fifth-power norm and divisibility by 25.",
-      "ring5": "Unique factorization supplies a root up to a unit. The unit calculation absorbs that factor."
+      "start5": "Admissibility supplies coprimality, the fifth-power norm and divisibility by five.",
+      "ring5": "The conjugation formula gives the square of the difference and the calculation modulo five.",
+      "factor5": "The conjugates are coprime, so factorization gives a root up to a unit.",
+      "coeff5": "Every fifth power has second coefficient divisible by five.",
+      "unit5": "The unit has second coefficient divisible by five, so it too is a fifth power."
      },
      "passages": [
       "norm5"
      ],
-     "number": 27,
+     "number": 31,
      "usedBy": [
       "step5"
      ]
@@ -1141,17 +1155,17 @@ window.FLT_READING = {
     "n": 4,
     "k": "L",
     "d": "Definition · §5",
-    "t": "The initial element",
+    "t": "What the descent preserves",
     "fd": 4,
-    "p": 11,
+    "p": 12,
     "u": [
      25
     ],
-    "keywords": "Admissible multiple_case  Write   \\varphi=(1+\\sqrt5)/2 ,   \\alpha=a+b\\varphi  and   N(\\alpha)=a^2+ab-b^2 .  Call  \\alpha  admissible if  b&gt;0,\\quad25\\mid b,\\quad\\gcd(5b,N(\\alpha))=1,  N(\\alpha)=s^5,\\qquad 5^e b=w^5  for integers  s,w  and an integer   e\\ge0 .  ",
+    "keywords": "Admissible multiple_case  Call  a+b\\varphi   admissible  if  \\begin{gathered} b&gt;0,\\quad 25\\mid b,\\quad \\gcd(5b,N(a+b\\varphi))=1,\\\\ N(a+b\\varphi)=s^5,\\qquad 5^e b=w^5 \\end{gathered}  for some  s,w\\in\\Z  and integer   e\\ge0 .  ",
     "origin": {
      "group": "descent",
      "label": "Classical descent · FLT Short",
-     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The project’s standalone Lean proof uses one integral basis for both parities. It imports only Mathlib.",
+     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The standalone proof works in one integral basis for both parities and imports only Mathlib.",
      "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L250-L255",
      "citeName": "Admissible"
     },
@@ -1164,11 +1178,12 @@ window.FLT_READING = {
      "passages": [
       "start5"
      ],
-     "number": 25,
+     "number": 26,
      "usedBy": [
       "five",
       "norm5",
-      "step5"
+      "step5",
+      "drop5"
      ]
     },
     "up": 2,
@@ -1178,33 +1193,37 @@ window.FLT_READING = {
     "id": "step5",
     "n": 4,
     "k": "L",
-    "d": "Construction · §5",
-    "t": "The next element",
+    "d": "Lemma 5.6",
+    "t": "Constructing the next element",
     "fd": 4,
-    "p": 12,
+    "p": 15,
     "u": [
      28,
-     27
+     27,
+     38,
+     25
     ],
-    "keywords": "nextPair quartic coefficient quartic_coprime advance  Let  \\alpha=a+b\\varphi  be  admissible , where   \\varphi=(1+\\sqrt5)/2 .  Write   \\alpha=(u+v\\varphi)^5 .  Then  \\gamma=u^2+uv+v^2+v^2\\varphi  is admissible with second coefficient  v^2  and exponent  2(e+1)  in place of   e .  ",
+    "keywords": "quartic_coprime advance  Let  \\alpha=a+b\\varphi  be admissible, with exponent  e  as in  the definition of admissibility . If   \\alpha=(u+v\\varphi)^5 ,  then  \\gamma=(u^2+uv+v^2)+v^2\\varphi  is admissible with exponent   2(e+1) .  ",
     "origin": {
      "group": "descent",
      "label": "Classical descent · FLT Short",
-     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The project’s standalone Lean proof uses one integral basis for both parities. It imports only Mathlib.",
-     "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L200-L201",
-     "citeName": "nextPair"
+     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The standalone proof works in one integral basis for both parities and imports only Mathlib.",
+     "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L277-L287",
+     "citeName": "quartic_coprime"
     },
     "guide": {
      "title": "The next element",
-     "role": "The quartic in the coefficient of a fifth power is the norm of the next element.",
+     "role": "The quartic becomes the norm of the next element. Squaring the other factor gives its second fifth power.",
      "uses": {
-      "start5": "The next element must satisfy the same conditions with a possibly larger exponent.",
-      "norm5": "Write the original element as a fifth power to obtain two new integer coordinates."
+      "start5": "The next element must satisfy all five conditions of admissibility.",
+      "norm5": "Take a fifth root to obtain two new integer coordinates.",
+      "coeff5": "The formulas for the quartic give the factorization of the old coefficient and the coprimality of the new factors.",
+      "shape5": "The argument by prime exponents again splits a signed integer fifth power into coprime fifth powers."
      },
      "passages": [
       "step5"
      ],
-     "number": 28,
+     "number": 32,
      "usedBy": [
       "drop5"
      ]
@@ -1219,15 +1238,17 @@ window.FLT_READING = {
     "d": "Conclusion · §5",
     "t": "The strict decrease",
     "fd": 4,
-    "p": 13,
+    "p": 15,
     "u": [
+     25,
+     28,
      29
     ],
-    "keywords": "quartic_bound decrease no_admissible  If  \\alpha=a+b\\varphi=(u+v\\varphi)^5  is admissible, the new second coefficient satisfies   0&lt;v^2&lt;b .  ",
+    "keywords": "quartic_bound decrease no_admissible  The second coefficient decreases from  b  to   v^2 ,  contradicting minimality. ",
     "origin": {
      "group": "descent",
      "label": "Classical descent · FLT Short",
-     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The project’s standalone Lean proof uses one integral basis for both parities. It imports only Mathlib.",
+     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The standalone proof works in one integral basis for both parities and imports only Mathlib.",
      "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L257-L263",
      "citeName": "quartic_bound"
     },
@@ -1235,12 +1256,14 @@ window.FLT_READING = {
      "title": "The strict decrease",
      "role": "A lower bound on the quartic shows that the new second coefficient is strictly smaller.",
      "uses": {
-      "step5": "The new element is admissible and its second coefficient is the square of the root’s second coefficient."
+      "shape5": "The factorization of the original equation gives the starting norm.",
+      "start5": "The set of admissible elements is nonempty, and its positive second coefficients have a minimum.",
+      "step5": "The next element is admissible and its second coefficient is the square of the root’s second coefficient."
      },
      "passages": [
       "drop5"
      ],
-     "number": 29,
+     "number": 33,
      "usedBy": [
       "five"
      ]
@@ -1251,7 +1274,7 @@ window.FLT_READING = {
    {
     "id": "ramified",
     "guide": {
-     "number": 31,
+     "number": 35,
      "title": "Orders above three",
      "role": "The distinguished factor has order three times the multiplicity minus two. The other two factors each have order one.",
      "uses": {},
@@ -1269,7 +1292,7 @@ window.FLT_READING = {
     "d": "First step · §6.1",
     "t": "Orders at the ramified prime",
     "fd": 5,
-    "p": 14,
+    "p": 16,
     "u": [],
     "keywords": "lambda_sq_dvd_c exists_Solution_of_Solution'  Let   \\mathcal E=\\Z[\\omega] ,  with  \\omega  a primitive cube root of unity, and   \\lambda=\\omega-1 .  Suppose that  \\epsilon  is a unit and  a^3+b^3=\\epsilon c^3,\\qquad c\\ne0,\\quad \\lambda\\nmid ab,\\quad\\lambda\\mid c,\\quad (a,b)=1.  Put   m=\\ord_\\lambda(c) .  Then  m\\ge2  and the factors  P_i=a+\\omega^i b  have orders  3m-2,1,1  in a suitable order. ",
     "L": 2,
@@ -1285,7 +1308,7 @@ window.FLT_READING = {
    {
     "id": "factor",
     "guide": {
-     "number": 32,
+     "number": 36,
      "title": "Extracting cubes",
      "role": "After removing the ramified prime, unique factorization produces three coprime cubes up to units.",
      "uses": {
@@ -1304,7 +1327,7 @@ window.FLT_READING = {
     "d": "Second step · §6.1",
     "t": "Extracting cubes from the factors",
     "fd": 5,
-    "p": 14,
+    "p": 16,
     "u": [
      31
     ],
@@ -1322,7 +1345,7 @@ window.FLT_READING = {
    {
     "id": "decrease",
     "guide": {
-     "number": 33,
+     "number": 37,
      "title": "Strict cubic descent",
      "role": "The remaining unit is a sign, yielding a new solution with smaller positive multiplicity.",
      "uses": {
@@ -1341,7 +1364,7 @@ window.FLT_READING = {
     "d": "Third step · §6.1",
     "t": "Lowering the multiplicity by one",
     "fd": 5,
-    "p": 14,
+    "p": 17,
     "u": [
      32,
      31
@@ -1360,7 +1383,7 @@ window.FLT_READING = {
    {
     "id": "triangle",
     "guide": {
-     "number": 35,
+     "number": 39,
      "title": "Primitive right triangles",
      "role": "Factoring the square of half the even leg gives coprime parameters of opposite parity.",
      "uses": {},
@@ -1376,7 +1399,7 @@ window.FLT_READING = {
     "d": "Parametrization · §6.2",
     "t": "Primitive right triangles",
     "fd": 5,
-    "p": 14,
+    "p": 17,
     "u": [],
     "keywords": "not_minimal  If  X^2+Y^2=W^2  for positive integers with  \\gcd(X,Y)=1  and  Y  even, then  X=m^2-l^2,\\qquad Y=2ml,\\qquad W=m^2+l^2  with  m&gt;l&gt;0  coprime and of opposite parity. ",
     "L": 2,
@@ -1388,16 +1411,162 @@ window.FLT_READING = {
      "citeName": "not_minimal"
     },
     "up": 4
+   },
+   {
+    "id": "divide5",
+    "n": 4,
+    "k": "L",
+    "d": "Lemma 5.2",
+    "t": "Rounding both coordinates",
+    "fd": 4,
+    "p": 13,
+    "u": [
+     26
+    ],
+    "keywords": "nearest box euclid  For  \\xi,\\delta\\in R  with  \\delta\\ne0  there is  q\\in R  such that   \\abs{N(\\xi-\\delta q)}&lt;\\abs{N(\\delta)} .  ",
+    "origin": {
+     "group": "descent",
+     "label": "Classical descent · FLT Short",
+     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The standalone proof works in one integral basis for both parities and imports only Mathlib.",
+     "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L70-L85",
+     "citeName": "nearest"
+    },
+    "guide": {
+     "title": "Euclidean division",
+     "role": "Rounding the two coefficients produces a remainder of strictly smaller absolute norm.",
+     "uses": {
+      "ring5": "A nonzero divisor has nonzero norm. Conjugation converts division into two rational approximations."
+     },
+     "passages": [
+      "divide5"
+     ],
+     "number": 27,
+     "usedBy": [
+      "factor5"
+     ]
+    },
+    "up": 36,
+    "L": 6
+   },
+   {
+    "id": "factor5",
+    "n": 4,
+    "k": "L",
+    "d": "Lemma 5.3",
+    "t": "Why coprime products split",
+    "fd": 4,
+    "p": 13,
+    "u": [
+     35
+    ],
+    "keywords": "goldenPID  Every ideal of  R  is principal. If two nonzero elements of  R  are coprime and their product is a fifth power, each is a fifth power times a unit. ",
+    "origin": {
+     "group": "descent",
+     "label": "Classical descent · FLT Short",
+     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The standalone proof works in one integral basis for both parities and imports only Mathlib.",
+     "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L111-L130",
+     "citeName": "goldenPID"
+    },
+    "guide": {
+     "title": "Coprime products",
+     "role": "A nonzero element of least absolute norm generates its ideal. Unique factorization then splits a coprime product that is a fifth power, up to units.",
+     "uses": {
+      "divide5": "The remainder on division by an element of least nonzero absolute norm in an ideal vanishes. This proves that the ideal is principal."
+     },
+     "passages": [
+      "factor5"
+     ],
+     "number": 28,
+     "usedBy": [
+      "norm5"
+     ]
+    },
+    "up": 27,
+    "L": 5
+   },
+   {
+    "id": "unit5",
+    "n": 4,
+    "k": "L",
+    "d": "Lemma 5.4",
+    "t": "Removing the unit",
+    "fd": 4,
+    "p": 13,
+    "u": [
+     26
+    ],
+    "keywords": "unit_reduce unit_root  If  \\eta=u+v\\varphi  is a unit of  R  and   5\\mid v ,  then  \\eta  is a fifth power in   R .  ",
+    "origin": {
+     "group": "descent",
+     "label": "Classical descent · FLT Short",
+     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The standalone proof works in one integral basis for both parities and imports only Mathlib.",
+     "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L136-L159",
+     "citeName": "unit_reduce"
+    },
+    "guide": {
+     "title": "Fifth roots of units",
+     "role": "Two possible multiplications by fifth powers reduce the problem to a unit with smaller second coefficient in absolute value.",
+     "uses": {
+      "ring5": "The norm of a unit is 1 or −1. This bounds the product of the two possible coefficients."
+     },
+     "passages": [
+      "unit5"
+     ],
+     "number": 29,
+     "usedBy": [
+      "norm5"
+     ]
+    },
+    "up": 27,
+    "L": 5
+   },
+   {
+    "id": "coeff5",
+    "n": 4,
+    "k": "L",
+    "d": "Identity · §5",
+    "t": "Where the quartic comes from",
+    "fd": 4,
+    "p": 14,
+    "u": [
+     26
+    ],
+    "keywords": "nextPair quartic coefficient  For an arbitrary  \\beta=u+v\\varphi  in   R ,  put  \\gamma=(u^2+uv+v^2)+v^2\\varphi,\\qquad H=N(\\gamma).  We shall use the same calculation twice. It shows first that the second coefficient of  \\beta^5  is divisible by five and then that the quotient by   5v ,  when   v\\ne0 ,  is the norm of the element needed for descent. ",
+    "origin": {
+     "group": "descent",
+     "label": "Classical descent · FLT Short",
+     "description": "Dirichlet and Legendre settled the case of fifth powers in 1825. The standalone proof works in one integral basis for both parities and imports only Mathlib.",
+     "cite": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L200-L201",
+     "citeName": "nextPair"
+    },
+    "guide": {
+     "title": "The quartic as a norm",
+     "role": "The second coefficient of a fifth power is five times the second coefficient of its root times a new norm.",
+     "uses": {
+      "ring5": "The quadratic relation gives the coefficients of powers of the basis element and the formula for the new norm."
+     },
+     "passages": [
+      "coeff5"
+     ],
+     "number": 30,
+     "usedBy": [
+      "norm5",
+      "step5"
+     ]
+    },
+    "up": 29,
+    "L": 4
    }
   ],
-  "deepest": 5,
+  "deepest": 6,
   "counts": [
    1,
    4,
    11,
-   4,
+   5,
+   9,
    8,
-   7
+   1
   ],
   "sources": {
    "release": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/README.md#L1-L7",
@@ -1416,7 +1585,7 @@ window.FLT_READING = {
    "fifthProof": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L412-L435",
    "previous": "https://github.com/nasqret/flt-short/blob/84042b9d7bab4ec0a152448ad3f7d990d03bc847/fermat.pdf",
    "drop": "#p=fermat,five,drop5",
-   "fifthRing": "#p=fermat,five,drop5,step5,norm5,ring5"
+   "fifthRing": "#p=fermat,five,shape5,ring5"
   }
  },
  "note": {
@@ -1483,13 +1652,13 @@ window.FLT_READING = {
    },
    "five": {
     "ti": "Fifth powers",
-    "st": "<p>For nonzero integers <span class=\"m\">x,y,z</span> one has</p><div class=\"dm\">x^5+y^5\\ne z^5.</div>",
+    "st": "<p>For nonzero integers <span class=\"m\">x,y,z</span> one has <span class=\"nw\"><span class=\"m\">x^5+y^5\\ne z^5</span>.</span></p>",
     "pf": [
      {
-      "html": "<p>Suppose there were a solution. A <a class=\"r\" href=\"#p=mod25\" data-n=\"mod25\">test modulo 25</a> lets us arrange <span class=\"m\">5\\mid z</span> by choosing signs. Set <span class=\"nw\"><span class=\"m\">\\varphi=(1+\\sqrt5)/2</span>.</span> The <a class=\"r\" href=\"#p=shape5\" data-n=\"shape5\">factorization of the sum</a> gives an element <span class=\"m\">\\alpha=a+b\\varphi</span> of <span class=\"m\">\\mathbb Z[\\varphi]</span> with <span class=\"nw\"><span class=\"m\">b&gt;0</span>.</span></p><p>Why introduce this number? Both its norm and a power of five times <span class=\"m\">b</span> are fifth powers. These two conditions, together with coprimality and divisibility, make <span class=\"m\">\\alpha</span> <a class=\"r\" href=\"#p=start5\" data-n=\"start5\">admissible</a>. Choose an admissible element with <span class=\"m\">b</span> least.</p><p>A fifth root <span class=\"m\">u+v\\varphi</span> then gives another admissible element. Its second coefficient is <span class=\"nw\"><span class=\"m\">v^2</span>,</span> and the <a class=\"r\" href=\"#p=drop5\" data-n=\"drop5\">strict decrease</a> gives <span class=\"nw\"><span class=\"m\">0&lt;v^2&lt;b</span>.</span> This contradicts the choice of <span class=\"nw\"><span class=\"m\">b</span>.</span> The descent works for both parities.</p>"
+      "html": "<p>The idea is to replace a hypothetical solution by an element <span class=\"m\">\\alpha=a+b\\varphi</span> with integer coefficients, where <span class=\"nw\"><span class=\"m\">\\varphi=(1+\\sqrt5)/2</span>.</span> We arrange the signs using <a class=\"r\" href=\"#p=mod25\" data-n=\"mod25\">a congruence</a> modulo <span class=\"nw\"><span class=\"m\">25</span>.</span> The <a class=\"r\" href=\"#p=shape5\" data-n=\"shape5\">factorization of the sum</a> then gives two fifth powers, one involving the norm of <span class=\"nw\"><span class=\"m\">\\alpha</span>,</span> the other involving its positive second coefficient <span class=\"nw\"><span class=\"m\">b</span>.</span> We shall call an element satisfying the <a class=\"r\" href=\"#p=start5\" data-n=\"start5\">resulting conditions</a> <em>admissible</em>.</p><p>Here is the point of taking a fifth root. For an admissible <span class=\"nw\"><span class=\"m\">\\alpha=(u+v\\varphi)^5</span>,</span> the second coefficient <span class=\"m\">b</span> factors as <span class=\"m\">5v</span> times the norm of another admissible element. Its second coefficient is <span class=\"nw\"><span class=\"m\">v^2</span>.</span> The <a class=\"r\" href=\"#p=drop5\" data-n=\"drop5\">strict inequality</a> <span class=\"m\">0&lt;v^2&lt;b</span> will finish the proof by infinite descent.</p>"
      }
     ],
-    "heading": "Why the descent works",
+    "heading": "How the descent works",
     "lean": [
      {
       "name": "FermatGap.Direct.five",
@@ -1497,19 +1666,6 @@ window.FLT_READING = {
       "own": true,
       "walk": true,
       "statement": "theorem five : FermatLastTheoremFor 5 :=\n  FermatGap.Golden.fifth_power"
-     },
-     {
-      "name": "fifth_power",
-      "kind": "theorem",
-      "own": true,
-      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L434-L435",
-      "file": "GoldenFive.lean",
-      "lines": [
-       434,
-       435
-      ],
-      "statement": "theorem fifth_power : FermatLastTheoremFor 5 :=\n  fermatLastTheoremFor_iff_int.mpr integer_five",
-      "project": "FLT Short"
      },
      {
       "name": "integer_five",
@@ -1522,6 +1678,19 @@ window.FLT_READING = {
        432
       ],
       "statement": "theorem integer_five : FermatLastTheoremWith ℤ 5 := by\n  apply fermatLastTheoremWith_of_fermatLastTheoremWith_coprime\n  intro x y z hx hy hz hg he\n  have hp : ∀ p : ℤ, Prime p → p ∣ x → p ∣ y → p ∣ z → False := by\n    intro p hprime hpx hpy hpz\n    apply hprime.not_isUnit\n    apply isUnit_of_dvd_one\n    rw [← hg]\n    apply Finset.dvd_gcd\n    intro b hb\n    simp only [Finset.mem_insert, Finset.mem_singleton] at hb\n    rcases hb with rfl | rfl | rfl\n    · exact hpx\n    · exact hpy\n    · exact hpz\n  rcases one_multiple x y z he with h | h | h\n  · exact primitive_case z (-y) x hz hx\n      (fun p H a b c => hp p H c (dvd_neg.mp b) a) h (by linear_combination -he)\n  · exact primitive_case z (-x) y hz hy\n      (fun p H a b c => hp p H (dvd_neg.mp b) c a) h (by linear_combination -he)\n  · exact primitive_case x y z hx hz hp h he",
+      "project": "FLT Short"
+     },
+     {
+      "name": "fifth_power",
+      "kind": "theorem",
+      "own": true,
+      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L434-L435",
+      "file": "GoldenFive.lean",
+      "lines": [
+       434,
+       435
+      ],
+      "statement": "theorem fifth_power : FermatLastTheoremFor 5 :=\n  fermatLastTheoremFor_iff_int.mpr integer_five",
       "project": "FLT Short"
      }
     ]
@@ -2439,11 +2608,11 @@ window.FLT_READING = {
     ]
    },
    "mod25": {
-    "ti": "Signs and residues modulo 25",
-    "st": "<p>If there is a nonzero solution, there is one with pairwise coprime signed bases and <span class=\"nw\"><span class=\"m\">5\\mid z</span>.</span></p>",
+    "ti": "Choosing the signs",
+    "st": "<p>Suppose <span class=\"m\">x^5+y^5=z^5</span> with <span class=\"nw\"><span class=\"m\">xyz\\ne0</span>.</span> We can arrange that <span class=\"m\">x,y,z</span> are pairwise coprime and <span class=\"m\">5\\mid z</span> if we allow signed bases.</p>",
     "pf": [
      {
-      "html": "<p>Move negative terms across the equality and apply <a class=\"r\" href=\"#p=reduce\" data-n=\"reduce\">primitive reduction</a>. Since</p><div class=\"dm\">(t+5k)^5\\equiv t^5\\pmod{25},</div><p>the fifth powers of units modulo <span class=\"m\">25</span> are <span class=\"nw\"><span class=\"m\">1,7,-7,-1</span>,</span> obtained from <span class=\"m\">1,2,3,4</span> respectively. No sum of two of them is in this set. At least one of <span class=\"m\">x,y,z</span> must therefore be divisible by <span class=\"nw\"><span class=\"m\">5</span>,</span> and coprimality rules out two.</p><p>In <span class=\"m\">x^5+y^5+(-z)^5=0</span> we can permute the terms and move the multiple of five to the right, changing its sign. This is where the odd exponent matters.</p>"
+      "html": "<p>Move negative terms across the equality and, if necessary, interchange the two sides. There are three nonzero terms, so we obtain a sum of two positive fifth powers equal to a third. Divide out the common factor as in Lemma <a class=\"r\" href=\"#p=reduce\" data-n=\"reduce\">2.1</a>. A prime dividing any two bases divides the fifth power of the third and hence the third base. Thus no prime divides two of the reduced bases.</p><p>For integers <span class=\"m\">t,k</span> the binomial theorem gives <span class=\"nw\"><span class=\"m\">(t+5k)^5\\equiv t^5\\pmod{25}</span>.</span> For <span class=\"m\">t=1,2,3,4</span> the four residues are <span class=\"nw\"><span class=\"m\">1,7,-7,-1</span>,</span> respectively. Their pairwise sums, allowing repetitions, lie in</p><div class=\"dm\">\\{0,\\ \\pm2,\\ \\pm6,\\ \\pm8,\\ \\pm14\\}\\pmod{25}.</div><p>None is a fifth power of a unit modulo <span class=\"nw\"><span class=\"m\">25</span>.</span> At least one base is therefore divisible by <span class=\"nw\"><span class=\"m\">5</span>,</span> and coprimality permits only one. If it is <span class=\"nw\"><span class=\"m\">x</span>,</span> write <span class=\"nw\"><span class=\"m\">z^5+(-y)^5=x^5</span>.</span> If it is <span class=\"nw\"><span class=\"m\">y</span>,</span> write <span class=\"nw\"><span class=\"m\">z^5+(-x)^5=y^5</span>.</span> Relabel so that <span class=\"nw\"><span class=\"m\">5\\mid z</span>.</span></p>"
      }
     ],
     "heading": "Proof",
@@ -2504,27 +2673,14 @@ window.FLT_READING = {
    },
    "shape5": {
     "ti": "A norm from the sum",
-    "st": "<p>Let <span class=\"m\">x,y,z</span> be pairwise coprime nonzero signed bases with <span class=\"m\">x^5+y^5=z^5</span> and <span class=\"nw\"><span class=\"m\">5\\mid z</span>.</span> In the quadratic ring <span class=\"m\">R=\\mathbb Z[\\varphi]</span> with <span class=\"nw\"><span class=\"m\">\\varphi=(1+\\sqrt5)/2</span>,</span> conjugation sends <span class=\"m\">\\varphi</span> to <span class=\"nw\"><span class=\"m\">1-\\varphi</span>.</span> Thus</p><div class=\"dm\">N(a+b\\varphi)=(a+b\\varphi)(a+b(1-\\varphi))=a^2+ab-b^2.</div><p>There is a nonzero integer <span class=\"m\">r</span> divisible by <span class=\"m\">5</span> with</p><div class=\"dm\">z^5=25r N(\\alpha),\\qquad \\alpha=10r^2-xy+5r^2\\varphi.</div><p>Both factors are fifth powers in <span class=\"nw\"><span class=\"m\">\\mathbb Z</span>.</span></p>",
+    "st": "<p>With the <a class=\"r\" href=\"#p=mod25\" data-n=\"mod25\">signs chosen above</a>, <span class=\"nw\"><span class=\"m\">5\\mid z</span>.</span> Since <span class=\"m\">t^5\\equiv t\\pmod5</span> for every integer <span class=\"nw\"><span class=\"m\">t</span>,</span> we have <span class=\"m\">x+y=5r</span> for some integer <span class=\"nw\"><span class=\"m\">r</span>.</span> Here <span class=\"nw\"><span class=\"m\">r\\ne0</span>,</span> for otherwise <span class=\"nw\"><span class=\"m\">z=0</span>.</span> We claim that</p><div class=\"dm\">z^5=25r N(\\alpha),\\qquad \\alpha=10r^2-xy+5r^2\\varphi,</div><p>and that the two factors on the right are relatively prime.</p>",
     "pf": [
      {
-      "html": "<p>After the <a class=\"r\" href=\"#p=mod25\" data-n=\"mod25\">choice of signs</a>, reduction modulo <span class=\"m\">5</span> gives <span class=\"m\">x+y=5r</span> with <span class=\"nw\"><span class=\"m\">r\\ne0</span>.</span> Expand the sum as</p><div class=\"dm\">(x+y)((x+y)^4-5xy(x+y)^2+5x^2y^2).</div><p>Substitute <span class=\"m\">5r</span> and use <span class=\"m\">N(\\alpha)=125r^4-25r^2xy+(xy)^2</span> to obtain the displayed identity.</p><p>Every prime divisor of <span class=\"m\">25r</span> divides <span class=\"nw\"><span class=\"m\">x+y</span>,</span> so it cannot divide <span class=\"nw\"><span class=\"m\">xy</span>.</span> Modulo that prime the norm is <span class=\"nw\"><span class=\"m\">(xy)^2</span>,</span> hence nonzero. The factors are coprime and their product is a fifth power. Prime factorization gives the assertion, including signs. Since <span class=\"m\">5^5\\mid z^5</span> and <span class=\"nw\"><span class=\"m\">5\\nmid N(\\alpha)</span>,</span> we also have <span class=\"nw\"><span class=\"m\">5\\mid r</span>.</span></p>"
+      "html": "<p>Indeed, the usual factorization gives</p><div class=\"dm\">x^5+y^5=(x+y)\\bigl((x+y)^4-5xy(x+y)^2+5x^2y^2\\bigr).</div><p>Substitute <span class=\"nw\"><span class=\"m\">x+y=5r</span>.</span> After removing <span class=\"m\">25r</span> we obtain <span class=\"nw\"><span class=\"m\">125r^4-25r^2xy+(xy)^2</span>,</span> precisely the norm of <span class=\"m\">\\alpha</span> in <a class=\"r\" href=\"#p=ring5\" data-n=\"ring5\">our coordinates</a>. Every prime dividing <span class=\"m\">25r</span> divides <span class=\"nw\"><span class=\"m\">x+y</span>,</span> so it cannot divide <span class=\"m\">xy</span> by coprimality. Modulo that prime the norm is <span class=\"nw\"><span class=\"m\">(xy)^2</span>,</span> which proves the claim.</p><p>In a product of two coprime nonzero integers that is a fifth power, each prime divisor occurs in just one factor and its exponent is a multiple of five. Since the exponent is odd, either sign is allowed. Consequently <span class=\"m\">25r</span> and <span class=\"m\">N(\\alpha)</span> are integer fifth powers. Also <span class=\"m\">5^5\\mid z^5</span> and <span class=\"nw\"><span class=\"m\">5\\nmid N(\\alpha)</span>,</span> so <span class=\"nw\"><span class=\"m\">5^3\\mid r</span>.</span> In particular <span class=\"nw\"><span class=\"m\">5\\mid r</span>.</span></p>"
      }
     ],
     "heading": "Proof",
     "lean": [
-     {
-      "name": "Gold",
-      "kind": "definition",
-      "own": true,
-      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L36-L36",
-      "file": "GoldenFive.lean",
-      "lines": [
-       36,
-       36
-      ],
-      "statement": "abbrev Gold := QuadraticAlgebra ℤ 1 1",
-      "project": "FLT Short"
-     },
      {
       "name": "start",
       "kind": "definition",
@@ -2567,15 +2723,28 @@ window.FLT_READING = {
     ]
    },
    "ring5": {
-    "ti": "Division and units",
-    "st": "<p>Let <span class=\"m\">\\varphi=(1+\\sqrt5)/2</span> and <span class=\"nw\"><span class=\"m\">R=\\mathbb Z[\\varphi]</span>.</span> The absolute value of the norm <span class=\"m\">N(u+v\\varphi)=u^2+uv-v^2</span> gives Euclidean division in <span class=\"nw\"><span class=\"m\">R</span>.</span> Every unit <span class=\"m\">\\eta=u+v\\varphi</span> with <span class=\"m\">5\\mid v</span> is a fifth power in <span class=\"nw\"><span class=\"m\">R</span>.</span></p>",
+    "ti": "The ring and its norm",
+    "st": "<p>Set <span class=\"nw\"><span class=\"m\">\\varphi=(1+\\sqrt5)/2</span>.</span> The elements of <span class=\"m\">R=\\Z[\\varphi]</span> have the form <span class=\"m\">a+b\\varphi</span> with <span class=\"nw\"><span class=\"m\">a,b\\in\\Z</span>,</span> since <span class=\"nw\"><span class=\"m\">\\varphi^2=1+\\varphi</span>.</span> Multiplication and conjugation are given by</p><div class=\"dm\">\\begin{aligned} (a+b\\varphi)(c+d\\varphi)&amp;=(ac+bd)+(ad+bc+bd)\\varphi,\\\\ \\overline{a+b\\varphi}&amp;=(a+b)-b\\varphi . \\end{aligned}</div><p>The norm <span class=\"m\">N(\\alpha)=\\alpha\\bar\\alpha</span> is multiplicative, with <span class=\"nw\"><span class=\"m\">N(a+b\\varphi)=a^2+ab-b^2</span>.</span></p>",
     "pf": [
      {
-      "html": "<p>Divide in <span class=\"m\">\\mathbb Q(\\sqrt5)</span> and round both coefficients to the nearest integers. Each coefficient of the error has absolute value at most <span class=\"nw\"><span class=\"m\">1/2</span>.</span> Its absolute norm is at most <span class=\"nw\"><span class=\"m\">1/4+1/4+1/4=3/4</span>.</span> Multiplying back by the divisor yields a remainder of strictly smaller absolute norm. Thus every ideal is principal and factorization is unique.</p><p>For the unit assertion use induction on <span class=\"nw\"><span class=\"m\">|v|</span>.</span> If <span class=\"nw\"><span class=\"m\">v=0</span>,</span> then <span class=\"nw\"><span class=\"m\">\\eta=\\pm1</span>.</span> Otherwise consider multiplying <span class=\"m\">\\eta</span> by <span class=\"m\">\\varphi^5=3+5\\varphi</span> or <span class=\"nw\"><span class=\"m\">\\varphi^{-5}=-8+5\\varphi</span>.</span> The two possible second coefficients are</p><div class=\"dm\">A=5u+8v,\\qquad B=5u-3v.</div><p>Both are multiples of <span class=\"nw\"><span class=\"m\">5</span>,</span> and</p><div class=\"dm\">A-B=11v,\\qquad AB=v^2+25N(\\eta).</div><p>As <span class=\"m\">N(\\eta)=\\pm1</span> and <span class=\"nw\"><span class=\"m\">|v|\\ge5</span>,</span> we get <span class=\"nw\"><span class=\"m\">|AB|\\le2v^2</span>.</span> If both absolute values were at least <span class=\"nw\"><span class=\"m\">|v|</span>,</span> they would each be at most <span class=\"nw\"><span class=\"m\">2|v|</span>.</span> This contradicts <span class=\"nw\"><span class=\"m\">|A-B|=11|v|</span>.</span> Choose the product with smaller second coefficient in absolute value. By induction it is a fifth power. The multiplier is a fifth power of a unit, so dividing it out proves the claim.</p>"
+      "html": "<p>We justify directly that these coordinates give an integral domain. The only integer solution of <span class=\"m\">s^2=5t^2</span> is <span class=\"nw\"><span class=\"m\">(0,0)</span>.</span> Indeed, if <span class=\"m\">t\\ne0</span> is possible, choose a solution with <span class=\"m\">\\abs t</span> least among those with <span class=\"nw\"><span class=\"m\">t\\ne0</span>.</span> Since <span class=\"m\">5</span> is prime, <span class=\"m\">s=5k</span> and <span class=\"nw\"><span class=\"m\">t^2=5k^2</span>,</span> giving a solution <span class=\"m\">(t,k)</span> with <span class=\"nw\"><span class=\"m\">0&lt;\\abs k&lt;\\abs t</span>.</span> This also proves the uniqueness of the two coordinates, since a nontrivial relation would make <span class=\"m\">\\sqrt5</span> rational. Now</p><div class=\"dm\">4N(a+b\\varphi)=(2a+b)^2-5b^2 .</div><p>Thus norm zero forces <span class=\"nw\"><span class=\"m\">a=b=0</span>.</span> Multiplicativity rules out zero divisors. An element is a unit precisely when its norm is <span class=\"nw\"><span class=\"m\">\\pm1</span>.</span> One direction follows by taking norms of inverses. In the other direction <span class=\"m\">\\bar\\alpha/N(\\alpha)</span> belongs to <span class=\"m\">R</span> and is the inverse.</p>"
      }
     ],
-    "heading": "Proof",
+    "heading": "Why the coordinates work",
     "lean": [
+     {
+      "name": "Gold",
+      "kind": "definition",
+      "own": true,
+      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L36-L36",
+      "file": "GoldenFive.lean",
+      "lines": [
+       36,
+       36
+      ],
+      "statement": "abbrev Gold := QuadraticAlgebra ℤ 1 1",
+      "project": "FLT Short"
+     },
      {
       "name": "nonsquare",
       "kind": "lemma",
@@ -2614,93 +2783,15 @@ window.FLT_READING = {
       ],
       "statement": "local instance goldDomain : IsDomain Gold := by\n  have : NoZeroDivisors Gold := ⟨by\n    intro x y h\n    have he := congrArg (norm (R := ℤ) (a := 1) (b := 1)) h\n    rw [map_mul, norm_zero] at he\n    exact (mul_eq_zero.mp he).imp (norm_faithful x) (norm_faithful y)⟩\n  exact NoZeroDivisors.to_isDomain Gold",
       "project": "FLT Short"
-     },
-     {
-      "name": "nearest",
-      "kind": "lemma",
-      "own": true,
-      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L70-L85",
-      "file": "GoldenFive.lean",
-      "lines": [
-       70,
-       85
-      ],
-      "statement": "lemma nearest (x n : ℤ) (hn : n ≠ 0) :\n    ∃ q : ℤ, 2 * |x - n*q| ≤ |n| := by\n  have h : 0 < n.natAbs := by omega\n  have h₁ := Int.le_bmod (x := x) h\n  have h₂ := Int.bmod_lt (x := x) h\n  have h₃ := Int.bmod_add_bdiv x n.natAbs\n  have aux : ∃ q, x - n*q = x.bmod n.natAbs := by\n    by_cases hp : 0 < n\n    · refine ⟨x.bdiv n.natAbs, ?_⟩\n      rw [Int.natCast_natAbs, abs_of_pos hp] at h₃\n      linarith\n    · refine ⟨-(x.bdiv n.natAbs), ?_⟩\n      rw [Int.natCast_natAbs, abs_of_nonpos (by omega : n ≤ 0)] at h₃\n      linarith\n  obtain ⟨q, hq⟩ := aux\n  exact ⟨q, by rw [hq, ← Int.natCast_natAbs]; rw [abs_eq_max_neg]; omega⟩",
-      "project": "FLT Short"
-     },
-     {
-      "name": "box",
-      "kind": "lemma",
-      "own": true,
-      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L87-L92",
-      "file": "GoldenFive.lean",
-      "lines": [
-       87,
-       92
-      ],
-      "statement": "lemma box (u v n : ℤ) (hn : 0 < n) (hu : 2*|u| ≤ n) (hv : 2*|v| ≤ n) :\n    |u*u + 1*u*v - 1*v*v| < n*n := by\n  have h₁ : 4*u^2 ≤ n^2 := by nlinarith [sq_abs u, abs_nonneg u]\n  have h₂ : 4*v^2 ≤ n^2 := by nlinarith [sq_abs v, abs_nonneg v]\n  rw [abs_lt]\n  constructor <;> nlinarith [sq_nonneg (u-v), sq_nonneg (u+v)]",
-      "project": "FLT Short"
-     },
-     {
-      "name": "euclid",
-      "kind": "lemma",
-      "own": true,
-      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L94-L109",
-      "file": "GoldenFive.lean",
-      "lines": [
-       94,
-       109
-      ],
-      "statement": "lemma euclid (a b : Gold) (hb : b ≠ 0) :\n    ∃ q : Gold, (a-b*q).norm.natAbs < b.norm.natAbs := by\n  have hn : b.norm ≠ 0 := fun h => hb (norm_faithful b h)\n  let t := a * star b\n  obtain ⟨u, hu⟩ := nearest t.re b.norm hn\n  obtain ⟨v, hv⟩ := nearest t.im b.norm hn\n  let q : Gold := ⟨u, v⟩\n  have eq : (a-b*q)*star b = t - b.norm • q := by\n    rw [sub_mul, mul_right_comm b, ← algebraMap_norm_eq_mul_star, Algebra.smul_def]\n  have h : |((a-b*q)*star b).norm| < |b.norm| * |b.norm| := by\n    rw [eq, norm_def]\n    simpa [q, smul_eq_mul] using box _ _ _ (abs_pos.mpr hn) hu hv\n  rw [map_mul, norm_star, abs_mul] at h\n  have := lt_of_mul_lt_mul_right h (abs_nonneg _)\n  rw [← Int.natCast_natAbs, ← Int.natCast_natAbs] at this\n  exact ⟨q, by exact_mod_cast this⟩",
-      "project": "FLT Short"
-     },
-     {
-      "name": "goldenPID",
-      "kind": "instance",
-      "own": true,
-      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L111-L130",
-      "file": "GoldenFive.lean",
-      "lines": [
-       111,
-       130
-      ],
-      "statement": "local instance goldenPID : IsPrincipalIdealRing Gold := by\n  classical\n  constructor\n  intro I\n  by_cases h : ∃ n : ℕ, ∃ z : Gold, z ∈ I ∧ z ≠ 0 ∧ z.norm.natAbs = n\n  · obtain ⟨z, hz, h0, hs⟩ := Nat.find_spec h\n    refine ⟨⟨z, le_antisymm ?_ ((Ideal.span_singleton_le_iff_mem I).mpr hz)⟩⟩\n    intro x hx\n    obtain ⟨q, hq⟩ := euclid x z h0\n    have hxq := I.sub_mem hx (I.mul_mem_right q hz)\n    have he : x - z*q = 0 := by\n      by_contra hne\n      exact (not_le.mpr hq) (hs.le.trans (Nat.find_min' h ⟨_, hxq, hne, rfl⟩))\n    exact Ideal.mem_span_singleton.mpr ⟨q, sub_eq_zero.mp he⟩\n  · have H : I = ⊥ := by\n      apply eq_bot_iff.mpr\n      intro x hx\n      exact show x = 0 from by_contra fun hx0 => h ⟨_, x, hx, hx0, rfl⟩\n    rw [H]\n    infer_instance",
-      "project": "FLT Short"
-     },
-     {
-      "name": "unit_reduce",
-      "kind": "lemma",
-      "own": true,
-      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L136-L159",
-      "file": "GoldenFive.lean",
-      "lines": [
-       136,
-       159
-      ],
-      "statement": "lemma unit_reduce (x : Gold) (hx : IsUnit x) (h5 : 5 ∣ x.im) (h0 : x.im ≠ 0) :\n    (5*x.re + 8*x.im).natAbs < x.im.natAbs ∨\n    (5*x.re - 3*x.im).natAbs < x.im.natAbs := by\n  let a := 5*x.re + 8*x.im\n  let b := 5*x.re - 3*x.im\n  have hb : 5 ≤ |x.im| := by rw [abs_eq_max_neg]; omega\n  have hi : 25 ≤ x.im^2 := by nlinarith [sq_abs x.im]\n  have prod : a*b = 25*x.norm + x.im^2 := by\n    dsimp [a, b]; rw [norm_def]; ring\n  have hu := Int.isUnit_iff.mp (isUnit_iff_norm_isUnit.mp hx)\n  have bound : |a| * |b| ≤ 2*|x.im|^2 := by\n    rw [← abs_mul, prod, sq_abs, abs_le]\n    rcases hu with hu|hu <;> rw [hu] <;> constructor <;> linarith\n  have far : 11*|x.im| ≤ |a| + |b| := by\n    rw [show 11 * |x.im| = |a-b| by\n      rw [show a-b = 11*x.im by dsimp [a, b]; ring, abs_mul, abs_of_pos (by decide : (0:ℤ)<11)]]\n    exact abs_sub _ _\n  have small : |a| < |x.im| ∨ |b| < |x.im| := by\n    by_contra! h\n    rcases le_total |a| |b| with h'|h'\n    · nlinarith [mul_le_mul_of_nonneg_right h.1 (abs_nonneg b)]\n    · nlinarith [mul_le_mul_of_nonneg_left h.2 (abs_nonneg a)]\n  simp only [← Int.natCast_natAbs] at small\n  exact_mod_cast small",
-      "project": "FLT Short"
-     },
-     {
-      "name": "unit_root",
-      "kind": "lemma",
-      "own": true,
-      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L162-L194",
-      "file": "GoldenFive.lean",
-      "lines": [
-       162,
-       194
-      ],
-      "statement": "lemma unit_root (x : Gold) (hx : IsUnit x) (h5 : 5 ∣ x.im) :\n    ∃ r : Gold, x = r^5 := by\n  by_cases h : x.im = 0\n  · have hu := Int.isUnit_iff.mp (isUnit_iff_norm_isUnit.mp hx)\n    rw [norm_def, h] at hu\n    have hh : x.re = 1 ∨ x.re = -1 := by\n      rcases hu with hu|hu\n      · exact sq_eq_one_iff.mp (by nlinarith)\n      · nlinarith\n    rcases hh with hh | hh\n    · exact ⟨1, by rw [one_pow]; ext <;> simp [h, hh]⟩\n    · exact ⟨-1, by norm_num; ext <;> simp [h, hh]⟩\n  let φ : Gold := ⟨0, 1⟩\n  let ψ : Gold := ⟨-1, 1⟩\n  have rel : φ*ψ = 1 := by decide\n  have hφ : IsUnit φ := isUnit_iff_norm_isUnit.mpr (Int.isUnit_iff.mpr (by decide))\n  have hψ : IsUnit ψ := isUnit_iff_norm_isUnit.mpr (Int.isUnit_iff.mpr (by decide))\n  have recStep : ∃ y w : Gold, IsUnit y ∧ 5 ∣ y.im ∧ y.im.natAbs < x.im.natAbs ∧ x = y*w^5 := by\n    rcases unit_reduce x hx h5 h with ha|hb\n    · have eq : (x*φ^5).im = 5*x.re + 8*x.im := by\n        simp [φ, pow_succ]; ring\n      refine ⟨x*φ^5, ψ, hx.mul (hφ.pow _), ?_, eq.symm ▸ ha, ?_⟩\n      · rw [eq]; omega\n      · rw [mul_assoc, ← mul_pow, rel, one_pow, mul_one]\n    · have eq : (x*ψ^5).im = 5*x.re - 3*x.im := by\n        simp [ψ, pow_succ]; ring\n      refine ⟨x*ψ^5, φ, hx.mul (hψ.pow _), ?_, eq.symm ▸ hb, ?_⟩\n      · rw [eq]; omega\n      · rw [mul_assoc, ← mul_pow, mul_comm ψ, rel, one_pow, mul_one]\n  obtain ⟨y, w, hy, hy5, hs, eq⟩ := recStep\n  obtain ⟨r, hr⟩ := unit_root y hy hy5\n  exact ⟨r*w, by rw [eq, hr, mul_pow]⟩\ntermination_by x.im.natAbs",
-      "project": "FLT Short"
      }
     ]
    },
    "norm5": {
     "ti": "Extracting a fifth root",
-    "st": "<p>Every <a class=\"r\" href=\"#p=start5\" data-n=\"start5\">admissible element</a> <span class=\"m\">\\alpha=a+b\\varphi</span> of <span class=\"nw\"><span class=\"m\">R=\\mathbb Z[\\varphi]</span>,</span> where <span class=\"nw\"><span class=\"m\">\\varphi=(1+\\sqrt5)/2</span>,</span> is a fifth power in <span class=\"nw\"><span class=\"m\">R</span>.</span></p>",
+    "st": "<p>Let <span class=\"m\">\\alpha=a+b\\varphi\\in R</span> satisfy <span class=\"nw\"><span class=\"m\">\\gcd(5b,N(\\alpha))=1</span>,</span> <span class=\"m\">5\\mid b</span> and <span class=\"m\">N(\\alpha)=s^5</span> for some <span class=\"nw\"><span class=\"m\">s\\in\\Z</span>.</span> Then <span class=\"m\">\\alpha</span> is a fifth power in <span class=\"nw\"><span class=\"m\">R</span>.</span> In particular this holds for every admissible element.</p>",
     "pf": [
      {
-      "html": "<p>Write <span class=\"nw\"><span class=\"m\">\\bar\\alpha=a+b(1-\\varphi)</span>.</span> Any common divisor of the two conjugates divides both</p><div class=\"dm\">\\alpha\\bar\\alpha=N(\\alpha),\\qquad(\\alpha-\\bar\\alpha)^2=5b^2.</div><p>These integers are coprime by admissibility. Their integer Bézout identity forces the common divisor to divide <span class=\"m\">1</span> in <span class=\"nw\"><span class=\"m\">R</span>.</span></p><p>The product is a fifth power. By <a class=\"r\" href=\"#p=ring5\" data-n=\"ring5\">unique factorization and the unit calculation</a>, first write <span class=\"m\">\\alpha=\\eta\\beta^5</span> with <span class=\"m\">\\eta</span> a unit. It remains to absorb <span class=\"nw\"><span class=\"m\">\\eta</span>.</span></p><p>Modulo <span class=\"m\">5R</span> a scalar means the image of an integer. Every fifth power is a scalar, since the mixed binomial coefficients vanish and <span class=\"nw\"><span class=\"m\">\\varphi^5=3+5\\varphi</span>.</span> Also <span class=\"m\">\\alpha</span> is a scalar since <span class=\"nw\"><span class=\"m\">5\\mid b</span>.</span> Its norm is prime to five, so <span class=\"m\">\\alpha</span> and <span class=\"m\">\\beta^5</span> are both nonzero modulo <span class=\"nw\"><span class=\"m\">5R</span>.</span> The nonzero scalars form a copy of <span class=\"nw\"><span class=\"m\">\\mathbb F_5^\\times</span>.</span> Hence their quotient <span class=\"m\">\\eta</span> is scalar as well. Its second coefficient is divisible by <span class=\"nw\"><span class=\"m\">5</span>,</span> precisely the condition in the unit calculation. Thus <span class=\"m\">\\eta</span> itself is a fifth power.</p>"
+      "html": "<p>First separate the conjugates. A common divisor of <span class=\"m\">\\alpha</span> and <span class=\"m\">\\bar\\alpha</span> divides their product <span class=\"m\">N(\\alpha)</span> and also</p><div class=\"dm\">(\\alpha-\\bar\\alpha)^2=b^2(2\\varphi-1)^2=5b^2 .</div><p>These two rational integers are coprime by <span class=\"nw\"><span class=\"m\">\\gcd(5b,N(\\alpha))=1</span>.</span> Their integer Bézout identity shows that the common divisor divides <span class=\"m\">1</span> in <span class=\"nw\"><span class=\"m\">R</span>.</span> Since <span class=\"nw\"><span class=\"m\">5\\nmid N(\\alpha)</span>,</span> both conjugates are nonzero. Apply Lemma <a class=\"r\" href=\"#p=factor5\" data-n=\"factor5\">5.3</a> to <span class=\"m\">\\alpha\\bar\\alpha=s^5</span> to obtain <span class=\"m\">\\alpha=\\eta\\beta^5</span> with <span class=\"m\">\\eta</span> a unit.</p><p>It remains to show that the second coefficient of <span class=\"m\">\\eta</span> is divisible by five. Put <span class=\"nw\"><span class=\"m\">\\theta=\\beta^5</span>.</span> Its second coefficient is divisible by five by the calculation of <a class=\"r\" href=\"#p=coeff5\" data-n=\"coeff5\">the second coefficient of a fifth power</a>. The same holds for <span class=\"m\">\\alpha</span> by hypothesis. The multiplication and <a class=\"r\" href=\"#p=ring5\" data-n=\"ring5\">conjugation formulas</a> in <span class=\"m\">R</span> show that the second coefficient of <span class=\"m\">\\alpha\\bar\\theta</span> is also divisible by five. But</p><div class=\"dm\">\\alpha\\bar\\theta=N(\\theta)\\eta,\\qquad N(\\alpha)=N(\\eta)N(\\theta).</div><p>Since <span class=\"nw\"><span class=\"m\">5\\nmid N(\\alpha)</span>,</span> we may cancel the integer <span class=\"m\">N(\\theta)</span> modulo five. The required divisibility follows. By Lemma <a class=\"r\" href=\"#p=unit5\" data-n=\"unit5\">5.4</a> write <span class=\"nw\"><span class=\"m\">\\eta=\\rho^5</span>.</span> Then <span class=\"nw\"><span class=\"m\">\\alpha=(\\rho\\beta)^5</span>.</span> The conditions in <a class=\"r\" href=\"#p=start5\" data-n=\"start5\">the definition of admissibility</a> imply all the hypotheses of this lemma.</p>"
      }
     ],
     "heading": "Proof",
@@ -2734,14 +2825,14 @@ window.FLT_READING = {
     ]
    },
    "start5": {
-    "ti": "The initial element",
-    "st": "<p>Write <span class=\"nw\"><span class=\"m\">\\varphi=(1+\\sqrt5)/2</span>,</span> <span class=\"m\">\\alpha=a+b\\varphi</span> and <span class=\"nw\"><span class=\"m\">N(\\alpha)=a^2+ab-b^2</span>.</span> Call <span class=\"m\">\\alpha</span> admissible if</p><div class=\"dm\">b&gt;0,\\quad25\\mid b,\\quad\\gcd(5b,N(\\alpha))=1,</div><div class=\"dm\">N(\\alpha)=s^5,\\qquad 5^e b=w^5</div><p>for integers <span class=\"m\">s,w</span> and an integer <span class=\"nw\"><span class=\"m\">e\\ge0</span>.</span></p>",
+    "ti": "What the descent preserves",
+    "st": "<p>Call <span class=\"m\">a+b\\varphi</span> <em>admissible</em> if</p><div class=\"dm\">\\begin{gathered} b&gt;0,\\quad 25\\mid b,\\quad \\gcd(5b,N(a+b\\varphi))=1,\\\\ N(a+b\\varphi)=s^5,\\qquad 5^e b=w^5 \\end{gathered}</div><p>for some <span class=\"m\">s,w\\in\\Z</span> and integer <span class=\"nw\"><span class=\"m\">e\\ge0</span>.</span></p>",
     "pf": [
      {
-      "html": "<p>Take the <a class=\"r\" href=\"#p=shape5\" data-n=\"shape5\">element obtained by factoring the sum</a>. Here <span class=\"m\">b=5r^2</span> with <span class=\"m\">5\\mid r</span> and <span class=\"nw\"><span class=\"m\">r\\ne0</span>.</span> The norm is a fifth power coprime to <span class=\"nw\"><span class=\"m\">25r</span>,</span> hence also to <span class=\"nw\"><span class=\"m\">5b</span>.</span> Squaring the other fifth power gives</p><div class=\"dm\">(25r)^2=5^3b.</div><p>This starts the descent with <span class=\"nw\"><span class=\"m\">e=3</span>.</span> We allow <span class=\"m\">e</span> to grow because the positive integer we want to decrease is <span class=\"nw\"><span class=\"m\">b</span>.</span></p>"
+      "html": "<p>The element in <a class=\"r\" href=\"#p=shape5\" data-n=\"shape5\">the factorization of the sum</a> is admissible. Indeed <span class=\"m\">b=5r^2&gt;0</span> is divisible by <span class=\"nw\"><span class=\"m\">25</span>,</span> and each prime dividing <span class=\"m\">5b</span> divides <span class=\"nw\"><span class=\"m\">25r</span>.</span> We already know that the norm is a fifth power. Squaring the other factor gives <span class=\"nw\"><span class=\"m\">5^3 b=(25r)^2</span>,</span> also a fifth power. Thus <span class=\"m\">e=3</span> works initially. The freedom to change <span class=\"m\">e</span> will let us repeat the construction.</p>"
      }
     ],
-    "heading": "How a solution starts the descent",
+    "heading": "The starting element",
     "lean": [
      {
       "name": "Admissible",
@@ -2772,54 +2863,15 @@ window.FLT_READING = {
     ]
    },
    "step5": {
-    "ti": "The next element",
-    "st": "<p>Let <span class=\"m\">\\alpha=a+b\\varphi</span> be <a class=\"r\" href=\"#p=start5\" data-n=\"start5\">admissible</a>, where <span class=\"nw\"><span class=\"m\">\\varphi=(1+\\sqrt5)/2</span>.</span> Write <span class=\"nw\"><span class=\"m\">\\alpha=(u+v\\varphi)^5</span>.</span> Then</p><div class=\"dm\">\\gamma=u^2+uv+v^2+v^2\\varphi</div><p>is admissible with second coefficient <span class=\"m\">v^2</span> and exponent <span class=\"m\">2(e+1)</span> in place of <span class=\"nw\"><span class=\"m\">e</span>.</span></p>",
+    "ti": "Constructing the next element",
+    "st": "<p>Let <span class=\"m\">\\alpha=a+b\\varphi</span> be admissible, with exponent <span class=\"m\">e</span> as in <a class=\"r\" href=\"#p=start5\" data-n=\"start5\">the definition of admissibility</a>. If <span class=\"nw\"><span class=\"m\">\\alpha=(u+v\\varphi)^5</span>,</span> then <span class=\"m\">\\gamma=(u^2+uv+v^2)+v^2\\varphi</span> is admissible with exponent <span class=\"nw\"><span class=\"m\">2(e+1)</span>.</span></p>",
     "pf": [
      {
-      "html": "<p>Take the <a class=\"r\" href=\"#p=norm5\" data-n=\"norm5\">fifth root</a> <span class=\"nw\"><span class=\"m\">\\beta=u+v\\varphi</span>.</span> Why choose this <span class=\"m\">\\gamma</span>? Expanding <span class=\"m\">\\beta^5</span> using <span class=\"m\">\\varphi^2=1+\\varphi</span> gives <span class=\"nw\"><span class=\"m\">b=5vH</span>,</span> where</p><div class=\"dm\">\\begin{aligned} H&amp;=u^4+2u^3v+4u^2v^2+3uv^3+v^4\\\\ &amp;=N(\\beta)^2+5uv^2(u+v)\\\\ &amp;=N(\\gamma). \\end{aligned}</div><p>The same quartic occurs in the old coefficient and the new norm.</p><p>Since <span class=\"m\">v\\mid b</span> and <span class=\"nw\"><span class=\"m\">N(\\beta)\\mid N(\\alpha)</span>,</span> we have <span class=\"nw\"><span class=\"m\">\\gcd(5v,N(\\beta))=1</span>.</span> The second expression for <span class=\"m\">H</span> now gives <span class=\"nw\"><span class=\"m\">\\gcd(5v,H)=1</span>.</span> From <span class=\"m\">25\\mid b=5vH</span> it follows that <span class=\"nw\"><span class=\"m\">5\\mid v</span>.</span> Hence <span class=\"m\">25\\mid v^2</span> and <span class=\"nw\"><span class=\"m\">\\gcd(5v^2,H)=1</span>.</span> Also <span class=\"m\">b&gt;0</span> rules out <span class=\"nw\"><span class=\"m\">v=0</span>.</span></p><p>Finally we can separate two coprime factors in</p><div class=\"dm\">w^5=5^eb=(5^{e+1}v)H.</div><p>Both are fifth powers. Thus the new norm <span class=\"m\">H</span> is a fifth power, and squaring <span class=\"m\">5^{e+1}v=t^5</span> gives</p><div class=\"dm\">5^{2(e+1)}v^2=(t^2)^5.</div><p>This verifies the last condition for <span class=\"nw\"><span class=\"m\">\\gamma</span>.</span></p>"
+      "html": "<p>Such a root exists by Lemma <a class=\"r\" href=\"#p=norm5\" data-n=\"norm5\">5.5</a>. Fix any one and write it as <span class=\"nw\"><span class=\"m\">\\beta=u+v\\varphi</span>.</span> Set <span class=\"nw\"><span class=\"m\">H=N(\\gamma)</span>.</span> The coefficient calculation gives <span class=\"nw\"><span class=\"m\">b=5vH</span>.</span> In particular <span class=\"nw\"><span class=\"m\">v\\ne0</span>.</span> Since <span class=\"m\">v\\mid b</span> and <span class=\"nw\"><span class=\"m\">N(\\beta)\\mid N(\\alpha)</span>,</span> we have <span class=\"nw\"><span class=\"m\">\\gcd(5v,N(\\beta))=1</span>.</span> By <a class=\"r\" href=\"#p=coeff5\" data-n=\"coeff5\">the quartic identity</a>, <span class=\"nw\"><span class=\"m\">5v\\mid H-N(\\beta)^2</span>,</span> so <span class=\"nw\"><span class=\"m\">\\gcd(5v,H)=1</span>.</span></p><p>Now <span class=\"m\">25\\mid b=5vH</span> and <span class=\"nw\"><span class=\"m\">5\\nmid H</span>,</span> whence <span class=\"nw\"><span class=\"m\">5\\mid v</span>.</span> Thus <span class=\"nw\"><span class=\"m\">v^2&gt;0</span>,</span> <span class=\"m\">25\\mid v^2</span> and <span class=\"nw\"><span class=\"m\">\\gcd(5v^2,H)=1</span>.</span> These are the first three conditions of admissibility.</p><p>For the other two, use the second fifth power for <span class=\"m\">\\alpha</span> to write</p><div class=\"dm\">w^5=5^eb=(5^{e+1}v)H .</div><p>The two factors on the right are coprime. By the integer factorization argument following <a class=\"r\" href=\"#p=shape5\" data-n=\"shape5\">the first factorization</a>, the new norm <span class=\"m\">H</span> is a fifth power and <span class=\"m\">5^{e+1}v=t^5</span> for some <span class=\"nw\"><span class=\"m\">t\\in\\Z</span>.</span> Squaring the latter equality gives <span class=\"nw\"><span class=\"m\">5^{2(e+1)}v^2=(t^2)^5</span>.</span> This is the reason for allowing <span class=\"m\">e</span> to change.</p>"
      }
     ],
     "heading": "Proof",
     "lean": [
-     {
-      "name": "nextPair",
-      "kind": "definition",
-      "own": true,
-      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L200-L201",
-      "file": "GoldenFive.lean",
-      "lines": [
-       200,
-       201
-      ],
-      "statement": "def nextPair (y : Gold) : Gold :=\n  ⟨y.re^2 + y.re*y.im + y.im^2, y.im^2⟩",
-      "project": "FLT Short"
-     },
-     {
-      "name": "quartic",
-      "kind": "lemma",
-      "own": true,
-      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L203-L206",
-      "file": "GoldenFive.lean",
-      "lines": [
-       203,
-       206
-      ],
-      "statement": "lemma quartic (y : Gold) :\n    (nextPair y).norm = y.norm^2 + (y.re*y.im*(y.re+y.im)) * (5*y.im) := by\n  simp only [nextPair, norm_def]\n  ring",
-      "project": "FLT Short"
-     },
-     {
-      "name": "coefficient",
-      "kind": "lemma",
-      "own": true,
-      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L208-L210",
-      "file": "GoldenFive.lean",
-      "lines": [
-       208,
-       210
-      ],
-      "statement": "lemma coefficient (y : Gold) : (y^5).im = 5*y.im*(nextPair y).norm := by\n  simp [nextPair, norm_def, pow_succ]\n  ring",
-      "project": "FLT Short"
-     },
      {
       "name": "quartic_coprime",
       "kind": "lemma",
@@ -2850,10 +2902,10 @@ window.FLT_READING = {
    },
    "drop5": {
     "ti": "The strict decrease",
-    "st": "<p>If <span class=\"m\">\\alpha=a+b\\varphi=(u+v\\varphi)^5</span> is admissible, the new second coefficient satisfies <span class=\"nw\"><span class=\"m\">0&lt;v^2&lt;b</span>.</span></p>",
+    "st": "<p>The second coefficient decreases from <span class=\"m\">b</span> to <span class=\"nw\"><span class=\"m\">v^2</span>,</span> contradicting minimality.</p>",
     "pf": [
      {
-      "html": "<p>The <a class=\"r\" href=\"#p=step5\" data-n=\"step5\">construction of the next element</a> gives <span class=\"nw\"><span class=\"m\">b=5vH&gt;0</span>,</span> with <span class=\"m\">H</span> the norm of the new element. Completing the square in the quartic gives</p><div class=\"dm\">16H=(2u+v)^4+10(2u+v)^2v^2+5v^4.</div><p>Since <span class=\"nw\"><span class=\"m\">v\\ne0</span>,</span> we have <span class=\"m\">H&gt;0</span> and therefore <span class=\"nw\"><span class=\"m\">v&gt;0</span>.</span> Now <span class=\"m\">v</span> is a positive integer, so</p><div class=\"dm\">5H\\ge\\frac{25}{16}v^4&gt;v.</div><p>Multiplying by <span class=\"m\">v</span> gives <span class=\"nw\"><span class=\"m\">0&lt;v^2&lt;5vH=b</span>.</span> If we had chosen the least possible <span class=\"nw\"><span class=\"m\">b</span>,</span> the new admissible element would contradict that choice.</p>"
+      "html": "<p>A solution would give an admissible element by <a class=\"r\" href=\"#p=shape5\" data-n=\"shape5\">the factorization of the sum</a> and <a class=\"r\" href=\"#p=start5\" data-n=\"start5\">the initial construction</a>. Choose one with <span class=\"m\">b</span> least. With the notation of Lemma <a class=\"r\" href=\"#p=step5\" data-n=\"step5\">5.6</a>, the new element has second coefficient <span class=\"nw\"><span class=\"m\">v^2</span>.</span> To compare it with <span class=\"nw\"><span class=\"m\">b=5vH</span>,</span> expand</p><div class=\"dm\">16H=(2u+v)^4+10(2u+v)^2v^2+5v^4\\ge5v^4 .</div><p>Since <span class=\"nw\"><span class=\"m\">b&gt;0</span>,</span> we have <span class=\"nw\"><span class=\"m\">v\\ne0</span>,</span> hence <span class=\"m\">H&gt;0</span> and <span class=\"nw\"><span class=\"m\">v&gt;0</span>.</span> The positive integer <span class=\"m\">v</span> satisfies <span class=\"nw\"><span class=\"m\">v^4\\ge v</span>,</span> so <span class=\"nw\"><span class=\"m\">5H\\ge25v^4/16&gt;v</span>.</span> Multiplying by <span class=\"m\">v</span> gives</p><div class=\"dm\">0&lt;v^2&lt;5vH=b .</div><p>This contradicts minimality. The integer assertion includes all positive natural bases, as required for the final theorem.</p>"
      }
     ],
     "heading": "Proof",
@@ -2895,6 +2947,171 @@ window.FLT_READING = {
        317
       ],
       "statement": "lemma no_admissible (x : Gold) (h : Admissible x) : False := by\n  obtain ⟨y, hy, hlt⟩ := advance x h\n  exact no_admissible y hy\ntermination_by x.im.toNat\ndecreasing_by have := hy.pos; omega",
+      "project": "FLT Short"
+     }
+    ]
+   },
+   "divide5": {
+    "ti": "Rounding both coordinates",
+    "st": "<p>For <span class=\"m\">\\xi,\\delta\\in R</span> with <span class=\"m\">\\delta\\ne0</span> there is <span class=\"m\">q\\in R</span> such that <span class=\"nw\"><span class=\"m\">\\abs{N(\\xi-\\delta q)}&lt;\\abs{N(\\delta)}</span>.</span></p>",
+    "pf": [
+     {
+      "html": "<p>Put <span class=\"m\">n=N(\\delta)\\ne0</span> and write <span class=\"nw\"><span class=\"m\">\\xi\\bar\\delta=A+B\\varphi</span>.</span> Choose <span class=\"m\">m</span> to be the closer of the two integers bracketing <span class=\"nw\"><span class=\"m\">A/n</span>,</span> taking either in case of a tie. Then <span class=\"nw\"><span class=\"m\">2\\abs{A-nm}\\le\\abs n</span>,</span> even when <span class=\"nw\"><span class=\"m\">n&lt;0</span>.</span> Round <span class=\"m\">B/n</span> in the same way to an integer <span class=\"nw\"><span class=\"m\">k</span>.</span> With <span class=\"m\">q=m+k\\varphi</span> this gives</p><div class=\"dm\">(\\xi-\\delta q)\\bar\\delta=u+v\\varphi,\\qquad u=A-nm,\\quad v=B-nk .</div><p>The <a class=\"r\" href=\"#p=ring5\" data-n=\"ring5\">norm formula</a> now gives</p><div class=\"dm\">\\abs{N(\\xi-\\delta q)}\\abs n =\\abs{u^2+uv-v^2}\\le u^2+\\abs{uv}+v^2 \\le \\tfrac34 n^2&lt;n^2 .</div><p>Cancel <span class=\"nw\"><span class=\"m\">\\abs n&gt;0</span>.</span></p><p>For example, divide <span class=\"m\">7+5\\varphi</span> by <span class=\"nw\"><span class=\"m\">2+\\varphi</span>.</span> The denominator has norm <span class=\"nw\"><span class=\"m\">5</span>,</span> and multiplication of the numerator by the conjugate <span class=\"m\">3-\\varphi</span> gives <span class=\"nw\"><span class=\"m\">16+3\\varphi</span>.</span> Rounding <span class=\"m\">16/5</span> and <span class=\"m\">3/5</span> gives <span class=\"nw\"><span class=\"m\">q=3+\\varphi</span>.</span> The remainder <span class=\"m\">-\\varphi</span> has absolute norm <span class=\"nw\"><span class=\"m\">1</span>.</span></p>"
+     }
+    ],
+    "heading": "Proof",
+    "lean": [
+     {
+      "name": "nearest",
+      "kind": "lemma",
+      "own": true,
+      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L70-L85",
+      "file": "GoldenFive.lean",
+      "lines": [
+       70,
+       85
+      ],
+      "statement": "lemma nearest (x n : ℤ) (hn : n ≠ 0) :\n    ∃ q : ℤ, 2 * |x - n*q| ≤ |n| := by\n  have h : 0 < n.natAbs := by omega\n  have h₁ := Int.le_bmod (x := x) h\n  have h₂ := Int.bmod_lt (x := x) h\n  have h₃ := Int.bmod_add_bdiv x n.natAbs\n  have aux : ∃ q, x - n*q = x.bmod n.natAbs := by\n    by_cases hp : 0 < n\n    · refine ⟨x.bdiv n.natAbs, ?_⟩\n      rw [Int.natCast_natAbs, abs_of_pos hp] at h₃\n      linarith\n    · refine ⟨-(x.bdiv n.natAbs), ?_⟩\n      rw [Int.natCast_natAbs, abs_of_nonpos (by omega : n ≤ 0)] at h₃\n      linarith\n  obtain ⟨q, hq⟩ := aux\n  exact ⟨q, by rw [hq, ← Int.natCast_natAbs]; rw [abs_eq_max_neg]; omega⟩",
+      "project": "FLT Short"
+     },
+     {
+      "name": "box",
+      "kind": "lemma",
+      "own": true,
+      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L87-L92",
+      "file": "GoldenFive.lean",
+      "lines": [
+       87,
+       92
+      ],
+      "statement": "lemma box (u v n : ℤ) (hn : 0 < n) (hu : 2*|u| ≤ n) (hv : 2*|v| ≤ n) :\n    |u*u + 1*u*v - 1*v*v| < n*n := by\n  have h₁ : 4*u^2 ≤ n^2 := by nlinarith [sq_abs u, abs_nonneg u]\n  have h₂ : 4*v^2 ≤ n^2 := by nlinarith [sq_abs v, abs_nonneg v]\n  rw [abs_lt]\n  constructor <;> nlinarith [sq_nonneg (u-v), sq_nonneg (u+v)]",
+      "project": "FLT Short"
+     },
+     {
+      "name": "euclid",
+      "kind": "lemma",
+      "own": true,
+      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L94-L109",
+      "file": "GoldenFive.lean",
+      "lines": [
+       94,
+       109
+      ],
+      "statement": "lemma euclid (a b : Gold) (hb : b ≠ 0) :\n    ∃ q : Gold, (a-b*q).norm.natAbs < b.norm.natAbs := by\n  have hn : b.norm ≠ 0 := fun h => hb (norm_faithful b h)\n  let t := a * star b\n  obtain ⟨u, hu⟩ := nearest t.re b.norm hn\n  obtain ⟨v, hv⟩ := nearest t.im b.norm hn\n  let q : Gold := ⟨u, v⟩\n  have eq : (a-b*q)*star b = t - b.norm • q := by\n    rw [sub_mul, mul_right_comm b, ← algebraMap_norm_eq_mul_star, Algebra.smul_def]\n  have h : |((a-b*q)*star b).norm| < |b.norm| * |b.norm| := by\n    rw [eq, norm_def]\n    simpa [q, smul_eq_mul] using box _ _ _ (abs_pos.mpr hn) hu hv\n  rw [map_mul, norm_star, abs_mul] at h\n  have := lt_of_mul_lt_mul_right h (abs_nonneg _)\n  rw [← Int.natCast_natAbs, ← Int.natCast_natAbs] at this\n  exact ⟨q, by exact_mod_cast this⟩",
+      "project": "FLT Short"
+     }
+    ]
+   },
+   "factor5": {
+    "ti": "Why coprime products split",
+    "st": "<p>Every ideal of <span class=\"m\">R</span> is principal. If two nonzero elements of <span class=\"m\">R</span> are coprime and their product is a fifth power, each is a fifth power times a unit.</p>",
+    "pf": [
+     {
+      "html": "<p>The zero ideal is generated by zero. In any other ideal <span class=\"m\">I</span> choose a nonzero <span class=\"m\">\\delta</span> with <span class=\"m\">\\abs{N(\\delta)}</span> least. For <span class=\"m\">\\xi\\in I</span> the remainder <span class=\"m\">\\xi-\\delta q</span> in Lemma <a class=\"r\" href=\"#p=divide5\" data-n=\"divide5\">5.2</a> lies in <span class=\"nw\"><span class=\"m\">I</span>.</span> Its smaller absolute norm forces it to vanish. Thus <span class=\"nw\"><span class=\"m\">I=(\\delta)</span>.</span></p><p>Here are the factorization details. A nonzero nonunit has absolute norm at least two. Factoring it into two nonunits decreases the absolute norm in each factor. Induction therefore gives a product of irreducibles. Each irreducible <span class=\"m\">\\pi</span> is prime. Indeed, if <span class=\"nw\"><span class=\"m\">\\pi\\nmid c</span>,</span> a generator of <span class=\"m\">(\\pi,c)</span> divides both and must be a unit. Hence <span class=\"m\">h\\pi+kc=1</span> for some <span class=\"nw\"><span class=\"m\">h,k\\in R</span>.</span> If <span class=\"nw\"><span class=\"m\">\\pi\\mid cd</span>,</span> multiplication by <span class=\"m\">d</span> gives <span class=\"nw\"><span class=\"m\">\\pi\\mid d</span>.</span> This proves primality, so cancellation gives uniqueness up to order and units.</p><p>In a coprime product each irreducible occurs in at most one factor. If the product is a fifth power, every multiplicity is divisible by five. Grouping the factors in fives gives the assertion.</p>"
+     }
+    ],
+    "heading": "Proof",
+    "lean": [
+     {
+      "name": "goldenPID",
+      "kind": "instance",
+      "own": true,
+      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L111-L130",
+      "file": "GoldenFive.lean",
+      "lines": [
+       111,
+       130
+      ],
+      "statement": "local instance goldenPID : IsPrincipalIdealRing Gold := by\n  classical\n  constructor\n  intro I\n  by_cases h : ∃ n : ℕ, ∃ z : Gold, z ∈ I ∧ z ≠ 0 ∧ z.norm.natAbs = n\n  · obtain ⟨z, hz, h0, hs⟩ := Nat.find_spec h\n    refine ⟨⟨z, le_antisymm ?_ ((Ideal.span_singleton_le_iff_mem I).mpr hz)⟩⟩\n    intro x hx\n    obtain ⟨q, hq⟩ := euclid x z h0\n    have hxq := I.sub_mem hx (I.mul_mem_right q hz)\n    have he : x - z*q = 0 := by\n      by_contra hne\n      exact (not_le.mpr hq) (hs.le.trans (Nat.find_min' h ⟨_, hxq, hne, rfl⟩))\n    exact Ideal.mem_span_singleton.mpr ⟨q, sub_eq_zero.mp he⟩\n  · have H : I = ⊥ := by\n      apply eq_bot_iff.mpr\n      intro x hx\n      exact show x = 0 from by_contra fun hx0 => h ⟨_, x, hx, hx0, rfl⟩\n    rw [H]\n    infer_instance",
+      "project": "FLT Short"
+     }
+    ]
+   },
+   "unit5": {
+    "ti": "Removing the unit",
+    "st": "<p>If <span class=\"m\">\\eta=u+v\\varphi</span> is a unit of <span class=\"m\">R</span> and <span class=\"nw\"><span class=\"m\">5\\mid v</span>,</span> then <span class=\"m\">\\eta</span> is a fifth power in <span class=\"nw\"><span class=\"m\">R</span>.</span></p>",
+    "pf": [
+     {
+      "html": "<p>We argue by induction on <span class=\"nw\"><span class=\"m\">\\abs v</span>.</span> If <span class=\"nw\"><span class=\"m\">v=0</span>,</span> the <a class=\"r\" href=\"#p=ring5\" data-n=\"ring5\">norm criterion for units</a> gives <span class=\"nw\"><span class=\"m\">\\eta=\\pm1</span>,</span> and both signs are fifth powers.</p><p>Suppose <span class=\"nw\"><span class=\"m\">v\\ne0</span>.</span> We have <span class=\"nw\"><span class=\"m\">\\varphi^{-1}=\\varphi-1</span>,</span> so <span class=\"m\">\\varphi^5=3+5\\varphi</span> and <span class=\"nw\"><span class=\"m\">\\varphi^{-5}=-8+5\\varphi</span>.</span> The two possible products <span class=\"m\">\\eta\\varphi^5</span> and <span class=\"m\">\\eta\\varphi^{-5}</span> have second coefficients</p><div class=\"dm\">A=5u+8v,\\qquad B=5u-3v .</div><p>Both are divisible by five. One of them is smaller than <span class=\"m\">v</span> in absolute value. To see this, observe that</p><div class=\"dm\">A-B=11v,\\qquad AB=25N(\\eta)+v^2.</div><p>Since <span class=\"m\">N(\\eta)=\\pm1</span> and <span class=\"nw\"><span class=\"m\">\\abs v\\ge5</span>,</span> we have <span class=\"nw\"><span class=\"m\">\\abs{AB}\\le2v^2</span>.</span> If both absolute values were at least <span class=\"nw\"><span class=\"m\">\\abs v</span>,</span> each would be at most <span class=\"nw\"><span class=\"m\">2\\abs v</span>.</span> This would give <span class=\"nw\"><span class=\"m\">11\\abs v=\\abs{A-B}\\le4\\abs v</span>.</span></p><p>Choose <span class=\"m\">\\varepsilon\\in\\{1,-1\\}</span> so that <span class=\"m\">\\eta\\varphi^{5\\varepsilon}</span> has smaller second coefficient in absolute value. This product is still a unit. By induction it equals <span class=\"m\">\\rho^5</span> for some <span class=\"nw\"><span class=\"m\">\\rho\\in R</span>.</span> Hence <span class=\"nw\"><span class=\"m\">\\eta=(\\rho\\varphi^{-\\varepsilon})^5</span>.</span></p>"
+     }
+    ],
+    "heading": "Proof",
+    "lean": [
+     {
+      "name": "unit_reduce",
+      "kind": "lemma",
+      "own": true,
+      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L136-L159",
+      "file": "GoldenFive.lean",
+      "lines": [
+       136,
+       159
+      ],
+      "statement": "lemma unit_reduce (x : Gold) (hx : IsUnit x) (h5 : 5 ∣ x.im) (h0 : x.im ≠ 0) :\n    (5*x.re + 8*x.im).natAbs < x.im.natAbs ∨\n    (5*x.re - 3*x.im).natAbs < x.im.natAbs := by\n  let a := 5*x.re + 8*x.im\n  let b := 5*x.re - 3*x.im\n  have hb : 5 ≤ |x.im| := by rw [abs_eq_max_neg]; omega\n  have hi : 25 ≤ x.im^2 := by nlinarith [sq_abs x.im]\n  have prod : a*b = 25*x.norm + x.im^2 := by\n    dsimp [a, b]; rw [norm_def]; ring\n  have hu := Int.isUnit_iff.mp (isUnit_iff_norm_isUnit.mp hx)\n  have bound : |a| * |b| ≤ 2*|x.im|^2 := by\n    rw [← abs_mul, prod, sq_abs, abs_le]\n    rcases hu with hu|hu <;> rw [hu] <;> constructor <;> linarith\n  have far : 11*|x.im| ≤ |a| + |b| := by\n    rw [show 11 * |x.im| = |a-b| by\n      rw [show a-b = 11*x.im by dsimp [a, b]; ring, abs_mul, abs_of_pos (by decide : (0:ℤ)<11)]]\n    exact abs_sub _ _\n  have small : |a| < |x.im| ∨ |b| < |x.im| := by\n    by_contra! h\n    rcases le_total |a| |b| with h'|h'\n    · nlinarith [mul_le_mul_of_nonneg_right h.1 (abs_nonneg b)]\n    · nlinarith [mul_le_mul_of_nonneg_left h.2 (abs_nonneg a)]\n  simp only [← Int.natCast_natAbs] at small\n  exact_mod_cast small",
+      "project": "FLT Short"
+     },
+     {
+      "name": "unit_root",
+      "kind": "lemma",
+      "own": true,
+      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L162-L194",
+      "file": "GoldenFive.lean",
+      "lines": [
+       162,
+       194
+      ],
+      "statement": "lemma unit_root (x : Gold) (hx : IsUnit x) (h5 : 5 ∣ x.im) :\n    ∃ r : Gold, x = r^5 := by\n  by_cases h : x.im = 0\n  · have hu := Int.isUnit_iff.mp (isUnit_iff_norm_isUnit.mp hx)\n    rw [norm_def, h] at hu\n    have hh : x.re = 1 ∨ x.re = -1 := by\n      rcases hu with hu|hu\n      · exact sq_eq_one_iff.mp (by nlinarith)\n      · nlinarith\n    rcases hh with hh | hh\n    · exact ⟨1, by rw [one_pow]; ext <;> simp [h, hh]⟩\n    · exact ⟨-1, by norm_num; ext <;> simp [h, hh]⟩\n  let φ : Gold := ⟨0, 1⟩\n  let ψ : Gold := ⟨-1, 1⟩\n  have rel : φ*ψ = 1 := by decide\n  have hφ : IsUnit φ := isUnit_iff_norm_isUnit.mpr (Int.isUnit_iff.mpr (by decide))\n  have hψ : IsUnit ψ := isUnit_iff_norm_isUnit.mpr (Int.isUnit_iff.mpr (by decide))\n  have recStep : ∃ y w : Gold, IsUnit y ∧ 5 ∣ y.im ∧ y.im.natAbs < x.im.natAbs ∧ x = y*w^5 := by\n    rcases unit_reduce x hx h5 h with ha|hb\n    · have eq : (x*φ^5).im = 5*x.re + 8*x.im := by\n        simp [φ, pow_succ]; ring\n      refine ⟨x*φ^5, ψ, hx.mul (hφ.pow _), ?_, eq.symm ▸ ha, ?_⟩\n      · rw [eq]; omega\n      · rw [mul_assoc, ← mul_pow, rel, one_pow, mul_one]\n    · have eq : (x*ψ^5).im = 5*x.re - 3*x.im := by\n        simp [ψ, pow_succ]; ring\n      refine ⟨x*ψ^5, φ, hx.mul (hψ.pow _), ?_, eq.symm ▸ hb, ?_⟩\n      · rw [eq]; omega\n      · rw [mul_assoc, ← mul_pow, mul_comm ψ, rel, one_pow, mul_one]\n  obtain ⟨y, w, hy, hy5, hs, eq⟩ := recStep\n  obtain ⟨r, hr⟩ := unit_root y hy hy5\n  exact ⟨r*w, by rw [eq, hr, mul_pow]⟩\ntermination_by x.im.natAbs",
+      "project": "FLT Short"
+     }
+    ]
+   },
+   "coeff5": {
+    "ti": "Where the quartic comes from",
+    "st": "<p>For an arbitrary <span class=\"m\">\\beta=u+v\\varphi</span> in <span class=\"nw\"><span class=\"m\">R</span>,</span> put</p><div class=\"dm\">\\gamma=(u^2+uv+v^2)+v^2\\varphi,\\qquad H=N(\\gamma).</div><p>We shall use the same calculation twice. It shows first that the second coefficient of <span class=\"m\">\\beta^5</span> is divisible by five and then that the quotient by <span class=\"nw\"><span class=\"m\">5v</span>,</span> when <span class=\"nw\"><span class=\"m\">v\\ne0</span>,</span> is the norm of the element needed for descent.</p>",
+    "pf": [
+     {
+      "html": "<p>In fact the second coefficients of <span class=\"m\">\\varphi,\\varphi^2,\\ldots,\\varphi^5</span> are <span class=\"nw\"><span class=\"m\">1,1,2,3,5</span>,</span> <a class=\"r\" href=\"#p=ring5\" data-n=\"ring5\">by the quadratic relation</a> <span class=\"nw\"><span class=\"m\">\\varphi^2=1+\\varphi</span>.</span> Thus the second coefficient of <span class=\"m\">\\beta^5</span> is</p><div class=\"dm\">5u^4v+10u^3v^2+20u^2v^3+15uv^4+5v^5 .</div><p>Expanding the norm of <span class=\"m\">\\gamma</span> gives the identities</p><div class=\"dm\">\\begin{aligned} H&amp;=u^4+2u^3v+4u^2v^2+3uv^3+v^4\\\\ &amp;=N(\\beta)^2+5uv^2(u+v). \\end{aligned}</div><p>The displayed coefficient is therefore <span class=\"nw\"><span class=\"m\">5vH</span>.</span> The last expression for <span class=\"m\">H</span> will allow us to test coprimality.</p>"
+     }
+    ],
+    "heading": "Expansion",
+    "lean": [
+     {
+      "name": "nextPair",
+      "kind": "definition",
+      "own": true,
+      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L200-L201",
+      "file": "GoldenFive.lean",
+      "lines": [
+       200,
+       201
+      ],
+      "statement": "def nextPair (y : Gold) : Gold :=\n  ⟨y.re^2 + y.re*y.im + y.im^2, y.im^2⟩",
+      "project": "FLT Short"
+     },
+     {
+      "name": "quartic",
+      "kind": "lemma",
+      "own": true,
+      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L203-L206",
+      "file": "GoldenFive.lean",
+      "lines": [
+       203,
+       206
+      ],
+      "statement": "lemma quartic (y : Gold) :\n    (nextPair y).norm = y.norm^2 + (y.re*y.im*(y.re+y.im)) * (5*y.im) := by\n  simp only [nextPair, norm_def]\n  ring",
+      "project": "FLT Short"
+     },
+     {
+      "name": "coefficient",
+      "kind": "lemma",
+      "own": true,
+      "gh": "https://github.com/nasqret/flt-short/blob/6b452edb6ff305b4a9112ffb8f54a6bbfa052991/GoldenFive.lean#L208-L210",
+      "file": "GoldenFive.lean",
+      "lines": [
+       208,
+       210
+      ],
+      "statement": "lemma coefficient (y : Gold) : (y^5).im = 5*y.im*(nextPair y).norm := by\n  simp [nextPair, norm_def, pow_succ]\n  ring",
       "project": "FLT Short"
      }
     ]
@@ -3026,25 +3243,35 @@ window.FLT_READING = {
     "steps": [
      {
       "id": "1",
-      "tex": "Place the multiple of five on the right, write $x+y=5r$ and factor the sum as $25r$ times a quadratic norm.",
+      "tex": "Choose signs so that $5\\mid z$. Write $x+y=5r$ and factor the sum as $25r$ times a quadratic norm.",
       "uses": [
        24,
-       25
+       25,
+       26
       ]
      },
      {
       "id": "2",
-      "tex": "The element $\\alpha=a+b\\varphi$ with $b=5r^2$ is admissible. Extract a fifth root $u+v\\varphi$ by unique factorization and the calculation with units.",
+      "tex": "The norm is a fifth power. For the second coefficient $b=5r^2$, so is $5^3b$. These are the two powers that must survive the descent.",
       "uses": [
-       28,
-       26,
-       27
+       28
       ]
      },
      {
       "id": "3",
-      "tex": "The new element has second coefficient $v^2$. The norm identity gives $0<v^2<b$, contradicting minimality.",
+      "tex": "Round both coefficients to divide with remainder. Factor the coprime conjugates and remove the unit by a separate descent.",
       "uses": [
+       35,
+       36,
+       37,
+       27
+      ]
+     },
+     {
+      "id": "4",
+      "tex": "For the root $u+v\\varphi$, the old coefficient is $5v$ times a new norm. Its element is admissible and has second coefficient $0<v^2<b$.",
+      "uses": [
+       38,
        29,
        30
       ]
