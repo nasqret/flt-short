@@ -26,7 +26,7 @@ Each full build checks the statement against Mathlib, writes the complete depend
 
 The [reader](https://nasqret.github.io/flt-short/seminar.html#p=fermat) keeps the original seminar paths and integrates 29 sections with 153 Lean declarations. Use **Lean** in a panel to follow the corresponding code, or open the [side-by-side view](https://nasqret.github.io/flt-short/proof.html#r=fermat). Its Readback examination covers nine closing declarations and 57 steps. Use Explore Lean to follow all main-proof dependencies. Specialized results stated in the exposition can be traced to their formal proofs. The English interpretation is open to review.
 
-The original seminar PDF follows `FermatGap.Direct.fermat : FermatLastTheorem`. The paper presents a mathematical reading of the Lean proof. The paper states the spectral comparison for exponents at least seven, proved in [openai/math](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean).
+The revised 43-page seminar paper gives the original product estimate and the fixed-accuracy proof over the rationals. Sections 8–13 and two appendices explain the comparison. The final page identifies the specialized results quoted in the text, the two complete Lean proofs and the scope of the replay. The spectral estimates originate in [openai/math](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean).
 
 ## Project credits
 
@@ -46,11 +46,11 @@ The frontispiece is an AI-generated illustration inspired by the three direction
 
 Select a reference to open its proof beside the current one. Press **G** to go deeper, **M** for the map and **/** for search. The **Link** button copies the open path. Notes and reading progress stay in the browser. The ten layers measure distance from the theorem in this exposition. They group many formal declarations into 66 readings.
 
-The [jet example](https://nasqret.github.io/flt-short/sources.html#jets) follows the slope 128/37 into the spectral integral. The [dependency index](https://nasqret.github.io/flt-short/fermat.pdf#page=19) links the original 39 readings in both directions. The [reading graph](proof-graph.json) explains all 124 connections, separately from the Lean kernel dependencies.
+The [jet example](https://nasqret.github.io/flt-short/sources.html#jets) follows the slope 128/37 into the spectral integral. The [reading guide](https://nasqret.github.io/flt-short/fermat.pdf#page=2) gives the main destinations in the paper. All 66 seminar readings link to the corresponding pages. The [reading graph](proof-graph.json) explains all 124 connections, separately from the Lean kernel dependencies.
 
 ## Formal proof
 
-The following record describes the original seminar PDF. For the two current proofs see [the verification record](verification.json).
+The following historical record describes the original Direct proof. For the two current proofs see [the verification record](verification.json).
 
 The closing argument applies the product estimate and a separate proof for fifth powers. The formal theorem uses the [Mathlib definition](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/FLT/Basic.lean#L52-L64) with nonzero natural bases and every natural exponent at least three. In particular it includes composite exponents.
 
